@@ -16,6 +16,7 @@ import { MortgageCalculator } from './components/MortgageCalculator';
 import { Testimonials } from './components/Testimonials';
 import { Newsletter } from './components/Newsletter';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { Logo } from './components/Logo';
 import { MOCK_PROPERTIES } from './services/mockData';
 import { getProperties, getBlogPosts } from './services/dataService';
 import { Property, FilterState, Development, BlogPost } from './types';
@@ -85,7 +86,7 @@ const App: React.FC = () => {
       description: dev.description + `\n\nEntrega estimada: ${dev.deliveryDate}\nUnidades disponibles: ${dev.unitsAvailable}`,
       features: dev.features,
       agent: {
-        name: 'InmoFuture Proyectos',
+        name: 'Roos Proyectos',
         photo: 'https://picsum.photos/100/100?random=99',
         phone: '+54 11 9999 8888'
       }
@@ -362,9 +363,16 @@ const App: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
             <div>
-              <div className="text-2xl font-extrabold tracking-tighter text-white mb-6 flex items-center">
-                <span className="text-red-600 mr-1">///</span>
-                InmoFuture
+              <div className="flex items-center mb-6">
+                <Logo size={45} className="mr-3" />
+                <div className="flex flex-col justify-center">
+                  <span className="text-xl font-extrabold tracking-tight text-white leading-none font-sans">
+                    ROOS
+                  </span>
+                  <span className="text-[10px] font-bold tracking-[0.25em] text-gray-400 uppercase leading-none mt-1 font-sans">
+                    propiedades
+                  </span>
+                </div>
               </div>
               <p className="text-gray-400 text-sm leading-relaxed">
                 Somos parte de la red inmobiliaria más grande del país. Comprometidos con brindarte el mejor servicio para encontrar tu lugar en el mundo.
@@ -402,7 +410,7 @@ const App: React.FC = () => {
           </div>
           
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-            <p>&copy; 2024 InmoFuture Argentina. Todos los derechos reservados.</p>
+            <p>&copy; 2024 Roos propiedades. Todos los derechos reservados.</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <a href="#" className="hover:text-white">Términos y Condiciones</a>
               <a href="#" className="hover:text-white">Política de Privacidad</a>

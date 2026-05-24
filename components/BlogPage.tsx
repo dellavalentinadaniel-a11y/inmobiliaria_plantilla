@@ -24,7 +24,7 @@ export const BlogPage: React.FC = () => {
       {/* Hero Section */}
       <div className="bg-white border-b border-gray-200 py-16">
         <div className="container mx-auto px-4 text-center">
-          <span className="text-blue-900 font-bold tracking-wider uppercase text-sm mb-2 block">InmoFuture Blog</span>
+          <span className="text-blue-900 font-bold tracking-wider uppercase text-sm mb-2 block">Roos Propiedades Blog</span>
           <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-6">Noticias y Consejos Inmobiliarios</h1>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             Mantenete informado sobre las últimas tendencias del mercado, consejos de inversión y guías para tu hogar.

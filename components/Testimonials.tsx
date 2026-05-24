@@ -13,7 +13,7 @@ const testimonials = [
   {
     name: 'Elena Fernández',
     role: 'Propietaria - Alquiler Administrado',
-    content: 'Dejar mi propiedad en manos de InmoFuture fue la mejor decisión. Se encargan de todo y cobro el alquiler puntualmente cada mes.',
+    content: 'Dejar mi propiedad en manos de Roos propiedades fue la mejor decisión. Se encargan de todo y cobro el alquiler puntualmente cada mes.',
     avatar: 'https://i.pravatar.cc/100?u=a2',
     stars: 5
   },

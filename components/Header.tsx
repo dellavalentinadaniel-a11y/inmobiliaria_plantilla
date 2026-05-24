@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Menu, X, User, Search } from 'lucide-react';
+import { Menu, X, User, Search, ChevronRight } from 'lucide-react';
+import { Logo } from './Logo';
 
 interface HeaderProps {
   onNavigateHome: () => void;
@@ -29,10 +30,15 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <div className="flex items-center cursor-pointer" onClick={onNavigateHome}>
-            <div className="text-3xl font-extrabold tracking-tighter text-blue-900 flex items-center">
-              <span className="text-red-600 mr-1">///</span>
-              InmoFuture
+          <div className="flex items-center cursor-pointer font-sans" onClick={onNavigateHome}>
+            <Logo size={52} className="mr-2.5 transition-transform hover:scale-105" />
+            <div className="flex flex-col justify-center">
+              <span className="text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 leading-none">
+                ROOS
+              </span>
+              <span className="text-[9px] md:text-[10px] font-bold tracking-[0.25em] text-gray-500 uppercase leading-none mt-1">
+                propiedades
+              </span>
             </div>
           </div>
 
@@ -95,69 +101,84 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center">
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-gray-700 focus:outline-none">
-              {isMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+            <button 
+              onClick={() => setIsMenuOpen(true)} 
+              className="text-gray-700 focus:outline-none p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              aria-label="Abrir menú"
+            >
+              <Menu className="w-7 h-7" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer Overlay */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 py-4 px-4 shadow-lg absolute w-full">
-          <nav className="flex flex-col space-y-4 text-gray-700 font-medium">
-            <a 
-              href="#" 
-              onClick={() => { onNavigateBuy(); setIsMenuOpen(false); }} 
-              className="block hover:text-blue-700"
-            >
-              Comprar
-            </a>
-            <a 
-              href="#" 
-              onClick={() => { onNavigateRent(); setIsMenuOpen(false); }} 
-              className="block hover:text-blue-700"
-            >
-              Alquilar
-            </a>
-            <a 
-              href="#" 
-              onClick={() => { onNavigateServices(); setIsMenuOpen(false); }} 
-              className="block hover:text-blue-700"
-            >
-              Servicios
-            </a>
-            <a 
-               href="#" 
-               onClick={() => { onNavigateAbout(); setIsMenuOpen(false); }} 
-               className="block hover:text-blue-700"
-            >
-               Nosotros
-            </a>
-            <a 
-               href="#" 
-               onClick={() => { onNavigateAgents(); setIsMenuOpen(false); }} 
-               className="block hover:text-blue-700"
-            >
-               Agentes
-            </a>
-             <a 
-               href="#" 
-               onClick={() => { onNavigateBlog(); setIsMenuOpen(false); }} 
-               className="block hover:text-blue-700"
-            >
-               Blog
-            </a>
-            <hr className="border-gray-200" />
-            <a 
-              href="#" 
-              onClick={() => { onNavigateLogin(); setIsMenuOpen(false); }}
-              className="flex items-center hover:text-blue-700"
-            >
-              <User className="w-4 h-4 mr-2"/> Ingresar
-            </a>
-          </nav>
-        </div>
+        <>
+          {/* Backdrop blurring the background content */}
+          <div 
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 transition-opacity duration-300"
+            onClick={() => setIsMenuOpen(false)}
+          />
+
+          {/* Sizable Side Drawer */}
+          <div className="fixed right-0 top-0 bottom-0 w-4/5 max-w-[320px] bg-white z-50 shadow-2xl flex flex-col justify-between overflow-y-auto transform transition-transform duration-300 animate-slide-in-right">
+            {/* Drawer Header */}
+            <div>
+              <div className="flex justify-between items-center p-5 border-b border-gray-100">
+                <div className="flex items-center">
+                  <Logo size={36} className="mr-2" />
+                  <div className="flex flex-col">
+                    <span className="text-lg font-black tracking-tight text-gray-900 leading-none">ROOS</span>
+                    <span className="text-[8px] font-bold tracking-[0.2em] text-gray-500 uppercase leading-none mt-0.5">propiedades</span>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => setIsMenuOpen(false)}
+                  className="p-2 text-gray-400 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors focus:outline-none"
+                  aria-label="Cerrar menú"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              {/* Drawer Links */}
+              <nav className="p-4 space-y-1">
+                {[
+                  { label: 'Comprar', action: onNavigateBuy },
+                  { label: 'Alquilar', action: onNavigateRent },
+                  { label: 'Servicios', action: onNavigateServices },
+                  { label: 'Nosotros', action: onNavigateAbout },
+                  { label: 'Agentes', action: onNavigateAgents },
+                  { label: 'Blog', action: onNavigateBlog },
+                ].map((item, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => { item.action(); setIsMenuOpen(false); }}
+                    className="w-full text-left py-3.5 px-3 flex items-center justify-between text-gray-800 hover:text-blue-900 active:bg-gray-50 rounded-xl transition-all font-semibold text-base border-b border-gray-50 last:border-0"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronRight className="w-5 h-5 text-gray-450" />
+                  </button>
+                ))}
+              </nav>
+            </div>
+
+            {/* Drawer Footer CTA */}
+            <div className="p-5 bg-gray-50 border-t border-gray-100">
+              <button 
+                onClick={() => { onNavigateLogin(); setIsMenuOpen(false); }}
+                className="w-full bg-blue-900 hover:bg-blue-800 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center transition-all shadow-md text-sm gap-2"
+              >
+                <User className="w-5 h-5" />
+                <span>Ingresar a mi cuenta</span>
+              </button>
+              <p className="text-center text-[10px] text-gray-400 mt-4 font-mono">
+                &copy; 2026 Roos Propiedades
+              </p>
+            </div>
+          </div>
+        </>
       )}
     </header>
   );

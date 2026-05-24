@@ -6,7 +6,7 @@ import { sendMessageToGemini } from '../services/geminiService';
 export const ChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: '¡Hola! Soy InmoBot. ¿En qué puedo ayudarte a encontrar hoy?' }
+    { role: 'model', text: '¡Hola! Soy RoosBot. ¿En qué puedo ayudarte hoy?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -45,7 +45,7 @@ export const ChatWidget: React.FC = () => {
                 <Bot className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h3 className="font-bold text-sm">Asistente InmoFuture</h3>
+                <h3 className="font-bold text-sm">Asistente Roos Propiedades</h3>
                 <p className="text-xs text-blue-200">En línea ahora</p>
               </div>
             </div>

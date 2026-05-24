@@ -11,7 +11,7 @@ export const WhatsAppButton: React.FC = () => {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-8 right-8 z-50 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-all duration-300 hover:scale-110 group animate-bounce-slow"
+      className="fixed bottom-6 left-6 md:left-auto md:bottom-24 md:right-8 z-55 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-all duration-300 hover:scale-110 group animate-bounce-slow"
       aria-label="Contactar por WhatsApp"
     >
       <MessageCircle className="w-8 h-8" />

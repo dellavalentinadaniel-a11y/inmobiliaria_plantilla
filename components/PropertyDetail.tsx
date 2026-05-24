@@ -28,7 +28,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
   };
 
   return (
-    <div className="animate-fade-in pb-20">
+    <div className="animate-fade-in pb-28 lg:pb-20">
       {/* Breadcrumb / Back */}
       <div className="bg-gray-100 py-4">
         <div className="container mx-auto px-4">
@@ -116,6 +116,32 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                   className="hover:text-blue-900 hover:underline transition-colors"
                 >
                   {property.location}
+                </a>
+              </div>
+            </div>
+
+            {/* Mobile-Only Accent Action Panel & Pricing */}
+            <div className="lg:hidden bg-white border border-gray-150 rounded-xl p-5 shadow-sm mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div>
+                <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Precio de Lista</span>
+                <p className="text-3xl font-extrabold text-blue-900 mt-0.5">{property.currency} {property.price.toLocaleString()}</p>
+              </div>
+              <div className="flex w-full sm:w-auto gap-2.5">
+                <a 
+                  href={`https://wa.me/${property.agent.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola ' + property.agent.name + ', quisiera consultar sobre la propiedad: ' + property.title)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-none text-center bg-green-600 hover:bg-green-500 active:scale-95 text-white font-bold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-sm"
+                >
+                  <MessageCircle className="w-5 h-5 fill-current" />
+                  WhatsApp
+                </a>
+                <a 
+                  href={`tel:${property.agent.phone}`}
+                  className="flex-1 sm:flex-none text-center border-2 border-blue-900 text-blue-900 font-bold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 transition-all hover:bg-blue-50"
+                >
+                  <Phone className="w-4 h-4" />
+                  Llamar
                 </a>
               </div>
             </div>
@@ -210,6 +236,27 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
             </div>
           </div>
 
+        </div>
+      </div>
+      {/* Sticky Bottom Actions Bar (On Mobiles Only - hidden on LG) */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-100 p-3.5 flex justify-between items-center shadow-[0_-8px_30px_rgba(0,0,0,0.08)] px-5">
+        <div className="flex flex-col">
+          <span className="text-[9px] text-gray-400 font-bold uppercase leading-none">Precio</span>
+          <span className="text-xl font-extrabold text-blue-900 leading-tight mt-0.5">
+            {property.currency} {property.price.toLocaleString()}
+          </span>
+        </div>
+        
+        <div className="flex gap-2">
+          <a
+            href={`https://wa.me/${property.agent.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola ' + property.agent.name + ', quisiera realizar una consulta por la propiedad: ' + property.title)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-green-600 hover:bg-green-500 active:scale-95 text-white font-bold px-6 py-3 rounded-xl text-xs flex items-center gap-2 shadow-md transition-all uppercase tracking-wider"
+          >
+            <MessageCircle className="w-4 h-4 fill-current" />
+            Contactar
+          </a>
         </div>
       </div>
     </div>

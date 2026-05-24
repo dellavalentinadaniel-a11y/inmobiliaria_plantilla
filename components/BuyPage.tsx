@@ -42,6 +42,7 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
   const [baths, setBaths] = useState('');
   const [minSqft, setMinSqft] = useState('');
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const handleFilter = () => {
     let result = allProperties;
@@ -197,8 +198,9 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
       </div>
 
       {/* Filter Bar */}
-      <div className="container mx-auto px-4 -mt-6 md:-mt-8 mb-8 z-20 relative">
-        <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 border border-gray-100">
+      <div className="container mx-auto px-4 -mt-6 md:-mt-8 mb-8 z-20 relative font-sans">
+        {/* DESKTOP FILTER BAR (Hidden on mobile) */}
+        <div className="hidden md:block bg-white rounded-xl shadow-lg p-6 border border-gray-100">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end mb-4">
             {/* Location */}
             <div className="w-full">
@@ -322,6 +324,184 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
                 />
               </div>
             </div>
+          )}
+        </div>
+
+        {/* MOBILE FILTER TRIGGER BAR (Only shown on mobile) */}
+        <div className="md:hidden">
+          <div className="bg-white rounded-xl shadow-md border border-gray-100 p-3.5 flex items-center justify-between">
+            <div className="flex flex-col">
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Búsqueda</span>
+              <span className="text-xs text-gray-800 font-semibold truncate max-w-[170px] mt-0.5">
+                {location.trim() ? location : 'Todas las ubicaciones'}
+                {type && ` • ${type === 'House' ? 'Casa' : type === 'Apartment' ? 'Depto' : type === 'Condo' ? 'Ofic' : 'Lote'}`}
+              </span>
+            </div>
+            
+            <div className="flex gap-2">
+              <button
+                onClick={() => setShowMobileFilters(true)}
+                className="bg-blue-900 hover:bg-blue-800 active:scale-95 text-white font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition-all flex items-center gap-1.5 shadow-sm"
+              >
+                <Filter className="w-3.5 h-3.5" />
+                Filtrar
+                {hasActiveFilters && (
+                  <span className="bg-red-600 text-white rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold">
+                    !
+                  </span>
+                )}
+              </button>
+
+              {hasActiveFilters && (
+                <button
+                  onClick={clearFilters}
+                  className="bg-gray-100 hover:bg-gray-200 text-gray-600 px-3 py-2.5 rounded-lg transition-colors"
+                  title="Limpiar"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile Filter Sheet Overlay */}
+          {showMobileFilters && (
+            <>
+              {/* Dark transparent Backdrop */}
+              <div 
+                className="fixed inset-0 bg-black/60 z-50 backdrop-blur-xs"
+                onClick={() => setShowMobileFilters(false)}
+              />
+
+              {/* Slide-Up Bottom Drawer Sheet */}
+              <div className="fixed bottom-0 left-0 right-0 max-h-[85vh] bg-white rounded-t-2xl z-55 shadow-2xl flex flex-col overflow-hidden animate-slide-in-up">
+                {/* Header of Drawer */}
+                <div className="flex justify-between items-center p-4 border-b border-gray-100 bg-gray-50">
+                  <div className="flex flex-col">
+                    <h3 className="font-bold text-gray-900 text-base flex items-center gap-2">
+                      <Filter className="w-4 h-4 text-blue-900" />
+                      Filtros de Búsqueda
+                    </h3>
+                    <p className="text-[10px] text-gray-400">Personalizá tu búsqueda inmobiliaria</p>
+                  </div>
+                  <button
+                    onClick={() => setShowMobileFilters(false)}
+                    className="p-1.5 hover:bg-gray-200 rounded-lg text-gray-400 hover:text-gray-900 transition-colors"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+
+                {/* Form fields - Scrollable list with touch friendliness */}
+                <div className="flex-1 overflow-y-auto p-5 space-y-5">
+                  {/* Location field */}
+                  <div>
+                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Ubicación</label>
+                    <div className="relative">
+                      <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-450 w-4 h-4" />
+                      <input 
+                        type="text" 
+                        placeholder="Barrio, Ciudad o Provincia" 
+                        className="w-full pl-9 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
+                        value={location}
+                        onChange={(e) => setLocation(e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Type select */}
+                  <div>
+                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Tipo de Propiedad</label>
+                    <select 
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm text-gray-750"
+                      value={type}
+                      onChange={(e) => setType(e.target.value)}
+                    >
+                      <option value="">Todos los tipos</option>
+                      <option value="House">Casa</option>
+                      <option value="Apartment">Departamento</option>
+                      <option value="Condo">Oficina</option>
+                      <option value="Land">Terreno</option>
+                    </select>
+                  </div>
+
+                  {/* Price input */}
+                  <div>
+                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Precio Máximo (USD)</label>
+                    <input 
+                      type="number" 
+                      placeholder="Ej: 200000" 
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
+                      value={maxPrice}
+                      onChange={(e) => setMaxPrice(e.target.value)}
+                    />
+                  </div>
+
+                  {/* Advanced settings row inside mobile */}
+                  <div className="pt-4 border-t border-gray-100">
+                    <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Especificaciones Técnicas</h4>
+                    
+                    <div className="grid grid-cols-2 gap-3 mb-4">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-gray-500 mb-1.5">Habitaciones (Mín)</label>
+                        <select 
+                          className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs"
+                          value={beds}
+                          onChange={(e) => setBeds(e.target.value)}
+                        >
+                          <option value="">Cualquiera</option>
+                          <option value="1">1+</option>
+                          <option value="2">2+</option>
+                          <option value="3">3+</option>
+                          <option value="4">4+</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-semibold text-gray-500 mb-1.5">Baños (Mín)</label>
+                        <select 
+                          className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs"
+                          value={baths}
+                          onChange={(e) => setBaths(e.target.value)}
+                        >
+                          <option value="">Cualquiera</option>
+                          <option value="1">1+</option>
+                          <option value="2">2+</option>
+                          <option value="3">3+</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-semibold text-gray-500 mb-1.5">Superficie Mínima (m²)</label>
+                      <input 
+                        type="number" 
+                        placeholder="Ej: 60" 
+                        className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs"
+                        value={minSqft}
+                        onChange={(e) => setMinSqft(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Footer buttons pinned to bottom */}
+                <div className="p-4 border-t border-gray-100 bg-gray-50 flex gap-3">
+                  <button
+                    onClick={() => { clearFilters(); setShowMobileFilters(false); }}
+                    className="flex-1 py-3 border border-gray-200 hover:border-gray-300 text-gray-650 rounded-xl font-bold text-sm bg-white"
+                  >
+                    Limpiar todo
+                  </button>
+                  <button
+                    onClick={() => { handleFilter(); setShowMobileFilters(false); }}
+                    className="flex-1 py-3 bg-blue-900 text-white rounded-xl font-bold text-sm hover:bg-blue-800"
+                  >
+                    Aplicar filtros
+                  </button>
+                </div>
+              </div>
+            </>
           )}
         </div>
       </div>

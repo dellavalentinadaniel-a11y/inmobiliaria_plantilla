@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Database } from 'lucide-react';
 import { seedDatabase } from '../services/seedService';
+import { Logo } from './Logo';
 
 interface LoginProps {
   onLoginSuccess: () => void;
@@ -41,9 +42,16 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
         <div className="absolute inset-0 bg-blue-900/60 mix-blend-multiply"></div>
         <div className="relative z-10 p-16 flex flex-col justify-between text-white h-full">
           <div>
-            <div className="text-4xl font-extrabold tracking-tighter flex items-center mb-6">
-              <span className="text-red-500 mr-2">///</span>
-              InmoFuture
+            <div className="flex items-center mb-6">
+              <Logo size={65} className="mr-3" />
+              <div className="flex flex-col justify-center">
+                <span className="text-3xl font-extrabold tracking-tight text-white leading-none">
+                  ROOS
+                </span>
+                <span className="text-xs font-bold tracking-[0.25em] text-gray-300 uppercase leading-none mt-1">
+                  propiedades
+                </span>
+              </div>
             </div>
             <h2 className="text-3xl font-bold leading-tight max-w-lg">
               Accedé a herramientas exclusivas para encontrar tu próximo hogar.
