@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, MapPin } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { FilterState } from '../types';
 
 interface PageHeaderProps {
@@ -11,10 +12,10 @@ interface PageHeaderProps {
 }
 
 const IMAGES = [
-  "https://lh3.googleusercontent.com/aida/ADBb0ug3z46xaWn3InpLBHWO-RPTQ5DJ5cM7D9_o75Cbu2BsGTt4dzLHfcHF4ht_YIiOpV7LXFS4mhyO_rvJDNL0OmEqsNcuwrrqen82nKdiul56kdPOpd3RFb2cn63YYDC23TuRZ-yjeJvlZXLAiFJ1OlOoDafzc00Htq-Co8Y-CZCQ4fWqvUcAT-QhhM9QBB68lOKx2gqctT9VWNxIYaTYrU_U2QrfFo4p6otL6UvoMgQK3incNuLmZe4R6Wo",
-  "https://lh3.googleusercontent.com/aida/ADBb0ujuxCFPoKGMVNHE3Ba4jJSQ5Db79jIbHiSFh4UItUFdDLoQy-SPnmH7DAx7mHYUBPVLny23uz7zRNa_Y0B9-ON_w66Ua5NcNVSHb8tcfEFuhYA57FKYTfIfhkMZUwNsHqpAK69G425RNeoS09JO5pOCXhKVdGfQNFBKTNXtK18LqZOEAWOuPxwCm43KY_gF8ZlHkm-joHFYR-_x8K1MMtaXCvVheIIi5uKIFRWU-N6EXHE8j0nZZnkyS_8",
-  "https://lh3.googleusercontent.com/aida/ADBb0ugmJXn0FBblOJNPXgh8p5fSognO-irFDKLMzzkeyAg-eBN9STASTexma6t3ttbxl9lBE441owc3kSfxdoLLd2gNvC-wdWlOfuE7gpg8ELPLjghlnPHZuVpzTGbl7-GRm0w5exmQARYObyk_trsPn6cmI0BIaPH2QA78q8dKVK7md6rO3_zg35jViDcAC2a_Ie9Ar-VOZkH3N4TjAZULl4S-AIOBAHPoua9HHz8MM0FT65tDwjpIozFHHd0",
-  "https://lh3.googleusercontent.com/aida/ADBb0ujGzJpBf-mlQMGPDlSa5M56Bm05jCEdJ2EkxTqEqkyeLbSVGSjfgVdlfugQhiqzlevSksUQ5HlK1rbTc8I-Vsrd6xhEUAOLp4ichLcgGaFlnh8PyHoYK2iTyv5kktCRoRixeTByLzcmIPvx7ay88B__GSYDnTarzoCA1JrYQ9hDSi51ekuDMIfGx9hj55KKmh0JJ5Cp815mc72yJR7RgYhET08pAa5TY3tvMZ212GiC2QJ56ysIJN9rS94"
+  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=2000",
+  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=2000",
+  "https://images.unsplash.com/photo-1600566753086-00f18efc2291?auto=format&fit=crop&q=80&w=2000",
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2000"
 ];
 
 export const PageHeader: React.FC<PageHeaderProps> = ({
@@ -48,36 +49,51 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 
   return (
     <div className={`relative ${heightClass} w-full bg-gray-900 flex flex-col justify-center items-center text-white overflow-hidden transition-all duration-500`}>
-      {/* Background Carrusel con transiciones suaves de opacidad */}
-      {IMAGES.map((img, index) => (
-        <div
-          key={index}
-          className={`absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-1000 ${
-            index === currentImageIndex ? 'opacity-50' : 'opacity-0'
-          }`}
-          style={{ 
-            backgroundImage: `url("${img}")`
-          }}
-        ></div>
-      ))}
+      {/* Background Carrusel con transiciones suaves de opacidad y zoom lento */}
+      <AnimatePresence>
+        <motion.div
+          key={currentImageIndex}
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 0.6, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.5, ease: "easeInOut" }}
+          className="absolute inset-0 z-0 bg-cover bg-center"
+          style={{ backgroundImage: `url("${IMAGES[currentImageIndex]}")` }}
+        />
+      </AnimatePresence>
       
       {/* Oscurecimiento con degradado */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div className="absolute inset-0 z-0 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent"></div>
 
       {/* Contenido */}
-      <div className="relative z-10 container mx-auto px-4 text-center">
-        <h1 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight drop-shadow-md">
+      <div className="relative z-10 container mx-auto px-4 text-center mt-12">
+        <motion.h1 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight drop-shadow-xl"
+        >
           {title}
-        </h1>
+        </motion.h1>
         {subtitle && (
-          <p className="text-base md:text-lg mb-8 text-gray-200 drop-shadow-sm max-w-2xl mx-auto">
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-lg md:text-xl mb-10 text-gray-200 drop-shadow-md max-w-2xl mx-auto"
+          >
             {subtitle}
-          </p>
+          </motion.p>
         )}
 
         {/* Buscador Condicional (generalmente para el Hero en la Home) */}
         {showSearch && onSearch && (
-          <div className="bg-white/95 backdrop-blur-sm p-2 rounded-xl shadow-2xl max-w-4xl mx-auto text-gray-800 animate-fade-in-up">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="bg-white/95 backdrop-blur-md p-3 rounded-2xl shadow-2xl max-w-4xl mx-auto text-gray-800"
+          >
             <div className="flex border-b border-gray-200 mb-4">
               <button 
                 className={`flex-1 py-3 font-semibold text-lg transition-colors ${activeTab === 'Sale' ? 'text-blue-900 border-b-2 border-blue-900 bg-blue-50/10' : 'text-gray-500 hover:text-gray-800'}`}
@@ -127,7 +143,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 Buscar
               </button>
             </div>
-          </div>
+          </motion.div>
         )}
       </div>
     </div>
