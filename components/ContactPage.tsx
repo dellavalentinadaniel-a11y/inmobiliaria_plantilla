@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, ArrowRight, MessageSquare, ShieldCheck } from 'lucide-react';
+import { PageHeader } from './PageHeader';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -40,21 +41,13 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 animate-fade-in py-12 md:py-16 font-sans">
-      <div className="container mx-auto px-4 max-w-7xl">
-        
-        {/* Page Title & Subtitle */}
-        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-          <span className="text-blue-900 font-extrabold tracking-wider uppercase text-xs mb-3.5 px-3 py-1 bg-blue-50/80 rounded-full inline-block border border-blue-100">
-            ¿En qué podemos ayudarte?
-          </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-5 leading-tight">
-            Contactate con Nosotros
-          </h1>
-          <p className="text-gray-500 text-base md:text-lg">
-            Dejanos tu consulta o visítanos en nuestras oficinas. Un asesor comercial se comunicará contigo a la brevedad para brindarte una atención personalizada.
-          </p>
-        </div>
+    <div className="min-h-screen bg-gray-50/50 animate-fade-in flex flex-col font-sans">
+      <PageHeader 
+        title="Contactate con Nosotros" 
+        subtitle="Dejanos tu consulta o visítanos en nuestras oficinas. Un asesor comercial se comunicará a la brevedad."
+        heightClass="h-[320px]"
+      />
+      <div className="container mx-auto px-4 py-12 md:py-16 max-w-7xl">
 
         {/* Main Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">

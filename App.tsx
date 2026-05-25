@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
+import { PageHeader } from './components/PageHeader';
 import { PropertyCard } from './components/PropertyCard';
 import { PropertyDetail } from './components/PropertyDetail';
 import { Login } from './components/Login';
@@ -241,7 +241,13 @@ const App: React.FC = () => {
       <main className="flex-grow">
         {currentView === 'home' && (
           <>
-            <Hero onSearch={handleSearch} />
+            <PageHeader 
+              title="Encontrá la propiedad de tus sueños" 
+              subtitle="La red inmobiliaria más grande te ayuda a encontrar tu próximo hogar."
+              showSearch={true}
+              onSearch={handleSearch}
+              heightClass="h-[75vh]"
+            />
             
             <Services />
 

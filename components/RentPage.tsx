@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PropertyCard } from './PropertyCard';
+import { PageHeader } from './PageHeader';
 import { getProperties } from '../services/dataService';
 import { Property, formatPrice } from '../types';
 import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon } from 'lucide-react';
@@ -193,14 +194,11 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
   return (
     <div className="min-h-screen bg-gray-50 animate-fade-in flex flex-col">
       {/* Page Header - Specific for Rent */}
-      <div className="bg-red-700 text-white py-8 md:py-12">
-        <div className="container mx-auto px-4">
-          <h1 className="text-2xl md:text-4xl font-bold mb-2 md:mb-4">Propiedades en Alquiler</h1>
-          <p className="text-red-100 text-sm md:text-lg max-w-2xl">
-            Encontrá tu próximo hogar temporal o a largo plazo con las mejores condiciones.
-          </p>
-        </div>
-      </div>
+      <PageHeader 
+        title="Propiedades en Alquiler" 
+        subtitle="Encontrá tu próximo hogar temporal o a largo plazo con las mejores condiciones."
+        heightClass="h-[320px]"
+      />
 
       {/* Filter Bar */}
       <div className="container mx-auto px-4 -mt-6 md:-mt-8 mb-8 z-20 relative font-sans">

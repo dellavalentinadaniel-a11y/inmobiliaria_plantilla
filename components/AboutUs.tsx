@@ -1,18 +1,16 @@
 import React from 'react';
 import { Building2, Users, Target, Award } from 'lucide-react';
+import { PageHeader } from './PageHeader';
 
 export const AboutUs: React.FC = () => {
   return (
-    <div className="min-h-screen bg-white animate-fade-in py-16">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-blue-900 font-bold tracking-wider uppercase text-sm mb-4 block">Quiénes Somos</span>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">Roos propiedades: Excelencia Inmobiliaria</h1>
-          <p className="text-gray-600 text-lg">
-            Combinamos años de experiencia en el mercado con lo último en tecnología para que encontrar tu próximo hogar sea una experiencia simple, transparente y efectiva.
-          </p>
-        </div>
+    <div className="min-h-screen bg-white animate-fade-in flex flex-col">
+      <PageHeader 
+        title="Quiénes Somos" 
+        subtitle="Roos propiedades: Excelencia Inmobiliaria. Combinamos experiencia y tecnología de vanguardia."
+        heightClass="h-[320px]"
+      />
+      <div className="container mx-auto px-4 py-16">
 
         {/* Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">

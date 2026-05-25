@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { getBlogPosts } from '../services/dataService';
 import { BlogPost } from '../types';
 import { Calendar, User, ArrowRight, Tag } from 'lucide-react';
+import { PageHeader } from './PageHeader';
 
 export const BlogPage: React.FC = () => {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
@@ -21,16 +22,12 @@ export const BlogPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 animate-fade-in">
-      {/* Hero Section */}
-      <div className="bg-white border-b border-gray-200 py-16">
-        <div className="container mx-auto px-4 text-center">
-          <span className="text-blue-900 font-bold tracking-wider uppercase text-sm mb-2 block">Roos Propiedades Blog</span>
-          <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-6">Noticias y Consejos Inmobiliarios</h1>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Mantenete informado sobre las últimas tendencias del mercado, consejos de inversión y guías para tu hogar.
-          </p>
-        </div>
-      </div>
+      {/* Hero Section with Carousel */}
+      <PageHeader 
+        title="Noticias y Consejos" 
+        subtitle="Mantenete informado sobre las últimas tendencias del mercado, consejos de inversión y guías prácticas para tu hogar."
+        heightClass="h-[320px]"
+      />
 
       {/* Featured Post (First one) */}
       <div className="container mx-auto px-4 py-12">

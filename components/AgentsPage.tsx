@@ -3,6 +3,7 @@ import { getAgents } from '../services/dataService';
 import { Agent } from '../types';
 import { Search, MapPin, Mail, Phone, User, Briefcase, Building2, ChevronRight, Award, MessageCircle, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { PageHeader } from './PageHeader';
 
 export const AgentsPage: React.FC = () => {
   const [agents, setAgents] = useState<Agent[]>([]);
@@ -29,46 +30,12 @@ export const AgentsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section with Presentation Text */}
-      <section className="relative pt-20 pb-32 overflow-hidden bg-gray-900">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-500 via-transparent to-transparent"></div>
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-3xl mx-auto text-center text-white"
-          >
-            <span className="inline-block px-4 py-1.5 mb-6 text-xs font-black uppercase tracking-[0.2em] bg-red-600 rounded-full">
-              Nuestro Equipo
-            </span>
-            <h1 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tighter">
-              Profesionales que transforman tu <span className="text-red-500 italic">futuro</span>
-            </h1>
-            <p className="text-gray-400 text-lg md:text-xl leading-relaxed mb-10">
-              Contamos con un equipo interdisciplinario de expertos apasionados por el sector inmobiliario. 
-              Nuestros brokers combinan años de experiencia, tecnología de vanguardia y una red global 
-              para asegurar que cada transacción sea exitosa, transparente y personalizada.
-            </p>
-            
-            <div className="flex flex-wrap justify-center gap-8 text-sm font-bold text-gray-300">
-              <div className="flex items-center space-x-2">
-                <Award className="w-5 h-5 text-red-500" />
-                <span>Asesoramiento Premium</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Briefcase className="w-5 h-5 text-red-500" />
-                <span>Expertos Certificados</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <MapPin className="w-5 h-5 text-red-500" />
-                <span>Alcance Nacional</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      {/* Hero Section with Carousel */}
+      <PageHeader 
+        title="Nuestro Equipo" 
+        subtitle="Brokers expertos que combinan años de experiencia, tecnología de vanguardia y una red global para asegurar el éxito en cada transacción."
+        heightClass="h-[360px]"
+      />
 
       {/* Search & Filter */}
       <div className="container mx-auto px-4 -mt-10 relative z-20">

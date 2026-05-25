@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PropertyCard } from './PropertyCard';
+import { PageHeader } from './PageHeader';
 import { getProperties } from '../services/dataService';
 import { Property, formatPrice } from '../types';
 import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon } from 'lucide-react';
@@ -195,14 +196,11 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
   return (
     <div className="min-h-screen bg-gray-50 animate-fade-in flex flex-col">
       {/* Page Header */}
-      <div className="bg-blue-900 text-white py-8 md:py-12">
-        <div className="container mx-auto px-4">
-          <h1 className="text-2xl md:text-4xl font-bold mb-2 md:mb-4">Propiedades en Venta</h1>
-          <p className="text-blue-200 text-sm md:text-lg max-w-2xl">
-            Explorá nuestra selección exclusiva de casas, departamentos y terrenos.
-          </p>
-        </div>
-      </div>
+      <PageHeader 
+        title="Propiedades en Venta" 
+        subtitle="Explorá nuestra selección exclusiva de casas, departamentos y terrenos."
+        heightClass="h-[320px]"
+      />
 
       {/* Filter Bar */}
       <div className="container mx-auto px-4 -mt-6 md:-mt-8 mb-8 z-20 relative font-sans">
