@@ -246,6 +246,311 @@ export const MOCK_PROPERTIES: Property[] = [
       phone: '+54 11 4444 5555'
     },
     status: 'available'
+  },
+  {
+    id: 'duplex-roca-1300',
+    title: 'Duplex en alquiler – Calle Roca 1300, Neuquén',
+    price: 2200000,
+    currency: 'ARS',
+    type: 'House',
+    operation: 'Rent',
+    location: 'Centro Oeste, Neuquén',
+    coordinates: { lat: -38.951600, lng: -68.064100 },
+    beds: 2,
+    baths: 2,
+    sqft: 110,
+    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.53.jpeg',
+    images: [
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.53.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.52.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.51.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.50.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.49.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.48.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.47.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.46.jpeg'
+    ],
+    description: 'Excelente duplex en alquiler ubicado estratégicamente en calle Roca 1300, en el Área Centro Oeste de Neuquén Capital. Cuenta con dos amplios dormitorios y un espacio adicional de oficina que ofrece la posibilidad de acondicionarlo como un dormitorio pequeño. Dispone de un toilette de recepción y un baño completo en planta alta. Cocina independiente totalmente equipada, comedor diario, living luminoso, garage privado y un cómodo balcón al frente.',
+    features: ['Dos Dormitorios', 'Oficina / Estudio', 'Toilette', 'Baño completo', 'Cocina', 'Comedor', 'Living', 'Garage', 'Balcón', 'Excelente Ubicación'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'dpto-tucuman-71',
+    title: 'Departamento un dormitorio – Neuquen',
+    price: 1100000,
+    currency: 'ARS',
+    type: 'Apartment',
+    operation: 'Rent',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.951200, lng: -68.058500 },
+    beds: 1,
+    baths: 1,
+    sqft: 50,
+    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.38-2.jpeg',
+    images: [
+      'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.38-2.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.39-1.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.38-1.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.39-2.jpeg'
+    ],
+    description: 'Departamento de un dormitorio en alquiler ubicado en Tucumán 71, en la Zona Centro de Neuquén Capital. Cuenta con un baño completo, living comedor luminoso, cocina integrada, balcón al contrafrente y calefacción por caldera individual. Sin cochera.',
+    features: ['Un Dormitorio', 'Un Baño Completo', 'Balcón', 'Calefacción por Caldera', 'Contrafrente', 'Zona Centro'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'duplex-matheu-251',
+    title: 'Duplex Dos Dormitorios',
+    price: 1200000,
+    currency: 'ARS',
+    type: 'House',
+    operation: 'Rent',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.948000, lng: -68.056000 },
+    beds: 2,
+    baths: 2,
+    sqft: 85,
+    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.38-2.jpeg',
+    images: [
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.38-2.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.39-2.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.38-1.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.39-1.jpeg'
+    ],
+    description: 'Excelente duplex de dos dormitorios ubicado estratégicamente en calle Matheu Domingo N° 251, Neuquén Capital. En planta baja cuenta con cocina, living comedor, baño de servicio/toilette, patio pequeño y entrada para auto. El primer piso posee dos acogedores dormitorios y un baño completo. Ubicación inmejorable a solo una cuadra del hipermercado COTO y dos cuadras de la Avenida Argentina.',
+    features: ['Dos Dormitorios', 'Baño de servicio', 'Patio Pequeño', 'Entrada para auto', 'Cerca de Hipermercado COTO', 'Dos cuadras de Av. Argentina'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'duplex-pilar-3921',
+    title: 'Duplex – tres dormitorios',
+    price: 1400000,
+    currency: 'ARS',
+    type: 'House',
+    operation: 'Rent',
+    location: 'Canal V, Neuquén',
+    coordinates: { lat: -38.958000, lng: -68.125000 },
+    beds: 3,
+    baths: 2,
+    sqft: 115,
+    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.08.jpeg',
+    images: [
+      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.08.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.12.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.09.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.10.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.11.jpeg'
+    ],
+    description: 'Hermoso y amplio duplex de tres dormitorios ubicado en la calle Pilar 3921, en el barrio Canal V, Neuquén Capital. Cuenta con dos baños completos, cocina equipada, living acogedor y cochera privada. Ideal para familias que busquen tranquilidad y comodidad en una zona residencial estupenda.',
+    features: ['Tres Dormitorios', 'Dos Baños', 'Cochera', 'Canal V', 'Ubicación Residencial', 'Amplitud y Luminosidad'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'dpto-carlos-h-rodriguez',
+    title: 'Dpto Carlos H Rodriguez',
+    price: 1150000,
+    currency: 'ARS',
+    type: 'Apartment',
+    operation: 'Rent',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.951500, lng: -68.062000 },
+    beds: 1,
+    baths: 1,
+    sqft: 48,
+    imageUrl: 'https://picsum.photos/800/600?random=88',
+    images: [
+      'https://picsum.photos/800/600?random=88',
+      'https://picsum.photos/800/600?random=89',
+      'https://picsum.photos/800/600?random=90'
+    ],
+    description: 'Departamento en alquiler ubicado sobre calle Carlos H Rodriguez 524, en el prestigioso microcentro de Neuquén Capital. Excelente unidad de un dormitorio con cocina comedor, baño de servicio completo y servicio de seguridad disponible. Ideal por su excelente conectividad a todos los centros comerciales y administrativos de la ciudad.',
+    features: ['Un Dormitorio', 'Cocina Comedor', 'Un Baño', 'Seguridad', 'Zona Centro', 'Ideal Estudiantes/Profesionales'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'terreno-villa-maria',
+    title: 'Terreno listo para construir – Neuquén',
+    price: 80000,
+    currency: 'USD',
+    type: 'Land',
+    operation: 'Sale',
+    location: 'Villa María, Neuquén',
+    coordinates: { lat: -38.9620, lng: -68.0515 },
+    beds: 0,
+    baths: 0,
+    sqft: 271,
+    imageUrl: 'https://picsum.photos/800/600?random=111',
+    images: [
+      'https://picsum.photos/800/600?random=111',
+      'https://picsum.photos/800/600?random=112',
+      'https://picsum.photos/800/600?random=113'
+    ],
+    description: 'Se vende excelente terreno de 271,3 m², ubicado en el Barrio Villa María, una zona estratégica que combina entorno residencial y comercial. Ubicación en San Pedro 1348 – Neuquén – Listo para construir. Cuenta con VEP vigente, permisos aprobados, escritura al día, movimiento de suelo y compactación ya realizado.',
+    features: ['Listo para Construir', 'VEP Vigente', 'Permisos Aprobados', 'Escritura al día', 'Movimiento de Suelo Hecho', 'Compactación Realizada', 'Barrio Villa María'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'dpto-bouquet-roldan-537',
+    title: 'Dpto dos dormitorios – Bouquet Roldan 537, Neuquén',
+    price: 135000,
+    currency: 'USD',
+    type: 'Apartment',
+    operation: 'Sale',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.9502, lng: -68.0691 },
+    beds: 2,
+    baths: 2,
+    sqft: 78,
+    imageUrl: 'https://picsum.photos/800/600?random=114',
+    images: [
+      'https://picsum.photos/800/600?random=114',
+      'https://picsum.photos/800/600?random=115',
+      'https://picsum.photos/800/600?random=116'
+    ],
+    description: 'Departamento ubicado en Bouquet Roldán 537, Neuquén. Cuenta con dos dormitorios, dos baños, cocina integrada, un cómodo living comedor muy luminoso, calefacción por losa radiante y un balcón al frente. Incluye cochera privada. El edificio cuenta con ascensor moderno, servicio de limpieza y seguridad en una excelente zona de la ciudad.',
+    features: ['Dos Dormitorios', 'Dos Baños', 'Losa Radiante', 'Balcón al frente', 'Cochera privada', 'Ascensor', 'Cerca de Comercios'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'casa-alta-barda-657',
+    title: 'Casa: Las Caléndulas 657, Alta Barda',
+    price: 185000,
+    currency: 'USD',
+    type: 'House',
+    operation: 'Sale',
+    location: 'Alta Barda, Neuquén',
+    coordinates: { lat: -38.9312, lng: -68.0652 },
+    beds: 3,
+    baths: 1,
+    sqft: 150,
+    imageUrl: 'https://picsum.photos/800/600?random=117',
+    images: [
+      'https://picsum.photos/800/600?random=117',
+      'https://picsum.photos/800/600?random=118',
+      'https://picsum.photos/800/600?random=119'
+    ],
+    description: 'Espectacular casa de tres dormitorios ubicada en calle Las Caléndulas 657, emblemático Barrio Alta Barda de Neuquén Capital. Cuenta con living comedor amplio, cocina integrada de calidad, un baño completo, lavadero independiente, hermoso patio parquizado y parrilla. Posee entrada apta para cuatro o más vehículos. Propiedad muy sólida en una zona súper tranquila y residencial, con un lote de 627 m² y 150 m² cubiertos. Se acepta propiedad de menor valor.',
+    features: ['Tres Dormitorios', 'Baño Completo', 'Patio Amplio', 'Parrilla', 'Lote de 627 m2', 'Entrada p/ 4 Vehículos', 'Lavadero Independiente', 'Alta Barda'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'terreno-santa-cruz-345',
+    title: 'Terreno en Centro de Neuquén',
+    price: 210000,
+    currency: 'USD',
+    type: 'Land',
+    operation: 'Sale',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.9556, lng: -68.0573 },
+    beds: 0,
+    baths: 0,
+    sqft: 400,
+    imageUrl: 'https://picsum.photos/800/600?random=120',
+    images: [
+      'https://picsum.photos/800/600?random=120',
+      'https://picsum.photos/800/600?random=121'
+    ],
+    description: 'Excelente terreno a la venta en calle Santa Cruz N° 345, en el corazón del Centro Sur de Neuquén Capital. Zona altamente comercial e ideal para desarrolladoras inmobiliarias. Cuenta con unas excelentes medidas de 10x40 metros (400 m² totales) con factibilidad constructiva.',
+    features: ['Terreno de 10x40', 'Zona Comercial', 'Ideal Desarrolladores', 'Centro Sur Neuquén', 'Servicios Completos', 'Lote Comercial'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'duplex-hilario-cuadros',
+    title: 'Duplex: Hilario Cuadros 2121, Cumelén',
+    price: 128000,
+    currency: 'USD',
+    type: 'House',
+    operation: 'Sale',
+    location: 'Cumelén, Neuquén',
+    coordinates: { lat: -38.9482, lng: -68.0850 },
+    beds: 2,
+    baths: 2,
+    sqft: 92,
+    imageUrl: 'https://picsum.photos/800/600?random=122',
+    images: [
+      'https://picsum.photos/800/600?random=122',
+      'https://picsum.photos/800/600?random=123',
+      'https://picsum.photos/800/600?random=124'
+    ],
+    description: 'Dúplex de diseño y categoría en calle Hilario Cuadros 2121, Neuquén Capital. Ubicación estratégica en el tranquilo barrio de Cumelén, con excelente conectividad, rodeado de servicios y comercios, y frente a escuelas de primer nivel. Distribuido en dos plantas: cuenta con dos dormitorios muy cómodos en planta alta, uno de ellos con baño en suite, cocina equipada, living luminoso, patio privado y entrada para vehículo.',
+    features: ['Dos Dormitorios', 'Baño en Suite', 'Barrio Cumelén', 'Frente a Escuelas', 'Acceso Rápido', 'Patio Privado', 'Cochera'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'predio-perticone-2000',
+    title: 'Predio de 8000 m² – Excelente Ubicación',
+    price: 2450000,
+    currency: 'USD',
+    type: 'Land',
+    operation: 'Sale',
+    location: 'Eugenio Perticone, Neuquén',
+    coordinates: { lat: -38.9568, lng: -68.0380 },
+    beds: 0,
+    baths: 0,
+    sqft: 8000,
+    imageUrl: 'https://picsum.photos/800/600?random=125',
+    images: [
+      'https://picsum.photos/800/600?random=125',
+      'https://picsum.photos/800/600?random=126',
+      'https://picsum.photos/800/600?random=127'
+    ],
+    description: 'Oportunidad única para emprendedores, pymes o grandes empresas de la región. Venta de predio industrial/comercial ubicado sobre el principal corredor de Neuquén: calle Eugenio Perticone al 2000 (Ruta 22). Con una superficie total aproximada de 8.000 m², incluye amplios depósitos industriales, oficinas funcionales totalmente listas para operar y una generosa playa de maniobras para camiones de gran porte. Ubicación privilegiada de accesos ultrarrápidos.',
+    features: ['Lote de 8000 m2', 'Eugenio Perticone', 'Ruta 22', 'Depósitos Cubiertos', 'Oficinas Listas', 'Playa de Maniobras', 'Acceso Industrial'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
   }
 ];
 

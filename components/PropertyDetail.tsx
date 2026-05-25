@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Property } from '../types';
+import { Property, openLightbox } from '../types';
 import { ArrowLeft, MapPin, Bed, Bath, Move, Share2, Printer, CheckCircle, Phone, MessageCircle, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 
 interface PropertyDetailProps {
@@ -27,6 +27,10 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
     setCurrentImageIndex(index);
   };
 
+  const handleMainImageClick = () => {
+    openLightbox(galleryImages, currentImageIndex, property.title);
+  };
+
   return (
     <div className="animate-fade-in pb-28 lg:pb-20">
       {/* Breadcrumb / Back */}
@@ -49,13 +53,22 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
             {/* Gallery Component */}
             <div className="mb-8 select-none">
               {/* Main Image Stage */}
-              <div className="relative rounded-xl overflow-hidden shadow-lg h-[400px] md:h-[500px] bg-gray-200 group">
+              <div 
+                onClick={handleMainImageClick}
+                className="relative rounded-xl overflow-hidden shadow-lg h-[400px] md:h-[500px] bg-gray-200 group cursor-zoom-in"
+                title="Haga clic para ampliar imagen"
+              >
                 <img 
                   src={galleryImages[currentImageIndex] || 'https://via.placeholder.com/800x600'} 
                   alt={`${property.title} - View ${currentImageIndex + 1}`} 
-                  className="w-full h-full object-cover transition-opacity duration-300"
+                  className="w-full h-full object-cover transition-all duration-300 group-hover:scale-[1.01]"
                 />
                 
+                {/* Visual Expand Icon */}
+                <div className="absolute top-4 right-4 bg-black/60 hover:bg-black text-white p-2.5 rounded-full backdrop-blur-sm shadow z-10 transition-all transform hover:scale-110 flex items-center justify-center">
+                  <Maximize2 className="w-5 h-5 text-gray-150" />
+                </div>
+
                 <div className="absolute top-4 left-4 bg-red-600 text-white font-bold py-1 px-3 rounded text-sm uppercase z-10">
                   {property.operation === 'Sale' ? 'En Venta' : 'En Alquiler'}
                 </div>

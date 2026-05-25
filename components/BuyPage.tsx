@@ -4,6 +4,7 @@ import { getProperties } from '../services/dataService';
 import { Property } from '../types';
 import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon } from 'lucide-react';
 import ReactDOMServer from 'react-dom/server';
+import { Pagination } from './Pagination';
 
 interface BuyPageProps {
   onPropertyClick: (property: Property) => void;
@@ -13,6 +14,12 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
   const [allProperties, setAllProperties] = useState<Property[]>([]);
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 9;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [properties]);
 
   useEffect(() => {
     const fetchProps = async () => {
@@ -536,15 +543,26 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
         <div className="flex-grow relative min-h-[500px]">
           {viewMode === 'list' ? (
             properties.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-16">
-                {properties.map(property => (
-                  <PropertyCard 
-                    key={property.id} 
-                    property={property} 
-                    onClick={onPropertyClick} 
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-10 animate-fade-in">
+                  {properties.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map(property => (
+                    <PropertyCard 
+                      key={property.id} 
+                      property={property} 
+                      onClick={onPropertyClick} 
+                    />
+                  ))}
+                </div>
+                <div className="pb-16">
+                  <Pagination
+                    currentPage={currentPage}
+                    totalItems={properties.length}
+                    itemsPerPage={itemsPerPage}
+                    onPageChange={setCurrentPage}
+                    accentColorClass="bg-blue-900"
                   />
-                ))}
-              </div>
+                </div>
+              </>
             ) : (
               <div className="text-center py-20 bg-white rounded-xl border border-gray-100 shadow-sm">
                 <Search className="w-16 h-16 text-gray-300 mx-auto mb-4" />

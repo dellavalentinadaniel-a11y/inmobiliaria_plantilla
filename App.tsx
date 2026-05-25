@@ -23,10 +23,41 @@ import { Property, FilterState, Development, BlogPost } from './types';
 import { MapPin, ArrowRight, Instagram, Facebook, Twitter, Linkedin, Calendar, User as UserIcon } from 'lucide-react';
 import { initFirebase, auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
+import { ImageLightbox } from './components/ImageLightbox';
 
 const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'agents' | 'blog' | 'agent-dashboard' | 'servicios'>('home');
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
+  const [lightbox, setLightbox] = useState<{
+    isOpen: boolean;
+    images: string[];
+    index: number;
+    title: string;
+  }>({
+    isOpen: false,
+    images: [],
+    index: 0,
+    title: '',
+  });
+
+  useEffect(() => {
+    const handleOpenLightbox = (e: any) => {
+      const { images, index, title } = e.detail || {};
+      if (images && images.length > 0) {
+        setLightbox({
+          isOpen: true,
+          images,
+          index: index || 0,
+          title: title || '',
+        });
+      }
+    };
+
+    window.addEventListener('open-lightbox', handleOpenLightbox);
+    return () => {
+      window.removeEventListener('open-lightbox', handleOpenLightbox);
+    };
+  }, []);
   const [allProperties, setAllProperties] = useState<Property[]>([]);
   const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
@@ -421,6 +452,14 @@ const App: React.FC = () => {
 
       <WhatsAppButton />
       <ChatWidget />
+
+      <ImageLightbox
+        isOpen={lightbox.isOpen}
+        images={lightbox.images}
+        initialIndex={lightbox.index}
+        title={lightbox.title}
+        onClose={() => setLightbox(prev => ({ ...prev, isOpen: false }))}
+      />
     </div>
   );
 };

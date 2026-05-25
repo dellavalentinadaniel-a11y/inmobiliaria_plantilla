@@ -114,3 +114,9 @@ export interface ChatMessage {
   role: 'user' | 'model';
   text: string;
 }
+
+export const openLightbox = (images: string[], index: number = 0, title: string = '') => {
+  window.dispatchEvent(new CustomEvent('open-lightbox', {
+    detail: { images, index, title }
+  }));
+};

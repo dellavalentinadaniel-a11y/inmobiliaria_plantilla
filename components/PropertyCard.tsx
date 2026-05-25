@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Property } from '../types';
-import { Bed, Bath, Move, Heart } from 'lucide-react';
+import { Property, openLightbox } from '../types';
+import { Bed, Bath, Move, Heart, Maximize2 } from 'lucide-react';
 
 interface PropertyCardProps {
   property: Property;
@@ -43,18 +43,35 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
     }
   };
 
+  const handleImageClick = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent triggering the card's onClick details view
+    const gallery = property.images && property.images.length > 0 
+      ? property.images 
+      : [property.imageUrl];
+    openLightbox(gallery, 0, property.title);
+  };
+
   return (
     <div 
       className="group bg-white rounded-lg shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer flex flex-col h-full"
       onClick={() => onClick(property)}
     >
       {/* Image Container */}
-      <div className="relative h-64 overflow-hidden">
+      <div className="relative h-64 overflow-hidden" onClick={handleImageClick}>
         <img 
           src={property.imageUrl || 'https://via.placeholder.com/800x600'} 
           alt={property.title} 
           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
         />
+        
+        {/* Hover zoom center overlay */}
+        <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+          <div className="bg-white/95 text-blue-900 font-bold px-4 py-2 rounded-full shadow-lg transform scale-90 group-hover:scale-100 transition-transform duration-300 flex items-center gap-1.5 text-xs uppercase tracking-wider">
+            <Maximize2 className="w-4 h-4" />
+            <span>Ver Fotos</span>
+          </div>
+        </div>
+
         <div className="absolute top-3 left-3 bg-blue-900 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">
           {property.operation === 'Sale' ? 'Venta' : 'Alquiler'}
         </div>
