@@ -12,6 +12,9 @@ import { AboutUs } from './components/AboutUs';
 import { AgentsPage } from './components/AgentsPage';
 import { BlogPage } from './components/BlogPage';
 import { Services } from './components/Services';
+import { ContactPage } from './components/ContactPage';
+import { LegalPages } from './components/LegalPages';
+import { CookieBanner } from './components/CookieBanner';
 import { MortgageCalculator } from './components/MortgageCalculator';
 import { Testimonials } from './components/Testimonials';
 import { Newsletter } from './components/Newsletter';
@@ -26,8 +29,9 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { ImageLightbox } from './components/ImageLightbox';
 
 const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'agents' | 'blog' | 'agent-dashboard' | 'servicios'>('home');
+  const [currentView, setCurrentView] = useState<'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'agents' | 'blog' | 'agent-dashboard' | 'servicios' | 'contacto' | 'legal'>('home');
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
+  const [legalSubTab, setLegalSubTab] = useState<'aviso-legal' | 'privacidad' | 'cookies'>('aviso-legal');
   const [lightbox, setLightbox] = useState<{
     isOpen: boolean;
     images: string[];
@@ -83,6 +87,17 @@ const App: React.FC = () => {
         setAllProperties(props);
         setFilteredProperties(props);
         setBlogPosts(posts);
+        
+        // Soporte de enlaces directos para propiedades compartidas
+        const params = new URLSearchParams(window.location.search);
+        const propertyId = params.get('property');
+        if (propertyId) {
+          const prop = props.find(p => p.id === propertyId);
+          if (prop) {
+            setSelectedProperty(prop);
+            setCurrentView('property');
+          }
+        }
       } finally {
         setLoading(false);
       }
@@ -168,6 +183,17 @@ const App: React.FC = () => {
     window.scrollTo(0, 0);
   };
 
+  const handleNavigateContact = () => {
+    setCurrentView('contacto');
+    window.scrollTo(0, 0);
+  };
+
+  const handleNavigateLegal = (tab: 'aviso-legal' | 'privacidad' | 'cookies') => {
+    setLegalSubTab(tab);
+    setCurrentView('legal');
+    window.scrollTo(0, 0);
+  };
+
   const handleLoginSuccess = () => {
     setCurrentView('agent-dashboard');
     window.scrollTo(0, 0);
@@ -210,6 +236,7 @@ const App: React.FC = () => {
         onNavigateAgents={handleNavigateAgents}
         onNavigateBlog={handleNavigateBlog}
         onNavigateServices={handleNavigateServices}
+        onNavigateContact={handleNavigateContact}
       />
 
       <main className="flex-grow">
@@ -353,6 +380,7 @@ const App: React.FC = () => {
           <PropertyDetail 
             property={selectedProperty} 
             onBack={handleBackToHome} 
+            onPropertyClick={handlePropertyClick}
           />
         )}
 
@@ -386,6 +414,14 @@ const App: React.FC = () => {
 
         {currentView === 'blog' && (
           <BlogPage />
+        )}
+
+        {currentView === 'contacto' && (
+          <ContactPage />
+        )}
+
+        {currentView === 'legal' && (
+          <LegalPages initialTab={legalSubTab} key={legalSubTab} />
         )}
       </main>
 
@@ -425,6 +461,7 @@ const App: React.FC = () => {
               <ul className="space-y-3 text-gray-400 text-sm">
                 <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateAbout(); }} className="hover:text-white transition-colors">Sobre Nosotros</a></li>
                 <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateBlog(); }} className="hover:text-white transition-colors">Novedades</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateContact(); }} className="hover:text-white transition-colors">Contacto</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Trabajá con nosotros</a></li>
               </ul>
             </div>
@@ -442,16 +479,18 @@ const App: React.FC = () => {
           
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
             <p>&copy; 2024 Roos propiedades. Todos los derechos reservados.</p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
-              <a href="#" className="hover:text-white">Términos y Condiciones</a>
-              <a href="#" className="hover:text-white">Política de Privacidad</a>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 md:mt-0">
+              <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('aviso-legal'); }} className="hover:text-white transition-colors">Términos y Aviso Legal</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('privacidad'); }} className="hover:text-white transition-colors">Política de Privacidad</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('cookies'); }} className="hover:text-white transition-colors">Política de Cookies</a>
             </div>
           </div>
         </div>
       </footer>
 
       <WhatsAppButton />
-      <ChatWidget />
+      <ChatWidget onNavigateContact={handleNavigateContact} />
+      <CookieBanner onNavigateToCookies={() => handleNavigateLegal('cookies')} />
 
       <ImageLightbox
         isOpen={lightbox.isOpen}

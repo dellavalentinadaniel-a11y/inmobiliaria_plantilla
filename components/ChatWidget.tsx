@@ -1,9 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Bot, User } from 'lucide-react';
+import { MessageSquare, X, Send, Bot, User, Mail } from 'lucide-react';
 import { ChatMessage } from '../types';
 import { sendMessageToGemini } from '../services/geminiService';
 
-export const ChatWidget: React.FC = () => {
+interface ChatWidgetProps {
+  onNavigateContact?: () => void;
+}
+
+export const ChatWidget: React.FC<ChatWidgetProps> = ({ onNavigateContact }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { role: 'model', text: '¡Hola! Soy RoosBot. ¿En qué puedo ayudarte hoy?' }
@@ -35,7 +39,7 @@ export const ChatWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans">
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans hidden md:flex">
       {isOpen && (
         <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 w-80 md:w-96 h-[500px] flex flex-col mb-4 overflow-hidden animate-fade-in-up">
           {/* Header */}
@@ -104,10 +108,12 @@ export const ChatWidget: React.FC = () => {
         </div>
       )}
 
-      {/* Toggle Button */}
+      {/* Toggle Button for Desktop (hidden on mobile) */}
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className={`${isOpen ? 'bg-red-600' : 'bg-blue-900'} hover:opacity-90 text-white p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center`}
+        className={`hidden md:flex ${isOpen ? 'bg-red-600' : 'bg-blue-900'} hover:opacity-90 text-white p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 items-center justify-center`}
+        title="Asistente de ayuda"
+        aria-label="Abrir chat de asistencia"
       >
         {isOpen ? <X className="w-7 h-7" /> : <MessageSquare className="w-7 h-7" />}
       </button>

@@ -1,19 +1,70 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Property, openLightbox } from '../types';
-import { ArrowLeft, MapPin, Bed, Bath, Move, Share2, Printer, CheckCircle, Phone, MessageCircle, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { 
+  ArrowLeft, MapPin, Bed, Bath, Move, Share2, Printer, 
+  CheckCircle, Phone, MessageCircle, ChevronLeft, ChevronRight, 
+  Maximize2, Instagram, Facebook, Linkedin, Link2, Check 
+} from 'lucide-react';
+import { getProperties } from '../services/dataService';
+import { PropertyCard } from './PropertyCard';
 
 interface PropertyDetailProps {
   property: Property;
   onBack: () => void;
+  onPropertyClick: (property: Property) => void;
 }
 
-export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack }) => {
+export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack, onPropertyClick }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  
+  const [recommended, setRecommended] = useState<Property[]>([]);
+  const [showShare, setShowShare] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [instagramNotification, setInstagramNotification] = useState(false);
+
   // Use property.images if available, otherwise fallback to imageUrl inside an array
   const galleryImages = property.images && property.images.length > 0 
     ? property.images 
     : [property.imageUrl];
+
+  useEffect(() => {
+    // Reset image index when switching properties
+    setCurrentImageIndex(0);
+    
+    let isMounted = true;
+    const loadRecommended = async () => {
+      try {
+        const allProps = await getProperties();
+        if (!isMounted) return;
+        
+        // Filter out current property
+        const candidates = allProps.filter(p => p.id !== property.id);
+        
+        // Score based on matches: same operation, same type, same city
+        const scored = candidates.map(p => {
+          let score = 0;
+          if (p.operation === property.operation) score += 3;
+          if (p.type === property.type) score += 2;
+          if (p.location.split(',')[0].trim() === property.location.split(',')[0].trim()) score += 1;
+          return { prop: p, score };
+        });
+        
+        // Sort descending, filter top 3
+        const sorted = scored
+          .sort((a, b) => b.score - a.score)
+          .map(x => x.prop)
+          .slice(0, 3);
+          
+        setRecommended(sorted);
+      } catch (err) {
+        console.error('Error loading recommended properties:', err);
+      }
+    };
+    
+    loadRecommended();
+    return () => {
+      isMounted = false;
+    };
+  }, [property.id]);
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1));
@@ -29,6 +80,33 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
   const handleMainImageClick = () => {
     openLightbox(galleryImages, currentImageIndex, property.title);
+  };
+
+  const shareUrl = `${window.location.origin}/?property=${property.id}`;
+  const shareText = `Mira esta propiedad en ROOS Propiedades: ${property.title}`;
+  
+  const shareLinks = {
+    whatsapp: `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`
+  };
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
+  const handleInstagramShare = () => {
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      setInstagramNotification(true);
+      setTimeout(() => setInstagramNotification(false), 3500);
+    });
+  };
+
+  const handlePrint = () => {
+    window.print();
   };
 
   return (
@@ -118,18 +196,33 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               )}
             </div>
 
-            <div className="mb-6">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{property.title}</h1>
-              <div className="flex items-center text-gray-600 text-lg">
-                <MapPin className="w-5 h-5 mr-2 text-red-600" />
-                <a 
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(property.location)}`} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="hover:text-blue-900 hover:underline transition-colors"
-                >
-                  {property.location}
-                </a>
+            <div className="mb-6 animate-fade-in">
+              <span className="text-[10px] bg-red-55 text-red-700 font-extrabold uppercase px-2.5 py-1 rounded-full tracking-wider border border-red-100 inline-block mb-2">
+                📍 Ubicación disponible
+              </span>
+              <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3 tracking-tight">{property.title}</h1>
+              
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-gray-50/50 p-3.5 rounded-xl border border-gray-150 text-gray-600 text-sm md:text-base">
+                <div className="flex items-center gap-2 font-medium text-gray-800">
+                  <MapPin className="w-5 h-5 text-red-650 shrink-0 animate-bounce" />
+                  <span>{property.location}</span>
+                </div>
+                
+                <div className="flex items-center gap-2 sm:border-l sm:border-gray-350 sm:pl-3">
+                  <a 
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(property.location)}`} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-950 rounded-lg transition-all border border-emerald-250/60 active:scale-95 shadow-sm"
+                    title="Visualizar ubicación en Google Maps"
+                  >
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Ver en Google Maps
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -210,14 +303,114 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                     {property.currency} {property.price.toLocaleString()}
                   </div>
                 </div>
-                <div className="flex gap-3 mb-4">
-                  <button className="flex-1 border border-gray-300 rounded-lg py-2 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors">
+                <div className="flex gap-3">
+                  <button 
+                    onClick={() => setShowShare(!showShare)}
+                    className={`flex-1 border rounded-lg py-2 flex items-center justify-center font-semibold transition-all ${
+                      showShare 
+                        ? 'bg-blue-900 border-blue-900 text-white shadow-md' 
+                        : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+                    }`}
+                  >
                     <Share2 className="w-4 h-4 mr-2" /> Compartir
                   </button>
-                  <button className="flex-1 border border-gray-300 rounded-lg py-2 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors">
+                  <button 
+                    onClick={handlePrint}
+                    className="flex-1 border border-gray-300 rounded-lg py-2 flex items-center justify-center text-gray-600 hover:bg-gray-50 font-semibold transition-colors"
+                  >
                     <Printer className="w-4 h-4 mr-2" /> Imprimir
                   </button>
                 </div>
+
+                {/* Social Share Drawer */}
+                {showShare && (
+                  <div className="mt-5 pt-5 border-t border-gray-100 animate-fade-in font-sans">
+                    <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Compartir publicación</p>
+                    <div className="grid grid-cols-4 gap-2 mb-4">
+                      {/* WhatsApp */}
+                      <a 
+                        href={shareLinks.whatsapp} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center gap-1 justify-center p-2 rounded-xl bg-green-50 hover:bg-green-100 text-green-600 hover:text-green-700 active:scale-95 transition-all"
+                        title="WhatsApp"
+                      >
+                        <MessageCircle className="w-5 h-5 fill-current" />
+                        <span className="text-[10px] font-semibold">WhatsApp</span>
+                      </a>
+                      
+                      {/* Facebook */}
+                      <a 
+                        href={shareLinks.facebook} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center gap-1 justify-center p-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 hover:text-blue-700 active:scale-95 transition-all"
+                        title="Facebook"
+                      >
+                        <Facebook className="w-5 h-5 fill-current" />
+                        <span className="text-[10px] font-semibold">Facebook</span>
+                      </a>
+
+                      {/* LinkedIn */}
+                      <a 
+                        href={shareLinks.linkedin} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center gap-1 justify-center p-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0077b5] hover:text-[#006294] active:scale-95 transition-all"
+                        title="LinkedIn"
+                      >
+                        <Linkedin className="w-5 h-5 fill-current" />
+                        <span className="text-[10px] font-semibold">LinkedIn</span>
+                      </a>
+
+                      {/* Instagram Help */}
+                      <button 
+                        onClick={handleInstagramShare}
+                        className="flex flex-col items-center gap-1 justify-center p-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-600 hover:text-pink-700 active:scale-95 transition-all"
+                        title="Historias de Instagram"
+                      >
+                        <Instagram className="w-5 h-5" />
+                        <span className="text-[10px] font-semibold">Instagram</span>
+                      </button>
+                    </div>
+
+                    {/* Copy Box */}
+                    <div className="relative flex items-center bg-gray-50 border border-gray-200 rounded-lg p-1">
+                      <input 
+                        type="text" 
+                        readOnly 
+                        value={shareUrl} 
+                        className="bg-transparent text-xs text-gray-500 px-2 py-1.5 focus:outline-none flex-grow truncate select-all"
+                      />
+                      <button 
+                        onClick={handleCopyLink}
+                        className={`text-xs font-bold px-3 py-1.5 rounded-md transition-all flex items-center gap-1 shrink-0 ${
+                          copied 
+                            ? 'bg-green-650 text-white' 
+                            : 'bg-blue-900 hover:bg-blue-800 text-white'
+                        }`}
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" />
+                            Listo
+                          </>
+                        ) : (
+                          <>
+                            <Link2 className="w-3.5 h-3.5" />
+                            Copiar
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    
+                    {instagramNotification && (
+                      <p className="text-[10px] text-pink-600 font-semibold mt-1.5 animate-pulse text-center">
+                        📸 ¡Enlace copiado! Ya puedes pegarlo en tus Historias o MDs de Instagram.
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Agent Card */}
@@ -251,6 +444,29 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
         </div>
       </div>
+
+      {/* Seccion Propiedades Recomendadas */}
+      {recommended.length > 0 && (
+        <div className="container mx-auto px-4 mt-16 border-t border-gray-100 pt-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
+            <div>
+              <span className="text-xs font-bold text-red-600 uppercase tracking-widest">Opciones similares</span>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-blue-900 mt-1">Propiedades Recomendadas</h2>
+              <p className="text-gray-500 mt-1">Otras propiedades que coinciden con tus criterios de búsqueda en la región</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {recommended.map((item) => (
+              <PropertyCard 
+                key={item.id} 
+                property={item} 
+                onClick={onPropertyClick} 
+              />
+            ))}
+          </div>
+        </div>
+      )}
       {/* Sticky Bottom Actions Bar (On Mobiles Only - hidden on LG) */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-100 p-3.5 flex justify-between items-center shadow-[0_-8px_30px_rgba(0,0,0,0.08)] px-5">
         <div className="flex flex-col">

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, User, Search, ChevronRight } from 'lucide-react';
+import { Menu, X, User, Search, ChevronRight, Mail } from 'lucide-react';
 import { Logo } from './Logo';
 
 interface HeaderProps {
@@ -11,6 +11,7 @@ interface HeaderProps {
   onNavigateAgents: () => void;
   onNavigateBlog: () => void;
   onNavigateServices: () => void;
+  onNavigateContact: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
@@ -21,7 +22,8 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigateAbout,
   onNavigateAgents,
   onNavigateBlog,
-  onNavigateServices
+  onNavigateServices,
+  onNavigateContact
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -43,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex space-x-4 lg:space-x-6 items-center text-gray-600 font-medium text-[10px] lg:text-xs xl:text-sm">
+          <nav className="hidden md:flex space-x-3 lg:space-x-5 xl:space-x-6 items-center text-gray-600 font-medium text-[10px] lg:text-xs xl:text-sm">
             <a 
               href="#" 
               onClick={(e) => { e.preventDefault(); onNavigateBuy(); }} 
@@ -86,13 +88,27 @@ export const Header: React.FC<HeaderProps> = ({
             >
               BLOG
             </a>
+            <a 
+              href="#" 
+              onClick={(e) => { e.preventDefault(); onNavigateContact(); }}
+              className="hover:text-blue-700 transition-colors font-semibold"
+            >
+              CONTACTO
+            </a>
           </nav>
 
           {/* Right Icons */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
+            <button 
+              onClick={onNavigateContact}
+              className="flex items-center text-white bg-blue-900 hover:bg-blue-800 px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-md active:scale-[0.98] gap-1.5"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Contactarse</span>
+            </button>
             <button 
               onClick={onNavigateLogin}
-              className="flex items-center text-gray-600 hover:text-blue-700"
+              className="flex items-center text-gray-600 hover:text-blue-700 font-semibold"
             >
               <User className="w-5 h-5 mr-1" />
               <span className="text-sm">Ingresar</span>
@@ -100,7 +116,15 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-3">
+            <button 
+              onClick={onNavigateContact}
+              className="p-2 text-blue-900 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-100 flex items-center justify-center"
+              title="Contacto"
+              aria-label="Contacto"
+            >
+              <Mail className="w-5.5 h-5.5" />
+            </button>
             <button 
               onClick={() => setIsMenuOpen(true)} 
               className="text-gray-700 focus:outline-none p-2 hover:bg-gray-100 rounded-lg transition-colors"
@@ -151,6 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
                   { label: 'Nosotros', action: onNavigateAbout },
                   { label: 'Agentes', action: onNavigateAgents },
                   { label: 'Blog', action: onNavigateBlog },
+                  { label: 'Contacto', action: onNavigateContact },
                 ].map((item, idx) => (
                   <button
                     key={idx}
