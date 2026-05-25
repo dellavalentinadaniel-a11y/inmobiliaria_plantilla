@@ -6,29 +6,56 @@ import { Property, Development, Agent, Office, BlogPost } from '../types';
 // Toggle this to use real Firestore data
 const USE_FIRESTORE = false;
 
+// Convert mock data to Argentine Pesos (ARS) in runtime
+const convertToArs = (p: Property): Property => {
+  if (p.currency === 'USD') {
+    return {
+      ...p,
+      currency: 'ARS',
+      price: p.price * 1000 // Tasa de conversión de prueba: 1 USD = 1000 ARS
+    };
+  }
+  return p;
+};
+
+const convertDevToArs = (d: Development): Development => {
+  if (d.currency === 'USD') {
+    return {
+      ...d,
+      currency: 'ARS',
+      priceFrom: d.priceFrom * 1000
+    };
+  }
+  return d;
+};
+
+// Local storage simulated DB with converted ARS prices
+let localProperties = MOCK_PROPERTIES.map(convertToArs);
+let localDevelopments = MOCK_DEVELOPMENTS.map(convertDevToArs);
+
 export const getProperties = async (): Promise<Property[]> => {
-  if (!USE_FIRESTORE || !db) return MOCK_PROPERTIES;
+  if (!USE_FIRESTORE || !db) return localProperties;
   
   try {
     const querySnapshot = await getDocs(collection(db, 'properties'));
-    if (querySnapshot.empty) return MOCK_PROPERTIES;
+    if (querySnapshot.empty) return localProperties;
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Property));
   } catch (error) {
     console.error('Error fetching properties:', error);
-    return MOCK_PROPERTIES;
+    return localProperties;
   }
 };
 
 export const getDevelopments = async (): Promise<Development[]> => {
-  if (!USE_FIRESTORE || !db) return MOCK_DEVELOPMENTS;
+  if (!USE_FIRESTORE || !db) return localDevelopments;
   
   try {
     const querySnapshot = await getDocs(collection(db, 'developments'));
-    if (querySnapshot.empty) return MOCK_DEVELOPMENTS;
+    if (querySnapshot.empty) return localDevelopments;
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Development));
   } catch (error) {
     console.error('Error fetching developments:', error);
-    return MOCK_DEVELOPMENTS;
+    return localDevelopments;
   }
 };
 
@@ -74,9 +101,14 @@ export const addProperty = async (property: Omit<Property, 'id'>): Promise<Prope
     }
   } else {
     // For mock data
-    const newProperty = { id: Date.now().toString(), ...property, status: 'available' as const };
-    MOCK_PROPERTIES.push(newProperty);
-    return newProperty;
+    const newProperty = { 
+      id: Date.now().toString(), 
+      ...property, 
+      status: 'available' as const 
+    };
+    const converted = convertToArs(newProperty as Property);
+    localProperties.push(converted);
+    return converted;
   }
 };
 
@@ -92,9 +124,10 @@ export const updateProperty = async (propertyId: string, updates: Partial<Proper
     }
   } else {
     // For mock data
-    const propertyIndex = MOCK_PROPERTIES.findIndex(p => p.id === propertyId);
+    const propertyIndex = localProperties.findIndex(p => p.id === propertyId);
     if (propertyIndex !== -1) {
-      MOCK_PROPERTIES[propertyIndex] = { ...MOCK_PROPERTIES[propertyIndex], ...updates };
+      const updated = { ...localProperties[propertyIndex], ...updates };
+      localProperties[propertyIndex] = convertToArs(updated);
       return true;
     }
     return false;
@@ -113,9 +146,9 @@ export const deleteProperty = async (propertyId: string): Promise<boolean> => {
     }
   } else {
     // For mock data
-    const propertyIndex = MOCK_PROPERTIES.findIndex(p => p.id === propertyId);
+    const propertyIndex = localProperties.findIndex(p => p.id === propertyId);
     if (propertyIndex !== -1) {
-      MOCK_PROPERTIES.splice(propertyIndex, 1);
+      localProperties.splice(propertyIndex, 1);
       return true;
     }
     return false;

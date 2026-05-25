@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Roos propiedades - Tu Inmobiliaria de Confianza</title>
+    <title>Roos Inmobiliaria | Propiedades de Lujo en Neuquén</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -11,18 +11,28 @@
           extend: {
             colors: {
               blue: {
-                50: '#f4f9f1',
-                100: '#e6f2e0',
-                200: '#cbe4c0',
-                300: '#a6d194',
-                400: '#7cb762',
-                500: '#5c9c42',
-                600: '#487c33',
+                50: '#f8ffee',
+                100: '#baef89',
+                200: '#bdf28c',
+                300: '#9cf972',
+                400: '#81dc59',
+                550: '#5c9c42',
+                500: '#2f8600',
+                600: '#246a00',
                 705: '#44752f',
-                700: '#3e6b2b',
-                800: '#47742c', // slightly darker green for hover effects
-                900: '#588f37', // official ROOS green
-                950: '#1d3311',
+                700: '#1a5200',
+                800: '#3d6913', // secondary organic green (olive)
+                900: '#3b9212', // primary green from Stitch design override
+                950: '#0d2000',
+              },
+              gray: {
+                50: '#fbf9f8', // background cálido de Stitch (Estate Heritage)
+                100: '#f0eded', // surface_container
+                200: '#eae7e7', // surface_container_high
+                300: '#e4e2e1', // surface_container_highest
+                400: '#c8c6c5', // tertiary_fixed_dim
+                500: '#5d5c5b', // neutral / text-muted de Stitch
+                900: '#1b1c1c', // on-surface / texto oscuro
               }
             }
           }
@@ -32,10 +42,11 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
       
       body {
-        font-family: 'Montserrat', sans-serif;
+        font-family: 'Rubik', sans-serif;
+        background-color: #fbf9f8;
       }
       
       .animate-fade-in {

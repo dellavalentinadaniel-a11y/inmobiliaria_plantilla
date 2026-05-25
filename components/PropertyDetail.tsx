@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Property, openLightbox } from '../types';
+import { Property, openLightbox, formatPrice } from '../types';
 import { 
   ArrowLeft, MapPin, Bed, Bath, Move, Share2, Printer, 
   CheckCircle, Phone, MessageCircle, ChevronLeft, ChevronRight, 
@@ -230,7 +230,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
             <div className="lg:hidden bg-white border border-gray-150 rounded-xl p-5 shadow-sm mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Precio de Lista</span>
-                <p className="text-3xl font-extrabold text-blue-900 mt-0.5">{property.currency} {property.price.toLocaleString()}</p>
+                <p className="text-3xl font-extrabold text-blue-900 mt-0.5">{formatPrice(property.price, property.currency)}</p>
               </div>
               <div className="flex w-full sm:w-auto gap-2.5">
                 <a 
@@ -298,9 +298,9 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               {/* Price Card */}
               <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
                 <div className="mb-4">
-                  <span className="text-gray-500 text-sm uppercase tracking-wide font-semibold">Precio de lista</span>
+                  <span className="text-gray-550 text-sm uppercase tracking-wide font-semibold">Precio de lista</span>
                   <div className="text-4xl font-bold text-blue-900 mt-1">
-                    {property.currency} {property.price.toLocaleString()}
+                    {formatPrice(property.price, property.currency)}
                   </div>
                 </div>
                 <div className="flex gap-3">
@@ -472,7 +472,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
         <div className="flex flex-col">
           <span className="text-[9px] text-gray-400 font-bold uppercase leading-none">Precio</span>
           <span className="text-xl font-extrabold text-blue-900 leading-tight mt-0.5">
-            {property.currency} {property.price.toLocaleString()}
+            {formatPrice(property.price, property.currency)}
           </span>
         </div>
         

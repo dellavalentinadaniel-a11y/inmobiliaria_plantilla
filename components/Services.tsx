@@ -25,24 +25,24 @@ export const Services: React.FC = () => {
       description: 'Te acompañamos en todo el proceso de búsqueda y negociación para encontrar tu propiedad ideal.',
       longDescription: 'Nuestro proceso de comercialización es integral. Para propietarios, realizamos un plan de marketing personalizado que incluye fotografía profesional, tours virtuales y máxima exposición en portales líderes. Para compradores o inquilinos, realizamos una búsqueda exhaustiva basada en tus necesidades reales, filtrando opciones y negociando las mejores condiciones para tu próximo hogar.',
       icon: Home,
-      imageUrl: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=600',
-      color: 'text-blue-400'
+      imageUrl: 'https://lh3.googleusercontent.com/aida/ADBb0ugmJXn0FBblOJNPXgh8p5fSognO-irFDKLMzzkeyAg-eBN9STASTexma6t3ttbxl9lBE441owc3kSfxdoLLd2gNvC-wdWlOfuE7gpg8ELPLjghlnPHZuVpzTGbl7-GRm0w5exmQARYObyk_trsPn6cmI0BIaPH2QA78q8dKVK7md6rO3_zg35jViDcAC2a_Ie9Ar-VOZkH3N4TjAZULl4S-AIOBAHPoua9HHz8MM0FT65tDwjpIozFHHd0',
+      color: 'text-blue-900'
     },
     {
       title: 'Administración',
       description: 'Gestión integral de alquileres, cobros y mantenimiento para que no tengas que preocuparte por nada.',
       longDescription: 'Liberate de las complicaciones diarias. Nos encargamos de la gestión total de tus contratos: desde la verificación de garantías y solvencia, hasta el cobro puntual de alquileres, el pago de impuestos y servicios, y la supervisión técnica de cualquier reparación necesaria. Tu inversión, garantizada y sin estrés.',
       icon: Building2,
-      imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=600',
-      color: 'text-green-400'
+      imageUrl: 'https://lh3.googleusercontent.com/aida/ADBb0ujGzJpBf-mlQMGPDlSa5M56Bm05jCEdJ2EkxTqEqkyeLbSVGSjfgVdlfugQhiqzlevSksUQ5HlK1rbTc8I-Vsrd6xhEUAOLp4ichLcgGaFlnh8PyHoYK2iTyv5kktCRoRixeTByLzcmIPvx7ay88B__GSYDnTarzoCA1JrYQ9hDSi51ekuDMIfGx9hj55KKmh0JJ5Cp815mc72yJR7RgYhET08pAa5TY3tvMZ212GiC2QJ56ysIJN9rS94',
+      color: 'text-blue-800'
     },
     {
       title: 'Tasaciones',
       description: 'Determinamos el valor real de mercado de tu propiedad con profesionalismo y objetividad.',
       longDescription: 'Valoramos tu patrimonio con datos reales. Realizamos estudios de mercado comparativos (CMA) analizando propiedades similares vendidas recientemente y la oferta actual. No solo te damos un número; te entregamos un informe profesional fundamentado que te permitirá decidir el precio correcto para vender de forma ágil y rentable.',
       icon: ClipboardCheck,
-      imageUrl: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=600',
-      color: 'text-purple-400'
+      imageUrl: 'https://lh3.googleusercontent.com/aida/ADBb0uj8798OtgNdigcH1luIsWsdIe_i_eoktPYZouOnCT-jA3nh12eyUjMxi8WZ_QMUoUlOCx1BHbzFAJYgo6FYLKW1ti1INO2TmjBZ2gYY1Pztzx70P1KRJXYoDMiiuCGDAk6id95tgUS3DCwMwoUKq47gtn_5WBjbt-yqM5y-vXp6ibn8ZhODYk6vEeYM7sRZz35ol-IcyI48JnNbVHIAI6tpUdu4PTVzxWV68O9BPpVupIbvJv-MOb26OG4',
+      color: 'text-gray-500'
     },
     {
       title: 'Seguros',
@@ -95,7 +95,7 @@ export const Services: React.FC = () => {
               initial={{ width: 0 }}
               whileInView={{ width: 80 }}
               viewport={{ once: true }}
-              className="h-1.5 bg-red-600 mx-auto rounded-full mb-8"
+              className="h-1.5 bg-blue-900 mx-auto rounded-full mb-8"
             />
             <motion.p 
               initial={{ opacity: 0 }}
@@ -132,7 +132,7 @@ export const Services: React.FC = () => {
                 {services.map((service, index) => (
                   <motion.div 
                     key={index} 
-                    className={`flex-shrink-0 relative h-[450px] rounded-3xl overflow-hidden shadow-2xl group/card cursor-pointer transition-all duration-300 ${selectedServiceIndex === index ? 'ring-4 ring-red-600 ring-offset-4 ring-offset-gray-50' : ''}`}
+                    className={`flex-shrink-0 relative h-[450px] rounded-3xl overflow-hidden shadow-2xl group/card cursor-pointer transition-all duration-300 ${selectedServiceIndex === index ? 'ring-4 ring-blue-900 ring-offset-4 ring-offset-gray-50' : ''}`}
                     style={{ width: `calc(${100 / itemsToShow}% - ${(8 * (itemsToShow - 1)) / itemsToShow}px)` }}
                     whileHover={{ y: -10 }}
                     onClick={() => setSelectedServiceIndex(index)}
@@ -159,7 +159,7 @@ export const Services: React.FC = () => {
                         {service.description}
                       </p>
                       
-                      <div className={`mt-8 h-1 bg-red-600 transition-all duration-500 rounded-full ${selectedServiceIndex === index ? 'w-full' : 'w-0 group-hover/card:w-full'}`} />
+                      <div className={`mt-8 h-1 bg-blue-900 transition-all duration-500 rounded-full ${selectedServiceIndex === index ? 'w-full' : 'w-0 group-hover/card:w-full'}`} />
                     </div>
                   </motion.div>
                 ))}
@@ -173,7 +173,7 @@ export const Services: React.FC = () => {
                   key={i}
                   onClick={() => setCurrentIndex(i)}
                   className={`h-2.5 rounded-full transition-all duration-300 ${
-                    currentIndex === i ? 'w-12 bg-red-600' : 'w-2.5 bg-gray-300 hover:bg-gray-400'
+                    currentIndex === i ? 'w-12 bg-blue-900' : 'w-2.5 bg-gray-300 hover:bg-gray-400'
                   }`}
                 />
               ))}
@@ -200,12 +200,12 @@ export const Services: React.FC = () => {
                     </div>
                     
                     <div className="md:w-3/4 flex flex-col">
-                      <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-4">¿Cómo podemos ayudarte?</span>
+                      <span className="text-blue-900 font-black uppercase tracking-[0.2em] text-xs mb-4">¿Cómo podemos ayudarte?</span>
                       <p className="text-gray-600 text-lg md:text-xl leading-relaxed italic mb-8">
                         "{services[selectedServiceIndex].longDescription}"
                       </p>
                       <div className="flex flex-wrap gap-4">
-                        <button className="px-8 py-4 bg-gray-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-red-600 transition-all shadow-xl shadow-gray-200">
+                        <button className="px-8 py-4 bg-gray-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-blue-900 transition-all shadow-xl shadow-gray-200">
                           Solicitar Asesoramiento
                         </button>
                         <button className="px-8 py-4 bg-gray-50 text-gray-900 border border-gray-100 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-white transition-all">

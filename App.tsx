@@ -3,7 +3,6 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { PropertyCard } from './components/PropertyCard';
 import { PropertyDetail } from './components/PropertyDetail';
-import { ChatWidget } from './components/ChatWidget';
 import { Login } from './components/Login';
 import { AgentDashboard } from './components/AgentDashboard';
 import { BuyPage } from './components/BuyPage';
@@ -489,7 +488,6 @@ const App: React.FC = () => {
       </footer>
 
       <WhatsAppButton />
-      <ChatWidget onNavigateContact={handleNavigateContact} />
       <CookieBanner onNavigateToCookies={() => handleNavigateLegal('cookies')} />
 
       <ImageLightbox

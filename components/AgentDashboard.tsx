@@ -32,7 +32,7 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { addProperty, getProperties, updateProperty, deleteProperty, updateAgent, getAgents } from '../services/dataService';
-import { Property, Contract, Agent, VisibilitySettings } from '../types';
+import { Property, Contract, Agent, VisibilitySettings, formatPrice } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
 
 type Tab = 'overview' | 'sales' | 'rentals' | 'messages' | 'emailMarketing' | 'settings';
@@ -459,10 +459,10 @@ export const AgentDashboard: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Precio (USD)</label>
+                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Precio ($)</label>
                         <input 
                           type="number" 
-                          placeholder="Precio en Dólares" 
+                          placeholder="Precio en Pesos" 
                           value={newProperty.price || ''}
                           onChange={e => setNewProperty({...newProperty, price: Number(e.target.value)})}
                           className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none" 
@@ -838,7 +838,7 @@ export const AgentDashboard: React.FC = () => {
                             </td>
                             <td className="py-6 px-4 text-sm font-medium text-gray-600">{p.type}</td>
                             <td className="py-6 px-4">
-                              <p className="text-sm font-black text-gray-900">U$D {p.price.toLocaleString()}</p>
+                              <p className="text-sm font-black text-gray-900">{formatPrice(p.price, p.currency)}</p>
                             </td>
                             <td className="py-6 px-4">
                               <select 

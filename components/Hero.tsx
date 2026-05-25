@@ -20,7 +20,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center"
         style={{ 
-          backgroundImage: 'url("https://picsum.photos/1920/1080?grayscale")',
+          backgroundImage: 'url("https://lh3.googleusercontent.com/aida/ADBb0ug3z46xaWn3InpLBHWO-RPTQ5DJ5cM7D9_o75Cbu2BsGTt4dzLHfcHF4ht_YIiOpV7LXFS4mhyO_rvJDNL0OmEqsNcuwrrqen82nKdiul56kdPOpd3RFb2cn63YYDC23TuRZ-yjeJvlZXLAiFJ1OlOoDafzc00Htq-Co8Y-CZCQ4fWqvUcAT-QhhM9QBB68lOKx2gqctT9VWNxIYaTYrU_U2QrfFo4p6otL6UvoMgQK3incNuLmZe4R6Wo")',
           opacity: 0.6
         }}
       ></div>
@@ -38,13 +38,13 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
         <div className="bg-white/95 backdrop-blur-sm p-2 rounded-xl shadow-2xl max-w-4xl mx-auto text-gray-800">
           <div className="flex border-b border-gray-200 mb-4">
             <button 
-              className={`flex-1 py-3 font-semibold text-lg transition-colors ${activeTab === 'Sale' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-500 hover:text-gray-800'}`}
+              className={`flex-1 py-3 font-semibold text-lg transition-colors ${activeTab === 'Sale' ? 'text-blue-900 border-b-2 border-blue-900 bg-blue-50/10' : 'text-gray-500 hover:text-gray-800'}`}
               onClick={() => setActiveTab('Sale')}
             >
               Comprar
             </button>
             <button 
-              className={`flex-1 py-3 font-semibold text-lg transition-colors ${activeTab === 'Rent' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-500 hover:text-gray-800'}`}
+              className={`flex-1 py-3 font-semibold text-lg transition-colors ${activeTab === 'Rent' ? 'text-blue-900 border-b-2 border-blue-900 bg-blue-50/10' : 'text-gray-500 hover:text-gray-800'}`}
               onClick={() => setActiveTab('Rent')}
             >
               Alquilar

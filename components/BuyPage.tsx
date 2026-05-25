@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PropertyCard } from './PropertyCard';
 import { getProperties } from '../services/dataService';
-import { Property } from '../types';
+import { Property, formatPrice } from '../types';
 import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon } from 'lucide-react';
 import ReactDOMServer from 'react-dom/server';
 import { Pagination } from './Pagination';
@@ -145,7 +145,7 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
             </div>
             <div class="p-3 bg-white rounded-b-lg shadow-sm">
               <h3 class="font-bold text-gray-800 text-sm mb-1 truncate">${property.title}</h3>
-              <p class="text-blue-900 font-bold text-base mb-1">${property.currency} ${property.price.toLocaleString()}</p>
+              <p class="text-blue-900 font-bold text-base mb-1">${formatPrice(property.price, property.currency)}</p>
               <div class="flex items-center text-gray-500 text-xs gap-2">
                 <span class="flex items-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mr-1"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg> ${property.beds}</span>
                 <span class="flex items-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mr-1"><path d="M9 21h6"/><path d="M10 4h4"/><path d="M5 21V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14"/><path d="M10 10h4v4h-4z"/></svg> ${property.baths}</span>
@@ -242,7 +242,7 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
 
             {/* Price */}
             <div className="w-full">
-              <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Precio Máximo (USD)</label>
+              <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Precio Máximo ($)</label>
               <input 
                 type="number" 
                 placeholder="Ej: 200000" 
@@ -434,7 +434,7 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
 
                   {/* Price input */}
                   <div>
-                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Precio Máximo (USD)</label>
+                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Precio Máximo ($)</label>
                     <input 
                       type="number" 
                       placeholder="Ej: 200000" 
