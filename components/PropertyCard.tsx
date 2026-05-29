@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Property, openLightbox, formatPrice } from '../types';
+import { Property, openLightbox } from '../types';
 import { Bed, Bath, Move, Heart, Maximize2 } from 'lucide-react';
 
 interface PropertyCardProps {
@@ -62,6 +62,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
           src={property.imageUrl || 'https://via.placeholder.com/800x600'} 
           alt={property.title} 
           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
         />
         
         {/* Hover zoom center overlay */}
@@ -91,7 +92,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
 
         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
           <p className="text-white font-bold text-2xl">
-            {formatPrice(property.price, property.currency)}
+            $ {property.price.toLocaleString('es-AR')}
           </p>
         </div>
       </div>
@@ -125,6 +126,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
             src={property.agent.photo || 'https://via.placeholder.com/40'} 
             alt={property.agent.name} 
             className="w-10 h-10 rounded-full border-2 border-white shadow-sm mr-3"
+            loading="lazy"
           />
           <div>
             <p className="text-xs text-gray-500 uppercase tracking-wider">Agente</p>

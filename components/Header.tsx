@@ -8,7 +8,6 @@ interface HeaderProps {
   onNavigateBuy: () => void;
   onNavigateRent: () => void;
   onNavigateAbout: () => void;
-  onNavigateAgents: () => void;
   onNavigateBlog: () => void;
   onNavigateServices: () => void;
   onNavigateContact: () => void;
@@ -20,7 +19,6 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigateBuy, 
   onNavigateRent, 
   onNavigateAbout,
-  onNavigateAgents,
   onNavigateBlog,
   onNavigateServices,
   onNavigateContact
@@ -76,24 +74,10 @@ export const Header: React.FC<HeaderProps> = ({
             </a>
             <a 
               href="#" 
-              onClick={(e) => { e.preventDefault(); onNavigateAgents(); }}
-              className="hover:text-blue-700 transition-colors"
-            >
-              AGENTES
-            </a>
-            <a 
-              href="#" 
               onClick={(e) => { e.preventDefault(); onNavigateBlog(); }}
               className="hover:text-blue-700 transition-colors"
             >
               BLOG
-            </a>
-            <a 
-              href="#" 
-              onClick={(e) => { e.preventDefault(); onNavigateContact(); }}
-              className="hover:text-blue-700 transition-colors font-semibold"
-            >
-              CONTACTO
             </a>
           </nav>
 
@@ -173,9 +157,7 @@ export const Header: React.FC<HeaderProps> = ({
                   { label: 'Alquilar', action: onNavigateRent },
                   { label: 'Servicios', action: onNavigateServices },
                   { label: 'Nosotros', action: onNavigateAbout },
-                  { label: 'Agentes', action: onNavigateAgents },
                   { label: 'Blog', action: onNavigateBlog },
-                  { label: 'Contacto', action: onNavigateContact },
                 ].map((item, idx) => (
                   <button
                     key={idx}

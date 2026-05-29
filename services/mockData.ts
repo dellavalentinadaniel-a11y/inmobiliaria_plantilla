@@ -4,7 +4,7 @@ export const MOCK_PROPERTIES: Property[] = [
   {
     id: '1',
     title: 'Moderno Apartamento en Palermo Hollywood',
-    price: 215000,
+    price: 250000,
     currency: 'USD',
     type: 'Apartment',
     operation: 'Sale',
@@ -13,9 +13,13 @@ export const MOCK_PROPERTIES: Property[] = [
     beds: 2,
     baths: 2,
     sqft: 85,
-    imageUrl: 'https://lh3.googleusercontent.com/aida/ADBb0ujuxCFPoKGMVNHE3Ba4jJSQ5Db79jIbHiSFh4UItUFdDLoQy-SPnmH7DAx7mHYUBPVLny23uz7zRNa_Y0B9-ON_w66Ua5NcNVSHb8tcfEFuhYA57FKYTfIfhkMZUwNsHqpAK69G425RNeoS09JO5pOCXhKVdGfQNFBKTNXtK18LqZOEAWOuPxwCm43KY_gF8ZlHkm-joHFYR-_x8K1MMtaXCvVheIIi5uKIFRWU-N6EXHE8j0nZZnkyS_8',
+    imageUrl: 'https://picsum.photos/800/600?random=1',
     images: [
-      'https://lh3.googleusercontent.com/aida/ADBb0ujuxCFPoKGMVNHE3Ba4jJSQ5Db79jIbHiSFh4UItUFdDLoQy-SPnmH7DAx7mHYUBPVLny23uz7zRNa_Y0B9-ON_w66Ua5NcNVSHb8tcfEFuhYA57FKYTfIfhkMZUwNsHqpAK69G425RNeoS09JO5pOCXhKVdGfQNFBKTNXtK18LqZOEAWOuPxwCm43KY_gF8ZlHkm-joHFYR-_x8K1MMtaXCvVheIIi5uKIFRWU-N6EXHE8j0nZZnkyS_8'
+      'https://picsum.photos/800/600?random=1',
+      'https://picsum.photos/800/600?random=101',
+      'https://picsum.photos/800/600?random=102',
+      'https://picsum.photos/800/600?random=103',
+      'https://picsum.photos/800/600?random=104'
     ],
     description: 'Espectacular unidad con vista abierta, amenities de lujo y ubicación privilegiada cerca de los mejores restaurantes.',
     features: ['Piscina', 'Gimnasio', 'Seguridad 24hs', 'Balcón Aterrazado'],
@@ -38,9 +42,12 @@ export const MOCK_PROPERTIES: Property[] = [
     beds: 4,
     baths: 3,
     sqft: 280,
-    imageUrl: 'https://lh3.googleusercontent.com/aida/ADBb0ugmJXn0FBblOJNPXgh8p5fSognO-irFDKLMzzkeyAg-eBN9STASTexma6t3ttbxl9lBE441owc3kSfxdoLLd2gNvC-wdWlOfuE7gpg8ELPLjghlnPHZuVpzTGbl7-GRm0w5exmQARYObyk_trsPn6cmI0BIaPH2QA78q8dKVK7md6rO3_zg35jViDcAC2a_Ie9Ar-VOZkH3N4TjAZULl4S-AIOBAHPoua9HHz8MM0FT65tDwjpIozFHHd0',
+    imageUrl: 'https://picsum.photos/800/600?random=2',
     images: [
-      'https://lh3.googleusercontent.com/aida/ADBb0ugmJXn0FBblOJNPXgh8p5fSognO-irFDKLMzzkeyAg-eBN9STASTexma6t3ttbxl9lBE441owc3kSfxdoLLd2gNvC-wdWlOfuE7gpg8ELPLjghlnPHZuVpzTGbl7-GRm0w5exmQARYObyk_trsPn6cmI0BIaPH2QA78q8dKVK7md6rO3_zg35jViDcAC2a_Ie9Ar-VOZkH3N4TjAZULl4S-AIOBAHPoua9HHz8MM0FT65tDwjpIozFHHd0'
+      'https://picsum.photos/800/600?random=2',
+      'https://picsum.photos/800/600?random=201',
+      'https://picsum.photos/800/600?random=202',
+      'https://picsum.photos/800/600?random=203'
     ],
     description: 'Diseño de autor, amplios ventanales, jardín parquizado con riego automático y piscina climatizada.',
     features: ['Jardín', 'Piscina', 'Cochera Doble', 'Parrilla'],
@@ -63,9 +70,11 @@ export const MOCK_PROPERTIES: Property[] = [
     beds: 0,
     baths: 1,
     sqft: 45,
-    imageUrl: 'https://lh3.googleusercontent.com/aida/ADBb0ujGzJpBf-mlQMGPDlSa5M56Bm05jCEdJ2EkxTqEqkyeLbSVGSjfgVdlfugQhiqzlevSksUQ5HlK1rbTc8I-Vsrd6xhEUAOLp4ichLcgGaFlnh8PyHoYK2iTyv5kktCRoRixeTByLzcmIPvx7ay88B__GSYDnTarzoCA1JrYQ9hDSi51ekuDMIfGx9hj55KKmh0JJ5Cp815mc72yJR7RgYhET08pAa5TY3tvMZ212GiC2QJ56ysIJN9rS94',
+    imageUrl: 'https://picsum.photos/800/600?random=3',
     images: [
-      'https://lh3.googleusercontent.com/aida/ADBb0ujGzJpBf-mlQMGPDlSa5M56Bm05jCEdJ2EkxTqEqkyeLbSVGSjfgVdlfugQhiqzlevSksUQ5HlK1rbTc8I-Vsrd6xhEUAOLp4ichLcgGaFlnh8PyHoYK2iTyv5kktCRoRixeTByLzcmIPvx7ay88B__GSYDnTarzoCA1JrYQ9hDSi51ekuDMIfGx9hj55KKmh0JJ5Cp815mc72yJR7RgYhET08pAa5TY3tvMZ212GiC2QJ56ysIJN9rS94'
+      'https://picsum.photos/800/600?random=3',
+      'https://picsum.photos/800/600?random=301',
+      'https://picsum.photos/800/600?random=302'
     ],
     description: 'Oficina lista para entrar, aire acondicionado central, piso técnico y excelente acceso a transporte. Ideal para consultorio o estudio profesional.',
     features: ['Seguridad', 'Aire Acondicionado', 'Ascensor', 'Cerca de subte', 'Recepción'],
@@ -773,3 +782,18 @@ export const MOCK_BLOG_POSTS: BlogPost[] = [
     category: 'Inversión'
   }
 ];
+
+// Dynamically convert all USD prices to ARS in-place (at a 1 USD = 1000 ARS exchange rate)
+MOCK_PROPERTIES.forEach(p => {
+  if (p.currency === 'USD') {
+    p.price = p.price * 1000;
+    p.currency = 'ARS';
+  }
+});
+
+MOCK_DEVELOPMENTS.forEach(d => {
+  if (d.currency === 'USD') {
+    d.priceFrom = d.priceFrom * 1000;
+    d.currency = 'ARS';
+  }
+});

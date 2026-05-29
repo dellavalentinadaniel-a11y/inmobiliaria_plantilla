@@ -1,44 +1,56 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  LayoutDashboard, 
   Home, 
-  MessageSquare, 
-  Briefcase, 
-  Settings, 
-  BarChart3, 
   PlusCircle, 
   Search, 
   Bell, 
   LogOut, 
-  MoreVertical,
-  TrendingUp,
-  Clock,
-  CheckCircle2,
-  AlertCircle,
-  ChevronRight,
-  Filter,
-  MapPin,
-  Camera,
-  Trash2,
-  Edit,
-  FileText,
-  X,
-  Mail,
-  Eye,
-  EyeOff,
-  User,
-  Phone,
-  Globe,
-  MessageCircle
+  Clock, 
+  CheckCircle2, 
+  AlertCircle, 
+  Filter, 
+  MapPin, 
+  Camera, 
+  Trash2, 
+  Edit, 
+  FileText, 
+  X, 
+  Eye, 
+  EyeOff, 
+  User, 
+  Phone, 
+  Globe, 
+  MessageCircle,
+  Briefcase,
+  BookOpen,
+  Calendar,
+  Sparkles,
+  ArrowRight,
+  Bold,
+  Italic,
+  Heading,
+  Quote,
+  List as ListIcon
 } from 'lucide-react';
-import { addProperty, getProperties, updateProperty, deleteProperty, updateAgent, getAgents } from '../services/dataService';
-import { Property, Contract, Agent, VisibilitySettings, formatPrice } from '../types';
+import { 
+  addProperty, 
+  getProperties, 
+  updateProperty, 
+  deleteProperty, 
+  updateAgent, 
+  getAgents,
+  getBlogPosts,
+  addBlogPost,
+  updateBlogPost,
+  deleteBlogPost
+} from '../services/dataService';
+import { Property, Contract, Agent, VisibilitySettings, BlogPost } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
 
-type Tab = 'overview' | 'sales' | 'rentals' | 'messages' | 'emailMarketing' | 'settings';
+type Tab = 'sales' | 'availableRentals' | 'rentedProperties' | 'blogManager';
 
 export const AgentDashboard: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<Tab>('overview');
+  const [activeTab, setActiveTab] = useState<Tab>('sales');
   const [showForm, setShowForm] = useState(false);
   const [editingProperty, setEditingProperty] = useState<Property | null>(null);
   const [showContractModal, setShowContractModal] = useState(false);
@@ -72,6 +84,24 @@ export const AgentDashboard: React.FC = () => {
   const [activeProperties, setActiveProperties] = useState<Property[]>([]);
   const [stats, setStats] = useState({ available: 0, sold: 0, rented: 0 });
 
+  // Blog states
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+  const [editingBlogPost, setEditingBlogPost] = useState<BlogPost | null>(null);
+  const [showBlogForm, setShowBlogForm] = useState(false);
+  const [blogPreviewPost, setBlogPreviewPost] = useState<BlogPost | null>(null);
+  const [blogSearchQuery, setBlogSearchQuery] = useState('');
+  const [editorActiveTab, setEditorActiveTab] = useState<'editor' | 'preview'>('editor');
+  
+  const [newBlogPost, setNewBlogPost] = useState({
+    title: '',
+    excerpt: '',
+    content: '',
+    author: '',
+    category: 'Tendencias',
+    imageUrl: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+    date: ''
+  });
+
   const predefinedFeatures = ['Cochera', 'Piscina', 'Balcón', 'Seguridad 24hs', 'Gimnasio', 'SUM'];
 
   useEffect(() => {
@@ -79,6 +109,11 @@ export const AgentDashboard: React.FC = () => {
       const props = await getProperties();
       setActiveProperties(props);
       updateStats(props);
+    };
+
+    const fetchBlogData = async () => {
+      const posts = await getBlogPosts();
+      setBlogPosts(posts);
     };
 
     const fetchAgentData = async () => {
@@ -103,6 +138,7 @@ export const AgentDashboard: React.FC = () => {
     };
 
     fetchProps();
+    fetchBlogData();
     fetchAgentData();
   }, []);
 
@@ -299,7 +335,7 @@ export const AgentDashboard: React.FC = () => {
     } else {
       const propertyToCreate: Omit<Property, 'id'> = {
         ...newProperty,
-        currency: 'USD',
+        currency: 'ARS',
         coordinates: { lat: 0, lng: 0 },
         imageUrl: coverImage || 'https://picsum.photos/800/600?random=100',
         images: galleryImages,
@@ -323,6 +359,142 @@ export const AgentDashboard: React.FC = () => {
     setGalleryImages([]);
   };
 
+  // Blog Management handlers
+  const handleSaveBlogPost = async () => {
+    if (!newBlogPost.title.trim()) {
+      alert('Por favor, ingresá un título para el artículo.');
+      return;
+    }
+    
+    if (!newBlogPost.excerpt.trim()) {
+      alert('Por favor, ingresá un resumen descriptivo.');
+      return;
+    }
+
+    const postData: Omit<BlogPost, 'id'> = {
+      title: newBlogPost.title,
+      excerpt: newBlogPost.excerpt,
+      content: newBlogPost.content || 'Sin contenido.',
+      author: newBlogPost.author || currentAgent?.name || 'Roos Propiedades',
+      category: newBlogPost.category || 'Tendencias',
+      imageUrl: newBlogPost.imageUrl || 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+      date: newBlogPost.date || new Date().toISOString().split('T')[0]
+    };
+
+    if (editingBlogPost) {
+      const success = await updateBlogPost(editingBlogPost.id, postData);
+      if (success) {
+        setBlogPosts(prev => prev.map(p => p.id === editingBlogPost.id ? { ...p, ...postData } : p));
+        alert('Artículo actualizado con éxito');
+      }
+    } else {
+      const created = await addBlogPost(postData);
+      if (created) {
+        setBlogPosts(prev => [...prev, created]);
+        alert('Artículo publicado con éxito');
+      }
+    }
+    
+    setShowBlogForm(false);
+    setEditingBlogPost(null);
+  };
+
+  const handleEditBlogPost = (post: BlogPost) => {
+    setEditingBlogPost(post);
+    setNewBlogPost({
+      title: post.title,
+      excerpt: post.excerpt,
+      content: post.content,
+      author: post.author,
+      category: post.category,
+      imageUrl: post.imageUrl,
+      date: post.date
+    });
+    setEditorActiveTab('editor');
+    setShowBlogForm(true);
+  };
+
+  const handleDeleteBlogPost = async (id: string) => {
+    if (confirm('¿Estás seguro de que deseas eliminar este artículo de blog?')) {
+      const success = await deleteBlogPost(id);
+      if (success) {
+        setBlogPosts(prev => prev.filter(p => p.id !== id));
+      }
+    }
+  };
+
+  const parseMarkdown = (text: string) => {
+    if (!text) return <p className="text-gray-400 italic">Comenzá a escribir para ver la vista previa aquí...</p>;
+    
+    return text.split('\n').map((line, i) => {
+      if (line.startsWith('### ')) {
+        return <h3 key={i} className="text-xl font-bold text-gray-900 mt-6 mb-3">{line.replace('### ', '')}</h3>;
+      }
+      if (line.startsWith('## ')) {
+        return <h2 key={i} className="text-2xl font-black text-gray-900 mt-8 mb-4">{line.replace('## ', '')}</h2>;
+      }
+      if (line.startsWith('# ')) {
+        return <h1 key={i} className="text-3xl font-black text-gray-900 mt-8 mb-4">{line.replace('# ', '')}</h1>;
+      }
+      if (line.startsWith('> ')) {
+        return <blockquote key={i} className="border-l-4 border-red-500 pl-4 py-1.5 my-4 text-gray-600 italic font-medium bg-red-50/50 rounded-r-xl">{line.replace('> ', '')}</blockquote>;
+      }
+      if (line.startsWith('- ')) {
+        return <li key={i} className="ml-6 list-disc my-1.5 text-gray-700 leading-relaxed">{line.replace('- ', '')}</li>;
+      }
+      if (!line.trim()) {
+        return <div key={i} className="h-4"></div>;
+      }
+
+      // Handle simple **bold** and *italic*
+      if (line.includes('**') || line.includes('*')) {
+        const parts = line.split(/(\*\*.*?\*\*|\*.*?\*)/g);
+        return (
+          <p key={i} className="text-gray-700 leading-relaxed my-3">
+            {parts.map((part, pi) => {
+              if (part.startsWith('**') && part.endsWith('**')) {
+                return <strong key={pi} className="font-extrabold text-gray-900">{part.slice(2, -2)}</strong>;
+              }
+              if (part.startsWith('*') && part.endsWith('*')) {
+                return <em key={pi} className="italic text-gray-800">{part.slice(1, -1)}</em>;
+              }
+              return part;
+            })}
+          </p>
+        );
+      }
+
+      return <p key={i} className="text-gray-700 leading-relaxed my-3">{line}</p>;
+    });
+  };
+
+  const insertMarkdownText = (tag: 'bold' | 'italic' | 'heading' | 'quote' | 'list') => {
+    // Basic text generator to append helpers to editing model
+    const textarea = document.getElementById('blog-content-editor') as HTMLTextAreaElement;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const fullText = newBlogPost.content;
+    const selectedText = fullText.substring(start, end);
+
+    let replacement = '';
+    if (tag === 'bold') replacement = `**${selectedText || 'texto en negrita'}**`;
+    else if (tag === 'italic') replacement = `*${selectedText || 'texto en cursiva'}*`;
+    else if (tag === 'heading') replacement = `\n### ${selectedText || 'Título'}\n`;
+    else if (tag === 'quote') replacement = `\n> ${selectedText || 'Cita destacada'}\n`;
+    else if (tag === 'list') replacement = `\n- ${selectedText || 'Elemento de lista'}\n`;
+
+    const nextContent = fullText.substring(0, start) + replacement + fullText.substring(end);
+    setNewBlogPost(prev => ({ ...prev, content: nextContent }));
+    
+    // Reset focus
+    setTimeout(() => {
+      textarea.focus();
+      textarea.setSelectionRange(start + replacement.length, start + replacement.length);
+    }, 50);
+  };
+
   return (
     <div className="flex h-screen bg-gray-50 overflow-hidden font-sans">
       {/* Sidebar */}
@@ -336,16 +508,20 @@ export const AgentDashboard: React.FC = () => {
 
         <nav className="flex-grow p-6 space-y-2 overflow-y-auto">
           {[
-            { id: 'overview', label: 'Resumen', icon: LayoutDashboard },
             { id: 'sales', label: 'Propiedades en Venta', icon: Briefcase },
-            { id: 'rentals', label: 'Alquileres', icon: Home },
-            { id: 'messages', label: 'Centro de Mensajes', icon: MessageSquare },
-            { id: 'emailMarketing', label: 'E-mail Marketing', icon: Mail },
-            { id: 'settings', label: 'Configuración', icon: Settings },
+            { id: 'availableRentals', label: 'Alquileres sin Alquilar', icon: Home },
+            { id: 'rentedProperties', label: 'Propiedades Alquiladas', icon: CheckCircle2 },
+            { id: 'blogManager', label: 'Artículos de Blog', icon: FileText },
           ].map((item) => (
             <button
               key={item.id}
-              onClick={() => setActiveTab(item.id as Tab)}
+              onClick={() => {
+                setActiveTab(item.id as Tab);
+                setShowForm(false);
+                setShowBlogForm(false);
+                setEditingBlogPost(null);
+                setBlogPreviewPost(null);
+              }}
               className={`w-full flex items-center justify-between p-4 rounded-2xl transition-all duration-300 group ${
                 activeTab === item.id 
                   ? 'bg-red-50 text-red-600 font-bold shadow-sm' 
@@ -356,11 +532,6 @@ export const AgentDashboard: React.FC = () => {
                 <item.icon className={`w-5 h-5 transition-transform group-hover:scale-110 ${activeTab === item.id ? 'text-red-600' : 'text-gray-400'}`} />
                 <span>{item.label}</span>
               </div>
-              {item.badge && (
-                <span className="bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-pulse">
-                  {item.badge}
-                </span>
-              )}
             </button>
           ))}
         </nav>
@@ -376,10 +547,6 @@ export const AgentDashboard: React.FC = () => {
               <p className="text-xs text-gray-500 font-medium">{currentAgent?.role || "Agente Senior"}</p>
             </div>
           </div>
-          <button className="w-full flex items-center justify-center space-x-2 p-3 text-red-600 font-bold hover:bg-red-100 rounded-xl transition-colors">
-            <LogOut className="w-4 h-4" />
-            <span>Cerrar Sesión</span>
-          </button>
         </div>
       </aside>
 
@@ -402,14 +569,54 @@ export const AgentDashboard: React.FC = () => {
               <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-red-600 border-2 border-white rounded-full"></span>
             </button>
             <div className="h-8 w-px bg-gray-100"></div>
-            {!showForm && (
-              <button 
-                onClick={() => { setShowForm(true); setActiveTab('sales'); }}
-                className="bg-red-600 text-white font-bold px-6 py-3 rounded-2xl shadow-xl shadow-red-200 hover:bg-red-700 hover:-translate-y-0.5 transition-all flex items-center space-x-2"
-              >
-                <PlusCircle className="w-5 h-5 font-black" />
-                <span>Nueva Propiedad</span>
-              </button>
+            {!showForm && !showBlogForm && (
+              activeTab === 'blogManager' ? (
+                <button 
+                  onClick={() => {
+                    setEditingBlogPost(null);
+                    setNewBlogPost({
+                      title: '',
+                      excerpt: '',
+                      content: '',
+                      author: currentAgent?.name || 'Roos Propiedades',
+                      category: 'Tendencias',
+                      imageUrl: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+                      date: new Date().toISOString().split('T')[0]
+                    });
+                    setShowBlogForm(true);
+                  }}
+                  className="bg-red-600 text-white font-bold px-6 py-3 rounded-2xl shadow-xl shadow-red-200 hover:bg-red-700 hover:-translate-y-0.5 transition-all flex items-center space-x-2"
+                >
+                  <PlusCircle className="w-5 h-5 font-black" />
+                  <span>Crear Artículo</span>
+                </button>
+              ) : (
+                <button 
+                  onClick={() => { 
+                    setEditingProperty(null);
+                    setNewProperty({
+                      title: '',
+                      price: 0,
+                      type: 'Apartment',
+                      operation: activeTab === 'sales' ? 'Sale' : 'Rent',
+                      location: '',
+                      description: '',
+                      beds: 0,
+                      baths: 0,
+                      sqft: 0,
+                    });
+                    setCoverImage(null);
+                    setGalleryImages([]);
+                    setSelectedFeatures([]);
+                    setCustomFeaturesList([]);
+                    setShowForm(true); 
+                  }}
+                  className="bg-red-600 text-white font-bold px-6 py-3 rounded-2xl shadow-xl shadow-red-200 hover:bg-red-700 hover:-translate-y-0.5 transition-all flex items-center space-x-2"
+                >
+                  <PlusCircle className="w-5 h-5 font-black" />
+                  <span>Nueva Propiedad</span>
+                </button>
+              )
             )}
           </div>
         </header>
@@ -459,7 +666,7 @@ export const AgentDashboard: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Precio ($)</label>
+                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Precio (ARS)</label>
                         <input 
                           type="number" 
                           placeholder="Precio en Pesos" 
@@ -686,482 +893,584 @@ export const AgentDashboard: React.FC = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
+                className="w-full"
               >
-                {activeTab === 'overview' && (
-                  <motion.div 
-                    key="overview"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    className="space-y-10"
-                  >
-                {/* Stats Widgets */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                  {[
-                    { label: 'Ingresos Mensuales', value: '$84,200', icon: TrendingUp, delta: '+12.5%', color: 'text-green-600', bg: 'bg-green-50' },
-                    { label: 'Propiedades Activas', value: stats.available.toString(), icon: Home, delta: 'En stock', color: 'text-blue-600', bg: 'bg-blue-50' },
-                    { label: 'Mensajes Nuevos', value: '18', icon: MessageSquare, delta: '+5 hoy', color: 'text-red-600', bg: 'bg-red-50' },
-                    { label: 'Task Pendientes', value: generateTasks(activeProperties).filter(t => t.type === 'alert').length.toString(), icon: CheckCircle2, delta: 'Urgente', color: 'text-orange-600', bg: 'bg-orange-50' }
-                  ].map((stat, i) => (
-                    <div key={i} className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 group hover:shadow-xl hover:border-red-100 transition-all duration-500">
-                      <div className="flex justify-between items-start mb-6">
-                        <div className={`p-4 rounded-2xl ${stat.bg} ${stat.color} transition-transform group-hover:scale-110`}>
-                          <stat.icon className="w-6 h-6" />
-                        </div>
-                        <span className={`text-xs font-bold px-2 py-1 rounded-full ${stat.color} ${stat.bg}`}>
-                          {stat.delta}
-                        </span>
-                      </div>
-                      <p className="text-gray-500 text-sm font-medium mb-1 uppercase tracking-wider">{stat.label}</p>
-                      <h4 className="text-3xl font-black text-gray-900">{stat.value}</h4>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                  {/* Recent Activity */}
-                  <div className="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-gray-100 p-8">
-                    <div className="flex items-center justify-between mb-8">
-                      <h3 className="text-xl font-bold text-gray-900">Tareas y Contratos</h3>
-                      <button className="text-red-600 font-bold text-sm hover:underline">Ver todo</button>
-                    </div>
-                    <div className="space-y-6">
-                      {generateTasks(activeProperties).map((item, i) => (
-                        <div key={i} className="flex items-center p-4 hover:bg-gray-50 rounded-2xl transition-colors group cursor-pointer">
-                          <div className={`p-3 rounded-xl ${item.bg} ${item.color} mr-4 group-hover:scale-110 transition-transform`}>
-                            <item.icon className="w-5 h-5" />
-                          </div>
-                          <div className="flex-grow">
-                            <p className="text-sm font-bold text-gray-900">{item.title}</p>
-                            <span className="text-xs text-gray-400 flex items-center mt-1">
-                              <Clock className="w-3 h-3 mr-1" /> {item.time}
-                            </span>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-red-600 group-hover:translate-x-1 transition-all" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Summary Pie or Chart Placeholder */}
-                  <div className="bg-red-600 rounded-3xl p-8 text-white shadow-2xl shadow-red-200 relative overflow-hidden">
-                    <div className="relative z-10 h-full flex flex-col">
-                      <h3 className="text-xl font-bold mb-8">Tu Rendimiento</h3>
-                      <div className="space-y-6 mt-auto">
-                        <div>
-                          <div className="flex justify-between text-sm mb-2 font-bold">
-                            <span>Objetivo de Ventas</span>
-                            <span>80%</span>
-                          </div>
-                          <div className="w-full bg-white/20 h-2 rounded-full overflow-hidden">
-                            <div className="bg-white h-full w-[80%] rounded-full"></div>
-                          </div>
-                        </div>
-                        <p className="text-sm text-red-100 font-medium">
-                          ¡Estás a solo 2 cierres de alcanzar tu bono trimestral! Seguí así.
+                {activeTab !== 'blogManager' ? (
+                  <div className="space-y-8 animate-fade-in animate-duration-300">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                      <div>
+                        <h2 className="text-3xl font-black text-gray-900 tracking-tight">
+                          {activeTab === 'sales' ? 'Propiedades en Venta' : 
+                           activeTab === 'availableRentals' ? 'Alquileres sin Alquilar (Disponibles)' : 
+                           'Propiedades Alquiladas'}
+                        </h2>
+                        <p className="text-sm text-gray-500 mt-1">
+                          {activeTab === 'sales' ? 'Gestioná tus inmuebles disponibles para la compra y venta.' : 
+                           activeTab === 'availableRentals' ? 'Administrá tus alquileres actualmente desocupados y listos para habitar.' : 
+                           'Monitoreá los contratos y estados de viviendas que ya se encuentran alquiladas.'}
                         </p>
-                        <button className="bg-white text-red-600 font-bold py-3 px-6 rounded-2xl shadow-lg w-full">
-                          Ver Reporte Completo
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <button 
+                          onClick={() => {
+                            setEditingProperty(null);
+                            setNewProperty({
+                              title: '',
+                              price: 0,
+                              type: 'Apartment',
+                              operation: activeTab === 'sales' ? 'Sale' : 'Rent',
+                              location: '',
+                              description: '',
+                              beds: 0,
+                              baths: 0,
+                              sqft: 0,
+                            });
+                            setCoverImage(null);
+                            setGalleryImages([]);
+                            setSelectedFeatures([]);
+                            setCustomFeaturesList([]);
+                            setShowForm(true);
+                          }}
+                          className="flex items-center space-x-2 bg-red-600 p-3 px-5 rounded-2xl text-sm font-bold text-white shadow-xl shadow-red-200/50 hover:bg-red-700 hover:-translate-y-0.5 transition-all"
+                        >
+                          <PlusCircle className="w-4 h-4" />
+                          <span>Nueva Propiedad</span>
                         </button>
                       </div>
                     </div>
-                    {/* Abstract background shapes */}
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                    <div className="absolute bottom-0 left-0 w-24 h-24 bg-red-400/20 rounded-full blur-xl -ml-10 -mb-10"></div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
 
-            {(activeTab === 'sales' || activeTab === 'rentals') && (
-              <motion.div 
-                key={activeTab}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                className="space-y-8"
-              >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                  <div>
-                    <h2 className="text-3xl font-black text-gray-900 tracking-tight">
-                      {activeTab === 'sales' ? 'Propiedades en Venta' : 'Alquileres Vigentes'}
-                    </h2>
-                    <p className="text-gray-500 mt-1">
-                      {activeTab === 'sales' 
-                        ? 'Gestioná tus inmuebles disponibles para la compra.' 
-                        : 'Administrá tus listados de alquiler y sus contratos.'}
-                    </p>
+                    {/* Property Table / List */}
+                    <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left">
+                          <thead>
+                            <tr className="bg-gray-50/50 border-b border-gray-50 text-[10px] font-black text-gray-400 uppercase tracking-widest px-8">
+                              <th className="py-6 px-10">Propiedad</th>
+                              <th className="py-6 px-4">Tipo</th>
+                              <th className="py-6 px-4">Precio</th>
+                              <th className="py-6 px-4">Estado</th>
+                              <th className="py-6 px-10 text-right">Acciones</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-gray-50">
+                            {activeProperties
+                              .filter(p => {
+                                if (activeTab === 'sales') return p.operation === 'Sale';
+                                if (activeTab === 'availableRentals') return p.operation === 'Rent' && p.status === 'available';
+                                if (activeTab === 'rentedProperties') return p.operation === 'Rent' && p.status === 'rented';
+                                return false;
+                              })
+                              .map((p) => (
+                              <tr key={p.id} className="hover:bg-gray-50/50 transition-colors group">
+                                <td className="py-6 px-10">
+                                  <div className="flex items-center space-x-4">
+                                    <img src={p.imageUrl} alt="" className="w-16 h-16 rounded-2xl object-cover shadow-sm ring-2 ring-white" />
+                                    <div>
+                                      <p className="text-sm font-bold text-gray-900 group-hover:text-red-600 transition-colors">{p.title}</p>
+                                      <p className="text-xs text-gray-500 mt-1 flex items-center">
+                                        <MapPin className="w-3 h-3 mr-1" /> {p.location}
+                                      </p>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td className="py-6 px-4 text-sm font-medium text-gray-600">{p.type}</td>
+                                <td className="py-6 px-4">
+                                  <p className="text-sm font-black text-gray-900">$ {p.price.toLocaleString('es-AR')}</p>
+                                </td>
+                                <td className="py-6 px-4">
+                                  <select 
+                                    value={p.status}
+                                    onChange={(e) => handleUpdateStatus(p, e.target.value as any)}
+                                    className={`text-[10px] font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-red-100 outline-none uppercase tracking-wider ${
+                                      p.status === 'available' ? 'bg-green-100 text-green-700' : 
+                                      p.status === 'sold' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
+                                    }`}
+                                  >
+                                    <option value="available">Disponible</option>
+                                    <option value="sold">Vendida</option>
+                                    <option value="rented">Alquilada</option>
+                                  </select>
+                                </td>
+                                <td className="py-6 px-10 text-right">
+                                  <div className="flex items-center justify-end space-x-2">
+                                    <button 
+                                      onClick={() => handleEdit(p)}
+                                      className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
+                                      title="Editar"
+                                    >
+                                      <Edit className="w-4 h-4" />
+                                    </button>
+                                    {p.operation === 'Rent' && (
+                                      <button 
+                                        onClick={() => handleAddContract(p)}
+                                        className={`p-2 rounded-xl transition-all ${p.contract ? 'text-green-600 bg-green-50' : 'text-gray-400 hover:text-green-600 hover:bg-green-50'}`}
+                                        title={p.contract ? "Ver Contrato" : "Agregar Contrato"}
+                                      >
+                                        <FileText className="w-4 h-4" />
+                                      </button>
+                                    )}
+                                    <button 
+                                      onClick={() => handleDelete(p.id)}
+                                      className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all"
+                                      title="Eliminar"
+                                    >
+                                      <Trash2 className="w-4 h-4" />
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <button className="flex items-center space-x-2 bg-white border border-gray-200 p-3 px-5 rounded-2xl text-sm font-bold text-gray-700 hover:border-red-200 hover:text-red-600 transition-all">
-                      <Filter className="w-4 h-4" />
-                      <span>Filtros</span>
-                    </button>
-                    <button 
-                      onClick={() => setShowForm(true)}
-                      className="flex items-center space-x-2 bg-red-600 p-3 px-5 rounded-2xl text-sm font-bold text-white shadow-xl shadow-red-200/50 hover:bg-red-700 hover:-translate-y-0.5 transition-all"
-                    >
-                      <PlusCircle className="w-4 h-4" />
-                      <span>Nueva Propiedad</span>
-                    </button>
-                  </div>
-                </div>
+                ) : (
+                  <div className="space-y-8 animate-fade-in animate-duration-300">
+                    {/* Blog Content Switch Manager */}
+                    {showBlogForm ? (
+                      <div className="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden max-w-4xl mx-auto text-left">
+                        <div className="p-10 border-b border-gray-50 flex justify-between items-center bg-gray-50/30">
+                          <div className="flex items-center space-x-4">
+                            <div className="p-3 bg-red-600 text-white rounded-2xl shadow-lg shadow-red-100">
+                              <BookOpen className="w-6 h-6" />
+                            </div>
+                            <div>
+                              <h2 className="text-2xl font-black text-gray-900 tracking-tight">
+                                {editingBlogPost ? 'Editar Artículo' : 'Crear Nuevo Artículo'}
+                              </h2>
+                              <p className="text-sm text-gray-500">Editor de texto profesional exclusivo para Roos Blog.</p>
+                            </div>
+                          </div>
+                          <button 
+                            onClick={() => { setShowBlogForm(false); setEditingBlogPost(null); }}
+                            className="px-6 py-2 bg-white border border-gray-200 text-gray-500 font-bold rounded-xl hover:bg-gray-50 hover:text-red-600 transition-all shadow-sm text-sm"
+                          >
+                            Cancelar
+                          </button>
+                        </div>
 
-                {/* Property Table / List */}
-                <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left">
-                      <thead>
-                        <tr className="bg-gray-50/50 border-b border-gray-50 text-[10px] font-black text-gray-400 uppercase tracking-widest px-8">
-                          <th className="py-6 px-10">Propiedad</th>
-                          <th className="py-6 px-4">Tipo</th>
-                          <th className="py-6 px-4">Precio</th>
-                          <th className="py-6 px-4">Estado</th>
-                          <th className="py-6 px-10 text-right">Acciones</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-gray-50">
-                        {activeProperties
-                          .filter(p => activeTab === 'sales' ? p.operation === 'Sale' : p.operation === 'Rent')
-                          .map((p) => (
-                          <tr key={p.id} className="hover:bg-gray-50/50 transition-colors group">
-                            <td className="py-6 px-10">
-                              <div className="flex items-center space-x-4">
-                                <img src={p.imageUrl} alt="" className="w-16 h-16 rounded-2xl object-cover shadow-sm ring-2 ring-white" />
-                                <div>
-                                  <p className="text-sm font-bold text-gray-900 group-hover:text-red-600 transition-colors">{p.title}</p>
-                                  <p className="text-xs text-gray-500 mt-1 flex items-center">
-                                    <MapPin className="w-3 h-3 mr-1" /> {p.location}
-                                  </p>
+                        <div className="p-10 space-y-8">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                              <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Título del Artículo</label>
+                              <input 
+                                type="text" 
+                                placeholder="Ej: 5 Consejos para Decorar tu Living" 
+                                value={newBlogPost.title}
+                                onChange={e => setNewBlogPost({...newBlogPost, title: e.target.value})}
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none" 
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Categoría</label>
+                              <select 
+                                value={newBlogPost.category}
+                                onChange={e => setNewBlogPost({...newBlogPost, category: e.target.value})}
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none appearance-none font-bold"
+                              >
+                                <option value="Tendencias">Tendencias</option>
+                                <option value="Guía">Guía Práctica</option>
+                                <option value="Inversión">Inversión y Finanzas</option>
+                                <option value="Decoración">Decoración y Hogar</option>
+                                <option value="Legal">Legales e Impuestos</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                              <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Imagen Destacada (URL)</label>
+                              <input 
+                                type="text" 
+                                placeholder="URL de la imagen destacada..." 
+                                value={newBlogPost.imageUrl}
+                                onChange={e => setNewBlogPost({...newBlogPost, imageUrl: e.target.value})}
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none" 
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Subir Imagen Destacada (Archivo local)</label>
+                              <label className="w-full block">
+                                <div className="p-4 bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl flex items-center justify-center cursor-pointer hover:bg-gray-100 hover:border-red-200 transition-all">
+                                  <Camera className="w-5 h-5 text-gray-400 mr-3" />
+                                  <span className="text-xs font-bold text-gray-500">Subir foto de archivo</span>
+                                </div>
+                                <input 
+                                  type="file" 
+                                  className="hidden" 
+                                  accept="image/*" 
+                                  onChange={(e) => {
+                                    const file = e.target.files?.[0];
+                                    if (file) {
+                                      const reader = new FileReader();
+                                      reader.onloadend = () => {
+                                        setNewBlogPost(prev => ({ ...prev, imageUrl: reader.result as string }));
+                                      };
+                                      reader.readAsDataURL(file);
+                                    }
+                                  }} 
+                                />
+                              </label>
+                            </div>
+                          </div>
+
+                          {newBlogPost.imageUrl && (
+                            <div className="p-4 bg-gray-50 rounded-2xl flex items-center justify-center border border-gray-100">
+                              <img src={newBlogPost.imageUrl} alt="Destacada" className="h-40 max-w-full rounded-xl object-cover shadow-sm" />
+                            </div>
+                          )}
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                              <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Autor</label>
+                              <input 
+                                type="text" 
+                                value={newBlogPost.author}
+                                onChange={e => setNewBlogPost({...newBlogPost, author: e.target.value})}
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 font-medium outline-none" 
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Fecha</label>
+                              <input 
+                                type="date" 
+                                value={newBlogPost.date}
+                                onChange={e => setNewBlogPost({...newBlogPost, date: e.target.value})}
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 font-medium outline-none font-bold" 
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Resumen / Copete</label>
+                            <textarea 
+                              rows={3}
+                              placeholder="Escribí un resumen breve para tentar el interés de los lectores..." 
+                              value={newBlogPost.excerpt}
+                              onChange={e => setNewBlogPost({...newBlogPost, excerpt: e.target.value})}
+                              className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 transition-all font-medium outline-none resize-none"
+                            />
+                          </div>
+
+                          {/* TEXT EDITOR CONTAINER */}
+                          <div className="space-y-4">
+                            <div className="flex items-center justify-between">
+                              <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest px-1">Cuerpo del Artículo</label>
+                              <div className="flex bg-gray-100 p-1 rounded-xl">
+                                <button 
+                                  type="button"
+                                  onClick={() => setEditorActiveTab('editor')}
+                                  className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${editorActiveTab === 'editor' ? 'bg-white text-red-600 shadow-sm' : 'text-gray-400'}`}
+                                >
+                                  Editor
+                                </button>
+                                <button 
+                                  type="button"
+                                  onClick={() => setEditorActiveTab('preview')}
+                                  className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${editorActiveTab === 'preview' ? 'bg-white text-red-600 shadow-sm' : 'text-gray-400'}`}
+                                >
+                                  Vista de Lectura
+                                </button>
+                              </div>
+                            </div>
+
+                            {editorActiveTab === 'editor' ? (
+                              <div className="border border-gray-200 rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-red-100 focus-within:border-red-200">
+                                {/* Markdown toolbar helper */}
+                                <div className="bg-gray-50 p-3 border-b border-gray-100 flex items-center space-x-2 flex-wrap">
+                                  <button
+                                    type="button"
+                                    onClick={() => insertMarkdownText('bold')}
+                                    className="p-2 hover:bg-gray-200 rounded-lg text-gray-600 transition-colors"
+                                    title="Negrita"
+                                  >
+                                    <Bold className="w-4 h-4" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => insertMarkdownText('italic')}
+                                    className="p-2 hover:bg-gray-200 rounded-lg text-gray-600 transition-colors"
+                                    title="Cursiva"
+                                  >
+                                    <Italic className="w-4 h-4" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => insertMarkdownText('heading')}
+                                    className="p-2 hover:bg-gray-200 rounded-lg text-gray-600 transition-colors"
+                                    title="Título (H3)"
+                                  >
+                                    <Heading className="w-4 h-4" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => insertMarkdownText('quote')}
+                                    className="p-2 hover:bg-gray-200 rounded-lg text-gray-600 transition-colors"
+                                    title="Cita destacada"
+                                  >
+                                    <Quote className="w-4 h-4" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => insertMarkdownText('list')}
+                                    className="p-2 hover:bg-gray-200 rounded-lg text-gray-600 transition-colors"
+                                    title="Lista"
+                                  >
+                                    <ListIcon className="w-4 h-4" />
+                                  </button>
+                                  <span className="text-[10px] text-gray-400 ml-auto mr-2 font-mono">Formato Markdown Soportado</span>
+                                </div>
+                                <textarea
+                                  id="blog-content-editor"
+                                  rows={14}
+                                  placeholder="Escribí aquí el cuerpo del artículo utilizando los botones o código Markdown estándar..."
+                                  value={newBlogPost.content}
+                                  onChange={e => setNewBlogPost({...newBlogPost, content: e.target.value})}
+                                  className="w-full p-6 text-gray-700 outline-none resize-none font-sans leading-relaxed bg-white/50"
+                                />
+                              </div>
+                            ) : (
+                              <div className="border border-gray-100 rounded-3xl p-8 bg-gray-50/30 min-h-[350px] max-h-[500px] overflow-y-auto font-sans text-left prose max-w-none">
+                                <h1 className="text-3xl font-black text-gray-900 mb-2 tracking-tight">{newBlogPost.title || 'Título provisorio'}</h1>
+                                <div className="flex items-center space-x-4 text-xs text-gray-400 mb-6 font-bold">
+                                  <span>Por {newBlogPost.author || 'Roos'}</span>
+                                  <span>•</span>
+                                  <span>{newBlogPost.date || 'Hoy'}</span>
+                                  <span>•</span>
+                                  <span className="bg-red-50 text-red-600 font-bold px-2 py-0.5 rounded-full uppercase text-[10px]">{newBlogPost.category}</span>
+                                </div>
+                                <p className="text-lg text-gray-500 font-medium italic border-l-4 border-red-500 pl-4 py-1.5 mb-8 bg-white shadow-sm rounded-r-lg leading-relaxed">{newBlogPost.excerpt || 'Copete resumido...'}</p>
+                                <div className="divider h-px bg-gray-100 my-6"></div>
+                                <div className="markdown-preview leading-relaxed space-y-4">
+                                  {parseMarkdown(newBlogPost.content)}
                                 </div>
                               </div>
-                            </td>
-                            <td className="py-6 px-4 text-sm font-medium text-gray-600">{p.type}</td>
-                            <td className="py-6 px-4">
-                              <p className="text-sm font-black text-gray-900">{formatPrice(p.price, p.currency)}</p>
-                            </td>
-                            <td className="py-6 px-4">
-                              <select 
-                                value={p.status}
-                                onChange={(e) => handleUpdateStatus(p, e.target.value as any)}
-                                className={`text-[10px] font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-red-100 outline-none uppercase tracking-wider ${
-                                  p.status === 'available' ? 'bg-green-100 text-green-700' : 
-                                  p.status === 'sold' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
-                                }`}
-                              >
-                                <option value="available">Disponible</option>
-                                <option value="sold">Vendida</option>
-                                <option value="rented">Alquilada</option>
-                              </select>
-                            </td>
-                            <td className="py-6 px-10 text-right">
-                              <div className="flex items-center justify-end space-x-2">
-                                <button 
-                                  onClick={() => handleEdit(p)}
-                                  className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
-                                  title="Editar"
-                                >
-                                  <Edit className="w-4 h-4" />
-                                </button>
-                                <button 
-                                  onClick={() => handleAddContract(p)}
-                                  className={`p-2 rounded-xl transition-all ${p.contract ? 'text-green-600 bg-green-50' : 'text-gray-400 hover:text-green-600 hover:bg-green-50'}`}
-                                  title={p.contract ? "Ver Contrato" : "Agregar Contrato"}
-                                >
-                                  <FileText className="w-4 h-4" />
-                                </button>
-                                <button 
-                                  onClick={() => handleDelete(p.id)}
-                                  className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all"
-                                  title="Eliminar"
-                                >
-                                  <Trash2 className="w-4 h-4" />
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {activeTab === 'messages' && (
-              <motion.div
-                key="messages"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="max-w-4xl mx-auto h-full flex flex-col items-center justify-center text-center p-10"
-              >
-                <div className="w-24 h-24 bg-red-50 text-red-600 rounded-3xl flex items-center justify-center mb-8 shadow-inner">
-                  <MessageSquare className="w-12 h-12" />
-                </div>
-                <h2 className="text-3xl font-black text-gray-900 mb-4 tracking-tight">Centro de Mensajería Avanzado</h2>
-                <div className="max-w-xl bg-white border border-gray-100 rounded-[2rem] p-10 shadow-sm">
-                  <p className="text-gray-600 font-medium leading-relaxed mb-8">
-                    Lo sentimos, esta función no se incluye con el <span className="text-red-600 font-bold">Paquete de Desarrollo Básico</span>. La implementación de un sistema de comunicación en tiempo real requiere infraestructura adicional.
-                  </p>
-                  
-                  <div className="space-y-4 text-left">
-                    <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-4">¿Por qué no está disponible?</p>
-                    {[
-                      { title: 'Sincronización en Tiempo Real', desc: 'Requiere servicios de WebSockets (Socket.io) para mensajería instantánea sin latencia.' },
-                      { title: 'Escalabilidad Masiva', desc: 'El almacenamiento de historiales de chat requiere bases de datos optimizadas para alta concurrencia.' },
-                      { title: 'Sistema de Notificaciones', desc: 'Integración con Firebase Cloud Messaging para alertas push en dispositivos móviles y web.' },
-                      { title: 'Seguridad y Cifrado', desc: 'Los protocolos de privacidad punta a punta exceden el alcance del desarrollo inicial configurable.' }
-                    ].map((reason, i) => (
-                      <div key={i} className="flex space-x-3 group">
-                        <div className="p-2 bg-red-50 text-red-600 rounded-lg group-hover:scale-110 transition-transform h-fit">
-                          <CheckCircle2 className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-gray-900">{reason.title}</h4>
-                          <p className="text-xs text-gray-500 leading-relaxed">{reason.desc}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <button 
-                    onClick={() => window.open('https://wa.me/5492995504783', '_blank')}
-                    className="w-full mt-10 bg-gray-900 text-white font-black py-4 rounded-2xl shadow-xl hover:bg-black transition-all uppercase tracking-widest text-sm"
-                  >
-                    Solicitar Actualización de Plan
-                  </button>
-                </div>
-              </motion.div>
-            )}
-
-            {activeTab === 'emailMarketing' && (
-              <motion.div
-                key="email-marketing"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="max-w-5xl mx-auto space-y-10"
-              >
-                <div className="flex flex-col items-center text-center">
-                  <div className="w-24 h-24 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 shadow-inner">
-                    <Mail className="w-12 h-12" />
-                  </div>
-                  <h2 className="text-3xl font-black text-gray-900 mb-4 tracking-tight">E-mail Marketing & Automatización</h2>
-                  <div className="max-w-2xl bg-white border border-gray-100 rounded-[2rem] p-10 shadow-sm mb-12">
-                     <p className="text-gray-600 font-medium leading-relaxed">
-                      Esta herramienta avanzada de conversión no se incluye con el <span className="text-red-600 font-bold">Paquete de Desarrollo Básico</span>. 
-                      La integración de plataformas de envío masivo (como SendGrid o Mailchimp) y la lógica de segmentación requieren una configuración de servidor personalizada.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm">
-                    <h3 className="text-xl font-black text-gray-900 mb-6 flex items-center">
-                      <TrendingUp className="w-6 h-6 mr-3 text-indigo-600" />
-                      Funciones y Beneficios Generales
-                    </h3>
-                    <ul className="space-y-6">
-                      {[
-                        { t: 'Segmentación Inteligente', d: 'Agrupá a tus contactos por intereses, ubicación o presupuesto para enviarles solo lo que buscan.' },
-                        { t: 'Automatización (Drip Campaigns)', d: 'Secuencias de correos automáticos que mantienen tu marca presente sin esfuerzo manual.' },
-                        { t: 'Analítica en Tiempo Real', d: 'Sabé quién abrió tu correo, cuántas veces y en qué propiedad hizo clic.' },
-                        { t: 'Aumento de Retorno (ROI)', d: 'Es el canal digital con mayor retorno de inversión, convirtiendo prospectos en clientes fieles.' }
-                      ].map((item, i) => (
-                        <li key={i} className="flex space-x-3">
-                          <div className="w-1.5 h-1.5 bg-indigo-600 rounded-full mt-2 flex-shrink-0" />
-                          <div>
-                            <p className="text-sm font-bold text-gray-900">{item.t}</p>
-                            <p className="text-xs text-gray-500 leading-relaxed">{item.d}</p>
+                            )}
                           </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
 
-                  <div className="bg-indigo-600 p-10 rounded-[2.5rem] shadow-xl text-white relative overflow-hidden">
-                    <h3 className="text-xl font-black mb-6 flex items-center relative z-10">
-                      <Home className="w-6 h-6 mr-3 text-indigo-200" />
-                      Impacto en tu Inmobiliaria
-                    </h3>
-                    <div className="space-y-6 relative z-10">
-                      {[
-                        { t: 'Nurturing de Leads', d: 'Acompañá al cliente desde que consulta por una casa hasta el cierre definitivo.' },
-                        { t: 'Alertas de Nuevos Ingresos', d: 'Notificá instantáneamente a los interesados cuando entra una propiedad que encaja con su perfil.' },
-                        { t: 'Newsletter de Mercado', d: 'Posicionate como experto enviando informes mensuales de precios y tendencias de barrios.' },
-                        { t: 'Fidelización Post-Venta', d: 'Mantené el contacto con quienes ya compraron para futuras operaciones o recomendaciones.' }
-                      ].map((item, i) => (
-                        <div key={i} className="p-4 bg-white/10 rounded-2xl border border-white/10">
-                          <p className="text-sm font-bold text-white mb-1">{item.t}</p>
-                          <p className="text-xs text-indigo-100 leading-relaxed">{item.d}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16" />
-                  </div>
-                </div>
-
-                <div className="bg-gray-900 rounded-[2.5rem] p-12 text-center text-white">
-                  <h4 className="text-2xl font-black mb-4 tracking-tight">¿Listo para escalar tus ventas?</h4>
-                  <p className="text-gray-400 mb-8 max-w-xl mx-auto">
-                    La implementación de E-mail Marketing puede aumentar tus cierres mensuales en un <span className="text-white font-bold">25%</span>. 
-                    Contactanos para integrar este módulo en tu ecosistema digital.
-                  </p>
-                  <button 
-                    onClick={() => window.open('https://wa.me/5492995504783', '_blank')}
-                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-black py-4 px-10 rounded-2xl transition-all shadow-2xl shadow-indigo-500/20 uppercase tracking-widest text-sm"
-                  >
-                    Consultar Presupuesto
-                  </button>
-                </div>
-              </motion.div>
-            )}
-
-            {activeTab === 'settings' && (
-              <motion.div 
-                key="settings"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="max-w-4xl mx-auto space-y-8"
-              >
-                <div className="text-center mb-10">
-                  <div className="relative inline-block group">
-                    <img 
-                      src={profileForm.photo || "https://picsum.photos/200/200?random=agent"} 
-                      alt="" 
-                      className="w-40 h-40 rounded-[3rem] object-cover shadow-2xl ring-4 ring-white" 
-                    />
-                    <label className="absolute bottom-0 right-0 p-4 bg-red-600 rounded-2xl text-white shadow-xl hover:scale-110 transition-transform cursor-pointer">
-                      <Camera className="w-6 h-6" />
-                      <input type="file" className="hidden" accept="image/*" onChange={handleProfilePhotoChange} />
-                    </label>
-                  </div>
-                  <h2 className="text-3xl font-black text-gray-900 mt-8 tracking-tight">Configuración de Perfil</h2>
-                  <p className="text-gray-500 font-medium">Gestioná tu marca personal y preferencias de privacidad.</p>
-                </div>
-
-                <div className="bg-white rounded-[3rem] shadow-sm border border-gray-100 overflow-hidden">
-                  <div className="p-10 bg-gray-50/50 border-b border-gray-100 flex items-center justify-between">
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900">Datos Personales</h3>
-                      <p className="text-xs text-gray-500 mt-1 uppercase tracking-widest font-black">Información que verán tus clientes</p>
-                    </div>
-                    <div className="flex items-center space-x-2 text-xs font-bold text-gray-400">
-                      <Eye className="w-4 h-4" />
-                      <span>Visibilidad de campos</span>
-                    </div>
-                  </div>
-
-                  <div className="p-10 space-y-10">
-                    {/* Render Form Fields */}
-                    {[
-                      { id: 'name', label: 'Nombre y Apellido', icon: User, type: 'text' },
-                      { id: 'position', label: 'Puesto / Cargo', icon: Briefcase, type: 'text' },
-                      { id: 'profession', label: 'Profesión / Oficio', icon: FileText, type: 'text' },
-                      { id: 'email', label: 'E-mail Profesional', icon: Mail, type: 'email' },
-                      { id: 'phone', label: 'Número de Teléfono', icon: Phone, type: 'text' },
-                      { id: 'whatsapp', label: 'Número de WhatsApp', icon: MessageCircle, type: 'text' },
-                      { id: 'website', label: 'Sitio Web', icon: Globe, type: 'text' },
-                    ].map((field) => (
-                      <div key={field.id} className="group">
-                        <div className="flex items-center justify-between mb-3 px-1">
-                          <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{field.label}</label>
-                          <button 
-                            onClick={() => handleVisibilityToggle(field.id as keyof VisibilitySettings)}
-                            className={`flex items-center space-x-2 px-3 py-1.5 rounded-full transition-all ${
-                              profileForm.visibilitySettings?.[field.id as keyof VisibilitySettings] 
-                                ? 'bg-green-50 text-green-600' 
-                                : 'bg-gray-100 text-gray-400'
-                            }`}
-                          >
-                            {profileForm.visibilitySettings?.[field.id as keyof VisibilitySettings] ? (
-                              <>
-                                <Eye className="w-3 h-3" />
-                                <span className="text-[10px] font-bold">Visible</span>
-                              </>
-                            ) : (
-                              <>
-                                <EyeOff className="w-3 h-3" />
-                                <span className="text-[10px] font-bold">Oculto</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
-                        <div className="relative">
-                          <field.icon className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 group-focus-within:text-red-500 transition-colors" />
-                          <input 
-                            type={field.type}
-                            value={(profileForm as any)[field.id] || ''}
-                            onChange={(e) => handleProfileChange(field.id as keyof Agent, e.target.value)}
-                            className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-bold outline-none" 
-                          />
+                          <div className="pt-6 border-t border-gray-50 flex items-center space-x-4">
+                            <button 
+                              type="button"
+                              onClick={handleSaveBlogPost} 
+                              className="flex-grow bg-red-600 text-white font-black py-4 rounded-2xl shadow-xl shadow-red-200 hover:bg-red-700 transition-all uppercase tracking-widest text-sm"
+                            >
+                              {editingBlogPost ? 'Actualizar y Publicar' : 'Publicar Artículo'}
+                            </button>
+                            <button 
+                              type="button"
+                              onClick={() => { setShowBlogForm(false); setEditingBlogPost(null); }}
+                              className="px-8 py-4 bg-gray-100 text-gray-500 font-bold rounded-2xl hover:bg-gray-200 transition-colors uppercase tracking-widest text-sm"
+                            >
+                              Cancelar
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    ))}
+                    ) : (
+                      <>
+                        {/* Header & Listing controls */}
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                          <div className="text-left">
+                            <h2 className="text-3xl font-black text-gray-900 tracking-tight">Portal de Blog Inmobiliario</h2>
+                            <p className="text-sm text-gray-500 mt-1">Crea, edita, previsualizá y eliminá artículos informativos en el sitio público.</p>
+                          </div>
+                          <div className="flex items-center space-x-4">
+                            <div className="relative">
+                              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                              <input 
+                                type="text"
+                                placeholder="Buscar artículos..."
+                                value={blogSearchQuery}
+                                onChange={e => setBlogSearchQuery(e.target.value)}
+                                className="pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-red-100 outline-none w-64 transition-all"
+                              />
+                            </div>
+                            <button 
+                              onClick={() => {
+                                setEditingBlogPost(null);
+                                setNewBlogPost({
+                                  title: '',
+                                  excerpt: '',
+                                  content: '',
+                                  author: currentAgent?.name || 'Roos Propiedades',
+                                  category: 'Tendencias',
+                                  imageUrl: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+                                  date: new Date().toISOString().split('T')[0]
+                                });
+                                setEditorActiveTab('editor');
+                                setShowBlogForm(true);
+                              }}
+                              className="flex items-center space-x-2 bg-red-600 p-3 px-5 rounded-2xl text-sm font-bold text-white shadow-xl shadow-red-200/50 hover:bg-red-700 hover:-translate-y-0.5 transition-all"
+                            >
+                              <PlusCircle className="w-4 h-4" />
+                              <span>Crear Artículo</span>
+                            </button>
+                          </div>
+                        </div>
 
-                    <div>
-                      <div className="flex items-center justify-between mb-3 px-1">
-                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Descripción / Bio</label>
-                        <button 
-                            onClick={() => handleVisibilityToggle('description')}
-                            className={`flex items-center space-x-2 px-3 py-1.5 rounded-full transition-all ${
-                              profileForm.visibilitySettings?.description
-                                ? 'bg-green-50 text-green-600' 
-                                : 'bg-gray-100 text-gray-400'
-                            }`}
-                          >
-                            {profileForm.visibilitySettings?.description ? (
-                              <>
-                                <Eye className="w-3 h-3" />
-                                <span className="text-[10px] font-bold">Visible</span>
-                              </>
-                            ) : (
-                              <>
-                                <EyeOff className="w-3 h-3" />
-                                <span className="text-[10px] font-bold">Oculto</span>
-                              </>
-                            )}
-                          </button>
-                      </div>
-                      <textarea 
-                        rows={5}
-                        value={profileForm.description || ''}
-                        onChange={(e) => handleProfileChange('description', e.target.value)}
-                        className="w-full p-6 bg-gray-50 border border-transparent rounded-3xl focus:bg-white focus:ring-2 focus:ring-red-100 transition-all font-medium outline-none resize-none"
-                      />
-                    </div>
+                        {/* Blog posts Grid lists */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                          {blogPosts
+                            .filter(p => !blogSearchQuery || p.title.toLowerCase().includes(blogSearchQuery.toLowerCase()) || p.category.toLowerCase().includes(blogSearchQuery.toLowerCase()))
+                            .map((post) => (
+                            <div key={post.id} className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col hover:shadow-xl hover:border-red-100/50 transition-all duration-300 group">
+                              <div className="h-44 overflow-hidden relative">
+                                <img src={post.imageUrl || 'https://via.placeholder.com/800x400'} alt={post.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" />
+                                <div className="absolute top-4 left-4">
+                                  <span className="bg-white/95 backdrop-blur-md text-red-600 text-[10px] font-black px-3 py-1.5 rounded-full uppercase shadow-sm tracking-widest">
+                                    {post.category || 'Tendencias'}
+                                  </span>
+                                </div>
+                              </div>
+                              <div className="p-6 flex-grow flex flex-col justify-between space-y-4 text-left">
+                                <div className="space-y-2">
+                                  <div className="flex items-center text-gray-400 text-[10px] uppercase font-black tracking-widest space-x-4">
+                                    <span className="flex items-center"><Calendar className="w-3.5 h-3.5 mr-1" /> {post.date}</span>
+                                    <span>•</span>
+                                    <span className="flex items-center"><User className="w-3.5 h-3.5 mr-1" /> {post.author}</span>
+                                  </div>
+                                  <h3 className="text-lg font-black text-gray-900 group-hover:text-red-600 transition-colors duration-300 line-clamp-2 leading-tight">
+                                    {post.title}
+                                  </h3>
+                                  <p className="text-gray-500 text-xs line-clamp-3 leading-relaxed">
+                                    {post.excerpt}
+                                  </p>
+                                </div>
 
-                    <div className="pt-6 border-t border-gray-50 flex flex-col sm:flex-row gap-4">
-                      <button 
-                        onClick={handleSaveProfile}
-                        className="flex-grow bg-gray-900 text-white font-black py-5 rounded-2xl shadow-xl hover:bg-black hover:-translate-y-1 transition-all uppercase tracking-widest text-sm"
-                      >
-                        Guardar Perfil
-                      </button>
-                      <button className="px-8 py-5 text-red-600 font-bold hover:bg-red-50 rounded-2xl transition-all uppercase tracking-widest text-sm">
-                        Cancelar
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                                <div className="pt-4 border-t border-gray-50 flex items-center justify-between">
+                                  <button 
+                                    onClick={() => setBlogPreviewPost(post)}
+                                    className="text-red-600 font-bold text-xs flex items-center hover:translate-x-1 transition-transform"
+                                  >
+                                    Vista previa <ArrowRight className="w-4 h-4 ml-1" />
+                                  </button>
+                                  <div className="flex items-center space-x-1">
+                                    <button 
+                                      onClick={() => handleEditBlogPost(post)} 
+                                      className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                                      title="Editar"
+                                    >
+                                      <Edit className="w-3.5 h-3.5" />
+                                    </button>
+                                    <button 
+                                      onClick={() => handleDeleteBlogPost(post.id)} 
+                                      className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                                      title="Borrar"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
 
-                <div className="bg-red-50 rounded-[3rem] p-10 flex items-start space-x-6 border border-red-100">
-                  <div className="p-4 bg-white rounded-2xl text-red-600 shadow-sm">
-                    <AlertCircle className="w-6 h-6" />
+                        {blogPosts.length === 0 && (
+                          <div className="bg-white rounded-3xl p-16 text-center border border-gray-100 max-w-xl mx-auto space-y-4">
+                            <div className="w-16 h-16 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+                              <BookOpen className="w-8 h-8" />
+                            </div>
+                            <h3 className="text-xl font-bold text-gray-900">No hay artículos cargados</h3>
+                            <p className="text-sm text-gray-500 leading-relaxed">Publica artículos útiles para tus clientes para ganar autoridad y posicionamiento web.</p>
+                            <button 
+                              onClick={() => {
+                                setEditingBlogPost(null);
+                                setNewBlogPost({
+                                  title: '',
+                                  excerpt: '',
+                                  content: '',
+                                  author: currentAgent?.name || 'Roos Propiedades',
+                                  category: 'Tendencias',
+                                  imageUrl: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+                                  date: new Date().toISOString().split('T')[0]
+                                });
+                                setShowBlogForm(true);
+                              }}
+                              className="bg-red-600 text-white font-bold px-6 py-3 rounded-2xl text-sm"
+                            >
+                              Crear primer artículo
+                            </button>
+                          </div>
+                        )}
+                      </>
+                    )}
                   </div>
-                  <div>
-                    <h4 className="text-lg font-bold text-gray-900 mb-2">Consejo de Seguridad</h4>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      Recordá que los datos que marques como <span className="text-red-600 font-bold">Visibles</span> serán públicos en el listado de agentes. Te recomendamos mantener tu WhatsApp y Email laborales siempre activos para no perder prospectos.
-                    </p>
-                  </div>
-                </div>
+                )}
               </motion.div>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </AnimatePresence>
         </div>
       </main>
+
+      {/* Blog Article Preview Modal */}
+      <AnimatePresence>
+        {blogPreviewPost && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-6 animate-fade-in">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setBlogPreviewPost(null)}
+              className="absolute inset-0 bg-gray-900/60 backdrop-blur-md"
+            />
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative w-full max-w-3xl bg-white rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col max-h-[85vh] z-10"
+            >
+              <button 
+                onClick={() => setBlogPreviewPost(null)} 
+                className="absolute top-6 right-6 z-25 bg-white/90 p-2.5 rounded-full text-gray-500 hover:text-red-600 hover:scale-105 shadow-md flex items-center justify-center transition-all outline-none"
+              >
+                <X className="w-5 h-5 font-black" />
+              </button>
+
+              <div className="h-64 relative flex-shrink-0 text-left">
+                <img src={blogPreviewPost.imageUrl} alt={blogPreviewPost.title} className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+                <div className="absolute bottom-6 left-8 text-white pr-6">
+                  <span className="bg-red-650 text-white text-[10px] font-black px-3 py-1 bg-red-600 rounded-full uppercase shadow-sm tracking-widest mb-3 inline-block">
+                    {blogPreviewPost.category}
+                  </span>
+                  <h4 className="text-xl md:text-2xl lg:text-3xl font-black text-white leading-tight tracking-tight pr-6">
+                    {blogPreviewPost.title}
+                  </h4>
+                </div>
+              </div>
+
+              <div className="p-8 md:p-10 overflow-y-auto space-y-6 flex-grow text-left custom-scrollbar">
+                <div className="flex items-center text-xs text-gray-400 font-extrabold uppercase space-x-6">
+                  <span className="flex items-center"><User className="w-4 h-4 mr-1.5 text-red-500" /> Por {blogPreviewPost.author}</span>
+                  <span>•</span>
+                  <span className="flex items-center"><Calendar className="w-4 h-4 mr-1.5 text-red-500" /> {blogPreviewPost.date}</span>
+                </div>
+                
+                <p className="text-base md:text-lg text-gray-650 italic font-medium leading-relaxed border-l-4 border-red-500 pl-4 py-1.5 bg-red-50/30 rounded-r-xl">
+                  {blogPreviewPost.excerpt}
+                </p>
+
+                <div className="h-px bg-gray-100 my-4" />
+
+                <div className="prose text-gray-700 leading-relaxed font-sans space-y-4 markdown-body">
+                  {parseMarkdown(blogPreviewPost.content)}
+                </div>
+              </div>
+
+              <div className="p-6 bg-gray-50 border-t border-gray-100 flex justify-end flex-shrink-0">
+                <button 
+                  onClick={() => setBlogPreviewPost(null)}
+                  className="bg-gray-900 hover:bg-black text-white font-black py-3.5 px-8 rounded-2xl transition-colors uppercase tracking-widest text-xs"
+                >
+                  Cerrar Vista Previa
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Contract Modal */}
       <AnimatePresence>

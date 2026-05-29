@@ -120,10 +120,3 @@ export const openLightbox = (images: string[], index: number = 0, title: string 
     detail: { images, index, title }
   }));
 };
-
-export const formatPrice = (price: number, currency: 'USD' | 'ARS') => {
-  if (currency === 'ARS') {
-    return `$ ${price.toLocaleString('es-AR')}`;
-  }
-  return `USD ${price.toLocaleString('es-AR')}`;
-};

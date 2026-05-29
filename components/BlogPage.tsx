@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { getBlogPosts } from '../services/dataService';
 import { BlogPost } from '../types';
-import { Calendar, User, ArrowRight, Tag } from 'lucide-react';
-import { PageHeader } from './PageHeader';
+import { Calendar, User, ArrowRight, Tag, BookOpen } from 'lucide-react';
 
 export const BlogPage: React.FC = () => {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
@@ -22,12 +21,33 @@ export const BlogPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 animate-fade-in">
-      {/* Hero Section with Carousel */}
-      <PageHeader 
-        title="Noticias y Consejos" 
-        subtitle="Mantenete informado sobre las últimas tendencias del mercado, consejos de inversión y guías prácticas para tu hogar."
-        heightClass="h-[320px]"
-      />
+      {/* Premium Hero Banner Section */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
+        {/* Background Image / Overlay pattern */}
+        <div className="absolute inset-0 opacity-15 mix-blend-overlay">
+          <img 
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80" 
+            alt="Digital notes and planning desk"
+            className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <div className="max-w-4xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-500/25 text-blue-100 border border-blue-400/30 uppercase tracking-widest mb-6">
+              <BookOpen className="w-4 h-4 text-blue-300" />
+              Roos Propiedades Blog
+            </span>
+            <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white mb-4">
+              Novedades e Información
+            </h1>
+            <p className="text-base md:text-lg text-blue-100/90 leading-relaxed font-normal max-w-2xl mx-auto">
+              Mantenete informado sobre las últimas tendencias del mercado, consejos de inversión y guías prácticas para potenciar tu hogar.
+            </p>
+          </div>
+        </div>
+      </div>
 
       {/* Featured Post (First one) */}
       <div className="container mx-auto px-4 py-12">

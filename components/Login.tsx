@@ -37,7 +37,7 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
       <div className="hidden md:flex md:w-1/2 lg:w-3/5 bg-gray-900 relative overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url("https://picsum.photos/1000/1200?random=20")' }}
+          style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80")' }}
         ></div>
         <div className="absolute inset-0 bg-blue-900/60 mix-blend-multiply"></div>
         <div className="relative z-10 p-16 flex flex-col justify-between text-white h-full">
@@ -85,7 +85,17 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
         <div className="max-w-md mx-auto w-full">
           <div className="text-center mb-10">
             <h3 className="text-3xl font-bold text-gray-900 mb-2">Bienvenido de nuevo</h3>
-            <p className="text-gray-500">Ingresá tus credenciales para acceder a tu cuenta.</p>
+            <p className="text-gray-500 mb-6">Ingresá tus credenciales para acceder a tu cuenta.</p>
+            
+            {/* Friendly restriction notice for clients */}
+            <div className="p-4 rounded-xl bg-blue-50 border border-blue-100/80 text-left text-sm text-blue-950 mb-4 shadow-sm">
+              <p className="font-bold mb-1 flex items-center gap-1.5 text-blue-900">
+                <span>📢</span> Información Importante
+              </p>
+              <p className="leading-relaxed text-blue-950/90 text-xs">
+                Por el momento, el ingreso al portal está habilitado <strong>exclusivamente para el personal</strong> de Roos Propiedades. Estamos trabajando activamente en el desarrollo de nuevas funciones para brindarles mejoras de accesibilidad e interacción a todos nuestros clientes muy pronto.
+              </p>
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
-import { PageHeader } from './components/PageHeader';
+import { Hero } from './components/Hero';
 import { PropertyCard } from './components/PropertyCard';
 import { PropertyDetail } from './components/PropertyDetail';
 import { Login } from './components/Login';
@@ -8,7 +8,6 @@ import { AgentDashboard } from './components/AgentDashboard';
 import { BuyPage } from './components/BuyPage';
 import { RentPage } from './components/RentPage';
 import { AboutUs } from './components/AboutUs';
-import { AgentsPage } from './components/AgentsPage';
 import { BlogPage } from './components/BlogPage';
 import { Services } from './components/Services';
 import { ContactPage } from './components/ContactPage';
@@ -22,13 +21,13 @@ import { Logo } from './components/Logo';
 import { MOCK_PROPERTIES } from './services/mockData';
 import { getProperties, getBlogPosts } from './services/dataService';
 import { Property, FilterState, Development, BlogPost } from './types';
-import { MapPin, ArrowRight, Instagram, Facebook, Twitter, Linkedin, Calendar, User as UserIcon } from 'lucide-react';
+import { MapPin, ArrowRight, Instagram, Facebook, Calendar, User as UserIcon } from 'lucide-react';
 import { initFirebase, auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { ImageLightbox } from './components/ImageLightbox';
 
 const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'agents' | 'blog' | 'agent-dashboard' | 'servicios' | 'contacto' | 'legal'>('home');
+  const [currentView, setCurrentView] = useState<'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'blog' | 'agent-dashboard' | 'servicios' | 'contacto' | 'legal'>('home');
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [legalSubTab, setLegalSubTab] = useState<'aviso-legal' | 'privacidad' | 'cookies'>('aviso-legal');
   const [lightbox, setLightbox] = useState<{
@@ -167,11 +166,6 @@ const App: React.FC = () => {
     window.scrollTo(0, 0);
   };
 
-  const handleNavigateAgents = () => {
-    setCurrentView('agents');
-    window.scrollTo(0, 0);
-  };
-
   const handleNavigateBlog = () => {
     setCurrentView('blog');
     window.scrollTo(0, 0);
@@ -232,7 +226,6 @@ const App: React.FC = () => {
         onNavigateBuy={handleNavigateBuy}
         onNavigateRent={handleNavigateRent}
         onNavigateAbout={handleNavigateAbout}
-        onNavigateAgents={handleNavigateAgents}
         onNavigateBlog={handleNavigateBlog}
         onNavigateServices={handleNavigateServices}
         onNavigateContact={handleNavigateContact}
@@ -241,13 +234,7 @@ const App: React.FC = () => {
       <main className="flex-grow">
         {currentView === 'home' && (
           <>
-            <PageHeader 
-              title="Encontrá la propiedad de tus sueños" 
-              subtitle="La red inmobiliaria más grande te ayuda a encontrar tu próximo hogar."
-              showSearch={true}
-              onSearch={handleSearch}
-              heightClass="h-[75vh]"
-            />
+            <Hero onSearch={handleSearch} />
             
             <Services />
 
@@ -390,7 +377,7 @@ const App: React.FC = () => {
         )}
 
         {currentView === 'servicios' && (
-          <Services />
+          <Services isFullPage={true} />
         )}
 
         {currentView === 'login' && (
@@ -411,10 +398,6 @@ const App: React.FC = () => {
 
         {currentView === 'about' && (
           <AboutUs />
-        )}
-
-        {currentView === 'agents' && (
-          <AgentsPage />
         )}
 
         {currentView === 'blog' && (
@@ -456,8 +439,6 @@ const App: React.FC = () => {
               <ul className="space-y-3 text-gray-400 text-sm">
                 <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateBuy(); }} className="hover:text-white transition-colors">Casas en Venta</a></li>
                 <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateRent(); }} className="hover:text-white transition-colors">Departamentos en Alquiler</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateAbout(); }} className="hover:text-white transition-colors">Nosotros</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateAgents(); }} className="hover:text-white transition-colors">Agentes Destacados</a></li>
               </ul>
             </div>
 
@@ -474,10 +455,22 @@ const App: React.FC = () => {
             <div>
               <h4 className="font-bold text-lg mb-6">Seguinos</h4>
               <div className="flex space-x-4">
-                <a href="#" className="bg-gray-800 p-2 rounded-full hover:bg-blue-600 transition-colors"><Facebook className="w-5 h-5"/></a>
-                <a href="#" className="bg-gray-800 p-2 rounded-full hover:bg-pink-600 transition-colors"><Instagram className="w-5 h-5"/></a>
-                <a href="#" className="bg-gray-800 p-2 rounded-full hover:bg-blue-400 transition-colors"><Twitter className="w-5 h-5"/></a>
-                <a href="#" className="bg-gray-800 p-2 rounded-full hover:bg-blue-700 transition-colors"><Linkedin className="w-5 h-5"/></a>
+                <a 
+                  href="https://www.facebook.com/RoosPropiedades/?ref=NONE_xav_ig_profile_page_web#" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="bg-gray-800 p-2 rounded-full hover:bg-blue-600 transition-colors"
+                >
+                  <Facebook className="w-5 h-5"/>
+                </a>
+                <a 
+                  href="https://www.instagram.com/roospropiedades/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="bg-gray-800 p-2 rounded-full hover:bg-gradient-to-tr hover:from-amber-500 hover:via-red-500 hover:to-purple-600 transition-all"
+                >
+                  <Instagram className="w-5 h-5"/>
+                </a>
               </div>
             </div>
           </div>

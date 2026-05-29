@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PropertyCard } from './PropertyCard';
-import { PageHeader } from './PageHeader';
 import { getProperties } from '../services/dataService';
-import { Property, formatPrice } from '../types';
-import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon } from 'lucide-react';
+import { Property } from '../types';
+import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon, Building2, ShieldCheck } from 'lucide-react';
 import ReactDOMServer from 'react-dom/server';
 import { Pagination } from './Pagination';
 
@@ -146,7 +145,7 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
             </div>
             <div class="p-3 bg-white rounded-b-lg shadow-sm">
               <h3 class="font-bold text-gray-800 text-sm mb-1 truncate">${property.title}</h3>
-              <p class="text-blue-900 font-bold text-base mb-1">${formatPrice(property.price, property.currency)}</p>
+              <p class="text-blue-900 font-bold text-base mb-1">$ ${property.price.toLocaleString('es-AR')}</p>
               <div class="flex items-center text-gray-500 text-xs gap-2">
                 <span class="flex items-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mr-1"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg> ${property.beds}</span>
                 <span class="flex items-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mr-1"><path d="M9 21h6"/><path d="M10 4h4"/><path d="M5 21V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14"/><path d="M10 10h4v4h-4z"/></svg> ${property.baths}</span>
@@ -195,15 +194,36 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
 
   return (
     <div className="min-h-screen bg-gray-50 animate-fade-in flex flex-col">
-      {/* Page Header */}
-      <PageHeader 
-        title="Propiedades en Venta" 
-        subtitle="Explorá nuestra selección exclusiva de casas, departamentos y terrenos."
-        heightClass="h-[320px]"
-      />
+      {/* Premium Hero Banner Section */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
+        {/* Background Image / Overlay pattern */}
+        <div className="absolute inset-0 opacity-15 mix-blend-overlay">
+          <img 
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80" 
+            alt="Modern luxury house"
+            className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <div className="max-w-4xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-500/25 text-blue-100 border border-blue-400/30 uppercase tracking-widest mb-6">
+              <Building2 className="w-4 h-4 text-blue-300" />
+              Catálogo de Ventas
+            </span>
+            <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white mb-4">
+              Propiedades en Venta
+            </h1>
+            <p className="text-base md:text-lg text-blue-100/90 leading-relaxed font-normal max-w-2xl mx-auto">
+              Explorá nuestra selección exclusiva de casas, departamentos y terrenos listos para escriturar en la provincia de Neuquén.
+            </p>
+          </div>
+        </div>
+      </div>
 
       {/* Filter Bar */}
-      <div className="container mx-auto px-4 -mt-6 md:-mt-8 mb-8 z-20 relative font-sans">
+      <div className="container mx-auto px-4 -mt-8 md:-mt-12 mb-8 z-20 relative font-sans">
         {/* DESKTOP FILTER BAR (Hidden on mobile) */}
         <div className="hidden md:block bg-white rounded-xl shadow-lg p-6 border border-gray-100">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end mb-4">
@@ -240,10 +260,10 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
 
             {/* Price */}
             <div className="w-full">
-              <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Precio Máximo ($)</label>
+              <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Precio Máximo (ARS)</label>
               <input 
                 type="number" 
-                placeholder="Ej: 200000" 
+                placeholder="Ej: 150000000" 
                 className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
@@ -432,10 +452,10 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
 
                   {/* Price input */}
                   <div>
-                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Precio Máximo ($)</label>
+                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Precio Máximo (ARS)</label>
                     <input 
                       type="number" 
-                      placeholder="Ej: 200000" 
+                      placeholder="Ej: 150000000" 
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
                       value={maxPrice}
                       onChange={(e) => setMaxPrice(e.target.value)}

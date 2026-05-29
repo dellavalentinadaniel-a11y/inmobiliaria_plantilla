@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, ArrowRight, MessageSquare, ShieldCheck } from 'lucide-react';
-import { PageHeader } from './PageHeader';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -41,14 +40,36 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 animate-fade-in flex flex-col font-sans">
-      <PageHeader 
-        title="Contactate con Nosotros" 
-        subtitle="Dejanos tu consulta o visítanos en nuestras oficinas. Un asesor comercial se comunicará a la brevedad."
-        heightClass="h-[320px]"
-      />
-      <div className="container mx-auto px-4 py-12 md:py-16 max-w-7xl">
+    <div className="min-h-screen bg-gray-50/50 animate-fade-in font-sans">
+      {/* Premium Hero Banner Section */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
+        {/* Background Image / Overlay pattern */}
+        <div className="absolute inset-0 opacity-15 mix-blend-overlay">
+          <img 
+            src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1600&q=80" 
+            alt="Office contact desk"
+            className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <div className="max-w-4xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-500/25 text-blue-100 border border-blue-400/30 uppercase tracking-widest mb-6">
+              <Mail className="w-4 h-4 text-blue-300" />
+              Centro de Atención
+            </span>
+            <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white mb-4">
+              Contactate con Nosotros
+            </h1>
+            <p className="text-base md:text-lg text-blue-100/90 leading-relaxed font-normal max-w-2xl mx-auto">
+              Dejanos tu consulta o visítanos en nuestras oficinas. Un asesor comercial se comunicará contigo a la brevedad para brindarte una atención personalizada.
+            </p>
+          </div>
+        </div>
+      </div>
 
+      <div className="container mx-auto px-4 max-w-7xl py-12 md:py-16">
         {/* Main Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
           

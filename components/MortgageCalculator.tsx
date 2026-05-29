@@ -3,8 +3,8 @@ import { Calculator as CalcIcon, DollarSign, Percent, Calendar, ArrowRight, Info
 import { motion } from 'motion/react';
 
 export const MortgageCalculator: React.FC = () => {
-  const [propertyPrice, setPropertyPrice] = useState(250000);
-  const [downPayment, setDownPayment] = useState(50000);
+  const [propertyPrice, setPropertyPrice] = useState(150000000);
+  const [downPayment, setDownPayment] = useState(30000000);
   const [interestRate, setInterestRate] = useState(5.5);
   const [loanTerm, setLoanTerm] = useState(20);
   const [monthlyPayment, setMonthlyPayment] = useState(0);
@@ -72,7 +72,7 @@ export const MortgageCalculator: React.FC = () => {
                   {/* Inputs */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest px-1">Valor Propiedad (USD)</label>
+                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest px-1">Valor Propiedad (ARS)</label>
                       <div className="relative">
                         <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-red-500 w-4 h-4" />
                         <input 
@@ -84,7 +84,7 @@ export const MortgageCalculator: React.FC = () => {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest px-1">Pago Inicial (USD)</label>
+                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest px-1">Pago Inicial (ARS)</label>
                       <div className="relative">
                         <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-red-500 w-4 h-4" />
                         <input 
@@ -127,9 +127,9 @@ export const MortgageCalculator: React.FC = () => {
                     <p className="text-gray-400 font-bold uppercase text-[10px] tracking-widest mb-2">Cuota Mensual Estimada</p>
                     <div className="flex items-center justify-center text-5xl md:text-6xl font-black text-red-500 tracking-tighter">
                       <span className="text-2xl mr-2 text-white/50">$</span>
-                      {monthlyPayment.toLocaleString('en-US', { maximumFractionDigits: 0 })}
+                      {monthlyPayment.toLocaleString('es-AR', { maximumFractionDigits: 0 })}
                     </div>
-                    <p className="text-xs text-gray-500 mt-4">Capital a financiar: ${(propertyPrice - downPayment).toLocaleString()}</p>
+                    <p className="text-xs text-gray-500 mt-4">Capital a financiar: ${ (propertyPrice - downPayment).toLocaleString('es-AR') }</p>
                   </div>
 
                   <button className="w-full bg-red-600 text-white font-black py-5 rounded-2xl shadow-xl shadow-red-900/40 hover:bg-red-700 hover:-translate-y-1 transition-all uppercase tracking-widest text-sm flex items-center justify-center space-x-3">
