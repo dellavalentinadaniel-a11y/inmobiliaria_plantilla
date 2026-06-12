@@ -18,6 +18,10 @@ const CAROUSEL_IMAGES = [
 export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
   const [activeTab, setActiveTab] = useState<'Sale' | 'Rent'>('Sale');
   const [location, setLocation] = useState('');
+  const [propertyType, setPropertyType] = useState('');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [minBeds, setMinBeds] = useState('');
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -28,7 +32,14 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
   }, []);
 
   const handleSearch = () => {
-    onSearch({ operation: activeTab, location: location });
+    onSearch({ 
+      operation: activeTab, 
+      location: location,
+      type: propertyType,
+      minPrice: minPrice ? Number(minPrice) : 0,
+      maxPrice: maxPrice ? Number(maxPrice) : 9999999999,
+      minBeds: minBeds ? Number(minBeds) : 0
+    });
   };
 
   const nextSlide = () => {
@@ -89,58 +100,137 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
         </p>
 
         {/* Search Box */}
-        <div id="hero-search-box" className="bg-white/95 backdrop-blur-sm p-4 rounded-[2rem] shadow-2xl max-w-4xl mx-auto text-gray-800 border border-white/20">
-          <div className="flex border-b border-gray-100 mb-4">
+        <div id="hero-search-box" className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm p-4 rounded-[2rem] shadow-2xl max-w-4xl mx-auto text-gray-800 dark:text-gray-100 border border-white/20 dark:border-gray-800">
+          <div className="flex border-b border-gray-100 dark:border-gray-800 mb-4">
             <button 
               id="search-tab-sale"
-              className={`flex-1 py-3 font-bold text-base transition-all ${activeTab === 'Sale' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-400 hover:text-gray-700'}`}
+              className={`flex-1 py-3 font-bold text-base transition-all ${activeTab === 'Sale' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
               onClick={() => setActiveTab('Sale')}
             >
               Comprar
             </button>
             <button 
               id="search-tab-rent"
-              className={`flex-1 py-3 font-bold text-base transition-all ${activeTab === 'Rent' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-400 hover:text-gray-700'}`}
+              className={`flex-1 py-3 font-bold text-base transition-all ${activeTab === 'Rent' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
               onClick={() => setActiveTab('Rent')}
             >
               Alquilar
             </button>
           </div>
 
-          <div className="flex flex-col md:flex-row gap-4 p-1">
-            <div className="flex-1 relative">
-              <MapPin className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input 
-                id="hero-search-location"
-                type="text" 
-                placeholder="Barrio, Ciudad o Provincia" 
-                className="w-full pl-11 pr-4 py-3.5 bg-gray-50 rounded-xl border border-transparent focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 focus:outline-none transition-all font-semibold"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-              />
-            </div>
-            
-            <div className="flex-1 relative">
-              <select 
-                id="hero-search-type"
-                className="w-full px-4 py-3.5 bg-gray-50 rounded-xl border border-transparent focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 focus:outline-none appearance-none text-gray-500 font-semibold"
-              >
-                <option value="">Tipo de Propiedad</option>
-                <option value="House">Casa</option>
-                <option value="Apartment">Departamento</option>
-                <option value="Condo">Oficina</option>
-                <option value="Land">Terreno</option>
-              </select>
+          <div className="flex flex-col gap-4 p-1">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="md:col-span-2 relative">
+                <MapPin className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
+                <input 
+                  id="hero-search-location"
+                  type="text" 
+                  placeholder="Barrio, Ciudad o Provincia" 
+                  className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-gray-850 rounded-xl border border-transparent focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-200 focus:outline-none transition-all font-semibold text-sm dark:text-white"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                />
+              </div>
+              
+              <div className="relative">
+                <select 
+                  id="hero-search-type"
+                  value={propertyType}
+                  onChange={(e) => setPropertyType(e.target.value)}
+                  className="w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-850 rounded-xl border border-transparent focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-200 focus:outline-none appearance-none text-gray-500 dark:text-gray-300 font-semibold text-sm"
+                >
+                  <option value="" className="dark:bg-gray-900">Tipo de Propiedad</option>
+                  <option value="House" className="dark:bg-gray-900">Casa</option>
+                  <option value="Apartment" className="dark:bg-gray-900">Departamento</option>
+                  <option value="Condo" className="dark:bg-gray-900">Oficina</option>
+                  <option value="Land" className="dark:bg-gray-900">Terreno</option>
+                </select>
+              </div>
             </div>
 
-            <button 
-              id="hero-search-button"
-              onClick={handleSearch}
-              className="bg-red-600 hover:bg-red-700 text-white font-black py-4 px-10 rounded-xl transition-all flex items-center justify-center shadow-lg shadow-red-250 cursor-pointer active:scale-98"
-            >
-              <Search className="w-5 h-5 mr-2" />
-              Buscar
-            </button>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="relative">
+                <select 
+                  id="hero-search-beds"
+                  value={minBeds}
+                  onChange={(e) => setMinBeds(e.target.value)}
+                  className="w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-850 rounded-xl border border-transparent focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-200 focus:outline-none appearance-none text-gray-500 dark:text-gray-300 font-semibold text-sm"
+                >
+                  <option value="" className="dark:bg-gray-900">Habitaciones</option>
+                  <option value="1" className="dark:bg-gray-900">1+ Habitaciones</option>
+                  <option value="2" className="dark:bg-gray-900">2+ Habitaciones</option>
+                  <option value="3" className="dark:bg-gray-900">3+ Habitaciones</option>
+                  <option value="4" className="dark:bg-gray-900">4+ Habitaciones</option>
+                  <option value="5" className="dark:bg-gray-900">5+ Habitaciones</option>
+                </select>
+              </div>
+
+              <div className="relative">
+                <select 
+                  id="hero-search-min-price"
+                  value={minPrice}
+                  onChange={(e) => setMinPrice(e.target.value)}
+                  className="w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-850 rounded-xl border border-transparent focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-200 focus:outline-none appearance-none text-gray-500 dark:text-gray-300 font-semibold text-sm"
+                >
+                  <option value="" className="dark:bg-gray-900">Precio Mínimo</option>
+                  {activeTab === 'Sale' ? (
+                    <>
+                      <option value="50000000" className="dark:bg-gray-900">$50.000.000</option>
+                      <option value="100000000" className="dark:bg-gray-900">$100.000.000</option>
+                      <option value="150000000" className="dark:bg-gray-900">$150.000.000</option>
+                      <option value="200000000" className="dark:bg-gray-900">$200.000.000</option>
+                      <option value="300000000" className="dark:bg-gray-900">$300.000.000</option>
+                    </>
+                  ) : (
+                    <>
+                      <option value="100000" className="dark:bg-gray-900">$100.000</option>
+                      <option value="300000" className="dark:bg-gray-900">$300.000</option>
+                      <option value="500000" className="dark:bg-gray-900">$500.000</option>
+                      <option value="800000" className="dark:bg-gray-900">$800.000</option>
+                      <option value="1200000" className="dark:bg-gray-900">$1.200.000</option>
+                    </>
+                  )}
+                </select>
+              </div>
+
+              <div className="relative">
+                <select 
+                  id="hero-search-max-price"
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(e.target.value)}
+                  className="w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-850 rounded-xl border border-transparent focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-200 focus:outline-none appearance-none text-gray-500 dark:text-gray-300 font-semibold text-sm"
+                >
+                  <option value="" className="dark:bg-gray-900">Precio Máximo</option>
+                  {activeTab === 'Sale' ? (
+                    <>
+                      <option value="100000000" className="dark:bg-gray-900">$100.000.000</option>
+                      <option value="150000000" className="dark:bg-gray-900">$150.000.000</option>
+                      <option value="200000000" className="dark:bg-gray-900">$200.000.000</option>
+                      <option value="300000000" className="dark:bg-gray-900">$300.000.000</option>
+                      <option value="500000000" className="dark:bg-gray-900">$500.000.000</option>
+                      <option value="1000000000" className="dark:bg-gray-900">+$1.000.000.000</option>
+                    </>
+                  ) : (
+                    <>
+                      <option value="300000" className="dark:bg-gray-900">$300.000</option>
+                      <option value="500000" className="dark:bg-gray-900">$500.000</option>
+                      <option value="800000" className="dark:bg-gray-900">$800.000</option>
+                      <option value="1200000" className="dark:bg-gray-900">$1.200.000</option>
+                      <option value="2000000" className="dark:bg-gray-900">+$2.000.000</option>
+                    </>
+                  )}
+                </select>
+              </div>
+
+              <button 
+                id="hero-search-button"
+                onClick={handleSearch}
+                className="bg-red-600 hover:bg-red-700 text-white font-black py-3.5 px-6 rounded-xl transition-all flex items-center justify-center shadow-lg shadow-red-250 cursor-pointer active:scale-98 text-sm w-full"
+              >
+                <Search className="w-4 h-4 mr-2" />
+                Buscar
+              </button>
+            </div>
           </div>
         </div>
       </div>

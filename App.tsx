@@ -12,6 +12,7 @@ import { BlogPage } from './components/BlogPage';
 import { Services } from './components/Services';
 import { ContactPage } from './components/ContactPage';
 import { LegalPages } from './components/LegalPages';
+import { WorkWithUs } from './components/WorkWithUs';
 import { CookieBanner } from './components/CookieBanner';
 import { MortgageCalculator } from './components/MortgageCalculator';
 import { Testimonials } from './components/Testimonials';
@@ -25,9 +26,10 @@ import { MapPin, ArrowRight, Instagram, Facebook, Calendar, User as UserIcon } f
 import { initFirebase, auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { ImageLightbox } from './components/ImageLightbox';
+import { CompareWidget } from './components/CompareWidget';
 
 const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'blog' | 'agent-dashboard' | 'servicios' | 'contacto' | 'legal'>('home');
+  const [currentView, setCurrentView] = useState<'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'blog' | 'agent-dashboard' | 'servicios' | 'contacto' | 'legal' | 'trabaja'>('home');
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [legalSubTab, setLegalSubTab] = useState<'aviso-legal' | 'privacidad' | 'cookies'>('aviso-legal');
   const [lightbox, setLightbox] = useState<{
@@ -181,6 +183,11 @@ const App: React.FC = () => {
     window.scrollTo(0, 0);
   };
 
+  const handleNavigateTrabaja = () => {
+    setCurrentView('trabaja');
+    window.scrollTo(0, 0);
+  };
+
   const handleNavigateLegal = (tab: 'aviso-legal' | 'privacidad' | 'cookies') => {
     setLegalSubTab(tab);
     setCurrentView('legal');
@@ -204,6 +211,22 @@ const App: React.FC = () => {
       result = result.filter(p => p.location.toLowerCase().includes(loc) || p.title.toLowerCase().includes(loc));
     }
 
+    if (filters.type && filters.type !== '') {
+      result = result.filter(p => p.type === filters.type);
+    }
+
+    if (filters.minPrice !== undefined && filters.minPrice > 0) {
+      result = result.filter(p => p.price >= filters.minPrice!);
+    }
+
+    if (filters.maxPrice !== undefined && filters.maxPrice < 9999999999) {
+      result = result.filter(p => p.price <= filters.maxPrice!);
+    }
+
+    if (filters.minBeds !== undefined && filters.minBeds > 0) {
+      result = result.filter(p => p.beds >= filters.minBeds!);
+    }
+
     setFilteredProperties(result);
     setCurrentView('home');
     
@@ -219,7 +242,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col font-sans text-gray-900 dark:text-gray-100 transition-colors duration-200">
       <Header 
         onNavigateHome={handleBackToHome} 
         onNavigateLogin={handleNavigateLogin} 
@@ -241,31 +264,31 @@ const App: React.FC = () => {
             <MortgageCalculator />
 
             {/* Featured Section */}
-            <div id="listings" className="container mx-auto px-4 py-24">
-              <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
+            <div id="listings" className="container mx-auto px-4 py-16">
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-8">
                 <div>
-                  <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-4 block">Selección Exclusiva</span>
-                  <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-4">Propiedades Destacadas</h2>
-                  <p className="text-gray-500 text-lg max-w-xl">Las mejores oportunidades del mercado seleccionadas para vos por nuestros expertos.</p>
+                  <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-3 block">Selección Exclusiva</span>
+                  <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight mb-3">Propiedades Destacadas</h2>
+                  <p className="text-gray-500 dark:text-gray-400 text-base max-w-md">Nuestra selección curada de las mejores propiedades del mercado.</p>
                 </div>
                 
                 {/* Visual quick filters */}
-                <div className="bg-white p-2 rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 flex flex-wrap gap-2">
+                <div className="bg-white dark:bg-gray-900 p-2 rounded-3xl shadow-xl dark:shadow-none border border-gray-100 dark:border-gray-800 flex flex-wrap gap-2">
                   <button 
                     onClick={() => handleSearch({})} 
-                    className="px-6 py-3 bg-gray-900 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-black transition-all"
+                    className="px-6 py-3 bg-gray-900 dark:bg-gray-800 text-white dark:text-gray-100 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-black dark:hover:bg-gray-750 transition-all"
                   >
                     Todos
                   </button>
                   <button 
                     onClick={() => handleSearch({ operation: 'Sale' })} 
-                    className="px-6 py-3 bg-gray-50 text-gray-600 border border-gray-100 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-white hover:text-red-600 transition-all"
+                    className="px-6 py-3 bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-800 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-white dark:hover:bg-gray-800 hover:text-red-600 dark:hover:text-red-400 transition-all"
                   >
                     Venta
                   </button>
                   <button 
                     onClick={() => handleSearch({ operation: 'Rent' })} 
-                    className="px-6 py-3 bg-gray-50 text-gray-600 border border-gray-100 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-white hover:text-red-600 transition-all"
+                    className="px-6 py-3 bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-800 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-white dark:hover:bg-gray-800 hover:text-red-600 dark:hover:text-red-400 transition-all"
                   >
                     Alquiler
                   </button>
@@ -274,7 +297,7 @@ const App: React.FC = () => {
 
               {filteredProperties.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {filteredProperties.map(property => (
+                  {filteredProperties.slice(0, 3).map(property => (
                     <PropertyCard 
                       key={property.id} 
                       property={property} 
@@ -283,28 +306,29 @@ const App: React.FC = () => {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20 bg-white rounded-xl shadow-sm border border-gray-100">
-                  <MapPin className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">No encontramos propiedades</h3>
-                  <p className="text-gray-500">Intenta ajustar tu búsqueda con otros términos.</p>
-                  <button onClick={resetFilters} className="mt-4 text-blue-900 font-bold hover:underline">
+                <div className="text-center py-20 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
+                  <MapPin className="w-16 h-16 text-gray-300 dark:text-gray-700 mx-auto mb-4" />
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">No encontramos propiedades</h3>
+                  <p className="text-gray-500 dark:text-gray-400">Intenta ajustar tu búsqueda con otros términos.</p>
+                  <button onClick={resetFilters} className="mt-4 text-blue-900 dark:text-blue-400 font-bold hover:underline">
                     Ver todo el catálogo
                   </button>
                 </div>
               )}
 
-              <div className="mt-12 text-center md:hidden flex flex-col gap-4">
-                 <button 
+              <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-center">
+                <button 
                   onClick={handleNavigateBuy}
-                  className="inline-flex justify-center items-center text-blue-900 font-bold hover:text-blue-700 transition-colors"
+                  className="inline-flex justify-center items-center text-blue-900 dark:text-blue-400 font-bold hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm"
                 >
-                  Ver Ventas <ArrowRight className="w-5 h-5 ml-2" />
+                  Ver catálogo completo en Venta <ArrowRight className="w-4 h-4 ml-2" />
                 </button>
+                <div className="hidden sm:block w-1.5 h-1.5 bg-gray-300 dark:bg-gray-750 rounded-full"></div>
                 <button 
                   onClick={handleNavigateRent}
-                  className="inline-flex justify-center items-center text-gray-600 font-bold hover:text-blue-900 transition-colors"
+                  className="inline-flex justify-center items-center text-gray-650 dark:text-gray-400 font-bold hover:text-blue-900 dark:hover:text-blue-400 transition-colors text-sm"
                 >
-                  Ver Alquileres <ArrowRight className="w-5 h-5 ml-2" />
+                  Ver opciones en Alquiler <ArrowRight className="w-4 h-4 ml-2" />
                 </button>
               </div>
             </div>
@@ -408,6 +432,10 @@ const App: React.FC = () => {
           <ContactPage />
         )}
 
+        {currentView === 'trabaja' && (
+          <WorkWithUs />
+        )}
+
         {currentView === 'legal' && (
           <LegalPages initialTab={legalSubTab} key={legalSubTab} />
         )}
@@ -448,7 +476,7 @@ const App: React.FC = () => {
                 <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateAbout(); }} className="hover:text-white transition-colors">Sobre Nosotros</a></li>
                 <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateBlog(); }} className="hover:text-white transition-colors">Novedades</a></li>
                 <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateContact(); }} className="hover:text-white transition-colors">Contacto</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Trabajá con nosotros</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateTrabaja(); }} className="hover:text-white transition-colors">Trabajá con nosotros</a></li>
               </ul>
             </div>
 
@@ -487,6 +515,7 @@ const App: React.FC = () => {
       </footer>
 
       <WhatsAppButton />
+      <CompareWidget />
       <CookieBanner onNavigateToCookies={() => handleNavigateLegal('cookies')} />
 
       <ImageLightbox

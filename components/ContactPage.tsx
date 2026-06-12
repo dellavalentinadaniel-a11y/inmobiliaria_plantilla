@@ -1,43 +1,319 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle, ArrowRight, MessageSquare, ShieldCheck } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle, ArrowRight, MessageSquare, ShieldCheck, Home, Key } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
-  const [formData, setFormData] = useState({
+  const [activeTab, setActiveTab] = useState<'buscar' | 'ofrecer'>('buscar');
+
+  // Form states
+  const [formDataBusqueda, setFormDataBusqueda] = useState({
     nombre: '',
     email: '',
     telefono: '',
-    tipoConsulta: 'Comprar',
+    interes: 'Comprar',
+    ciudad: '',
+    presupuesto: '',
     mensaje: ''
   });
+
+  const [formDataOfrecer, setFormDataOfrecer] = useState({
+    nombre: '',
+    email: '',
+    telefono: '',
+    interes: 'Vender',
+    tipoPropiedad: '',
+    ciudad: '',
+    mensaje: ''
+  });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleBusquedaChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormDataBusqueda(prev => ({ ...prev, [name]: value, ...(name === 'interes' && { presupuesto: '' }) }));
+  };
+
+  const handleOfrecerChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormDataOfrecer(prev => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.nombre || !formData.email || !formData.mensaje) {
-      alert('Por favor complete los campos obligatorios (*).');
-      return;
-    }
     setIsSubmitting(true);
     
     // Simulate API response
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
-      setFormData({
-        nombre: '',
-        email: '',
-        telefono: '',
-        tipoConsulta: 'Comprar',
-        mensaje: ''
+      // Reset forms
+      setFormDataBusqueda({
+        nombre: '', email: '', telefono: '', interes: 'Comprar', ciudad: '', presupuesto: '', mensaje: ''
+      });
+      setFormDataOfrecer({
+        nombre: '', email: '', telefono: '', interes: 'Vender', tipoPropiedad: '', ciudad: '', mensaje: ''
       });
     }, 1200);
   };
+
+  const renderBusquedaForm = () => (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Nombre Completo <span className="text-red-500">*</span>
+          </label>
+          <input 
+            type="text"
+            name="nombre"
+            required
+            value={formDataBusqueda.nombre}
+            onChange={handleBusquedaChange}
+            placeholder="Ej. Juan Pérez"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Correo Electrónico <span className="text-red-500">*</span>
+          </label>
+          <input 
+            type="email"
+            name="email"
+            required
+            value={formDataBusqueda.email}
+            onChange={handleBusquedaChange}
+            placeholder="Ej. juan@correo.com"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Teléfono / Celular
+          </label>
+          <input 
+            type="tel"
+            name="telefono"
+            value={formDataBusqueda.telefono}
+            onChange={handleBusquedaChange}
+            placeholder="Ej. +54 299 1234567"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Me interesa <span className="text-red-500">*</span>
+          </label>
+          <select
+            name="interes"
+            required
+            value={formDataBusqueda.interes}
+            onChange={handleBusquedaChange}
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm bg-white font-medium"
+          >
+            <option value="Comprar">Comprar propiedad</option>
+            <option value="Alquilar">Alquilar propiedad</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Ciudad de Deseo <span className="text-red-500">*</span>
+          </label>
+          <select
+            name="ciudad"
+            required
+            value={formDataBusqueda.ciudad}
+            onChange={handleBusquedaChange}
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm bg-white font-medium"
+          >
+            <option value="" disabled>Seleccioná una ciudad</option>
+            <option value="Neuquén Capital">Neuquén Capital</option>
+            <option value="Cipolletti">Cipolletti</option>
+            <option value="Centenario">Centenario</option>
+            <option value="Plottier">Plottier</option>
+            <option value="General Roca">General Roca</option>
+            <option value="Otra">Otra</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Presupuesto Estimado <span className="text-red-500">*</span>
+          </label>
+          <select
+            name="presupuesto"
+            required
+            value={formDataBusqueda.presupuesto}
+            onChange={handleBusquedaChange}
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm bg-white font-medium"
+          >
+            <option value="" disabled>Seleccioná un presupuesto</option>
+            {formDataBusqueda.interes === 'Comprar' ? (
+              <>
+                <option value="Menos de 80M">Menos de $80.000.000 ARS</option>
+                <option value="80M a 150M">Entre $80M y $150.000.000 ARS</option>
+                <option value="150M a 300M">Entre $150M y $300.000.000 ARS</option>
+                <option value="Más de 300M">Más de $300.000.000 ARS</option>
+              </>
+            ) : (
+              <>
+                <option value="Menos de 300k">Menos de $300.000 ARS/mes</option>
+                <option value="300k a 600k">Entre $300.000 y $600.000 ARS/mes</option>
+                <option value="600k a 1M">Entre $600.000 y $1.000.000 ARS/mes</option>
+                <option value="Más de 1M">Más de $1.000.000 ARS/mes</option>
+              </>
+            )}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+          Mensaje o Detalle Adicional <span className="text-red-500">*</span>
+        </label>
+        <textarea 
+          name="mensaje"
+          required
+          rows={4}
+          value={formDataBusqueda.mensaje}
+          onChange={handleBusquedaChange}
+          placeholder="Coméntanos qué tipo de vivienda buscas, cantidad de habitaciones, etc..."
+          className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium resize-y"
+        />
+      </div>
+    </div>
+  );
+
+  const renderOfrecerForm = () => (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Nombre Completo <span className="text-red-500">*</span>
+          </label>
+          <input 
+            type="text"
+            name="nombre"
+            required
+            value={formDataOfrecer.nombre}
+            onChange={handleOfrecerChange}
+            placeholder="Ej. María López"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Correo Electrónico <span className="text-red-500">*</span>
+          </label>
+          <input 
+            type="email"
+            name="email"
+            required
+            value={formDataOfrecer.email}
+            onChange={handleOfrecerChange}
+            placeholder="Ej. maria@correo.com"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Teléfono / Celular <span className="text-red-500">*</span>
+          </label>
+          <input 
+            type="tel"
+            name="telefono"
+            required
+            value={formDataOfrecer.telefono}
+            onChange={handleOfrecerChange}
+            placeholder="Ej. +54 299 1234567"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Tipo de Consulta <span className="text-red-500">*</span>
+          </label>
+          <select
+            name="interes"
+            required
+            value={formDataOfrecer.interes}
+            onChange={handleOfrecerChange}
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm bg-white font-medium"
+          >
+            <option value="Vender">Quiero Vender mi propiedad</option>
+            <option value="Alquilar">Quiero Alquilar mi propiedad</option>
+            <option value="Tasación">Solicito Tasación</option>
+            <option value="Otra Asesoría">Otra Asesoría</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Ciudad de la Propiedad <span className="text-red-500">*</span>
+          </label>
+          <select
+            name="ciudad"
+            required
+            value={formDataOfrecer.ciudad}
+            onChange={handleOfrecerChange}
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm bg-white font-medium"
+          >
+            <option value="" disabled>Seleccioná una ciudad</option>
+            <option value="Neuquén Capital">Neuquén Capital</option>
+            <option value="Cipolletti">Cipolletti</option>
+            <option value="Centenario">Centenario</option>
+            <option value="Plottier">Plottier</option>
+            <option value="General Roca">General Roca</option>
+            <option value="Otra">Otra</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+            Tipo de Inmueble <span className="text-red-500">*</span>
+          </label>
+          <select
+            name="tipoPropiedad"
+            required
+            value={formDataOfrecer.tipoPropiedad}
+            onChange={handleOfrecerChange}
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm bg-white font-medium"
+          >
+            <option value="" disabled>Seleccioná tipo de inmueble</option>
+            <option value="Casa">Casa</option>
+            <option value="Departamento">Departamento</option>
+            <option value="Duplex / Triplex">Duplex / Triplex</option>
+            <option value="Terreno / Lote">Terreno / Lote</option>
+            <option value="Local Comercial">Local Comercial</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
+          Mensaje Adicional
+        </label>
+        <textarea 
+          name="mensaje"
+          rows={4}
+          value={formDataOfrecer.mensaje}
+          onChange={handleOfrecerChange}
+          placeholder="Brindanos detalles de la propiedad (Metros, antigüedad, estado)..."
+          className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium resize-y"
+        />
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-gray-50/50 animate-fade-in font-sans">
@@ -140,16 +416,16 @@ export const ContactPage: React.FC = () => {
               </h2>
 
               <div className="space-y-6">
-                {/* Office 1 */}
+                {/* Office 1 - Real address */}
                 <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-blue-150 transition-all group">
                   <div className="flex items-start justify-between">
                     <div>
                       <span className="text-[10px] bg-blue-100/70 text-blue-900 font-bold px-2 py-0.5 rounded uppercase">Casa Central</span>
-                      <h4 className="text-sm font-bold text-gray-900 mt-1.5">Bouquet Roldán 537</h4>
-                      <p className="text-xs text-gray-500 mt-0.5">Neuquén Capital, Neuquén, Argentina</p>
+                      <h4 className="text-sm font-bold text-gray-900 mt-1.5">Mendoza 446</h4>
+                      <p className="text-xs text-gray-500 mt-0.5">Q8300 Neuquén Capital, Argentina</p>
                     </div>
                     <a 
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Bouquet Roldán 537, Neuquén, Argentina')}`} 
+                      href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="text-xs font-bold text-blue-900 group-hover:underline flex items-center gap-1 shrink-0"
@@ -159,40 +435,35 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Office 2 */}
-                <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-blue-150 transition-all group">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <span className="text-[10px] bg-red-100/70 text-red-700 font-bold px-2 py-0.5 rounded uppercase">Barrio Villa María</span>
-                      <h4 className="text-sm font-bold text-gray-900 mt-1.5">San Pedro 1348</h4>
-                      <p className="text-xs text-gray-500 mt-0.5">Neuquén Capital, Neuquén, Argentina</p>
-                    </div>
-                    <a 
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('San Pedro 1348, Neuquén, Argentina')}`} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="text-xs font-bold text-blue-900 group-hover:underline flex items-center gap-1 shrink-0"
-                    >
-                      Ver mapa <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                    </a>
+                {/* Real interactive Google Map embedded iframe */}
+                <div className="rounded-xl border border-gray-150 overflow-hidden shadow-sm bg-gray-50/50">
+                  <div className="p-3 bg-white border-b border-gray-100 flex items-center justify-between">
+                    <span className="text-xs font-black text-gray-800 uppercase tracking-wider flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                      Ubicación en Tiempo Real
+                    </span>
+                    <span className="text-[10px] font-bold text-gray-450 bg-gray-100 px-2 py-0.5 rounded">GPS</span>
                   </div>
-                </div>
-
-                {/* Office 3 */}
-                <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-blue-150 transition-all group">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <span className="text-[10px] bg-amber-100/70 text-amber-800 font-bold px-2 py-0.5 rounded uppercase">Área Centro Sur</span>
-                      <h4 className="text-sm font-bold text-gray-900 mt-1.5">Santa Cruz 345</h4>
-                      <p className="text-xs text-gray-500 mt-0.5">Neuquén Capital, Neuquén, Argentina</p>
-                    </div>
+                  <div className="relative w-full h-[280px]">
+                    <iframe
+                      src="https://maps.google.com/maps?q=Roos%20Propiedades,%20Mendoza%20446,%20Neuqu%C3%A9n,%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen={true}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Ubicación satelital de Roos Propiedades"
+                    />
+                  </div>
+                  <div className="p-3 bg-white border-t border-gray-100 text-center">
                     <a 
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Santa Cruz 345, Neuquén, Argentina')}`} 
+                      href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
                       target="_blank" 
                       rel="noopener noreferrer" 
-                      className="text-xs font-bold text-blue-900 group-hover:underline flex items-center gap-1 shrink-0"
+                      className="text-xs font-black text-blue-900 hover:text-blue-700 transition-colors uppercase tracking-widest inline-flex items-center gap-1"
                     >
-                      Ver mapa <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                      Abrir ubicación en Google Maps <ArrowRight className="w-3 h-3" />
                     </a>
                   </div>
                 </div>
@@ -223,127 +494,68 @@ export const ContactPage: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                // Contact form input
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="border-b border-gray-100 pb-4 mb-4">
-                    <h2 className="text-2xl font-extrabold text-blue-900">Escríbinos un mensaje</h2>
-                    <p className="text-xs text-gray-400 mt-1">Garantizamos respuesta en menos de 24 horas hábiles.</p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* Nombre */}
-                    <div>
-                      <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
-                        Nombre Completo <span className="text-red-500">*</span>
-                      </label>
-                      <input 
-                        type="text"
-                        name="nombre"
-                        required
-                        value={formData.nombre}
-                        onChange={handleChange}
-                        placeholder="Ej. Juan Pérez"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium"
-                      />
-                    </div>
-
-                    {/* Email */}
-                    <div>
-                      <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
-                        Correo Electrónico <span className="text-red-500">*</span>
-                      </label>
-                      <input 
-                        type="email"
-                        name="email"
-                        required
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="Ej. juan@correo.com"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* Telefono */}
-                    <div>
-                      <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
-                        Teléfono / Celular
-                      </label>
-                      <input 
-                        type="tel"
-                        name="telefono"
-                        value={formData.telefono}
-                        onChange={handleChange}
-                        placeholder="Ej. +54 299 1234567"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium"
-                      />
-                    </div>
-
-                    {/* Tipo de Consulta */}
-                    <div>
-                      <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
-                        Motivo de Consulta
-                      </label>
-                      <select
-                        name="tipoConsulta"
-                        value={formData.tipoConsulta}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm bg-white font-medium"
+                <>
+                  <div className="border-b border-gray-100 pb-5 mb-6">
+                    <h2 className="text-2xl font-extrabold text-blue-900 mb-4">¿En qué podemos ayudarte?</h2>
+                    
+                    <div className="flex bg-gray-100/80 p-1.5 rounded-xl border border-gray-200/60 overflow-x-auto custom-scrollbar">
+                      <button
+                        onClick={() => setActiveTab('buscar')}
+                        className={`flex-1 flex items-center justify-center gap-2 whitespace-nowrap py-3 px-6 rounded-lg text-sm font-bold transition-all ${
+                          activeTab === 'buscar' 
+                            ? 'bg-white text-blue-900 shadow-sm border border-gray-200' 
+                            : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200/50'
+                        }`}
                       >
-                        <option value="Comprar">Quiero Comprar</option>
-                        <option value="Alquilar">Quiero Alquilar</option>
-                        <option value="Tasacion">Solicitar Tasación de mi propiedad</option>
-                        <option value="Servicios">Consulta sobre Servicios</option>
-                        <option value="Otro">Otro motivo</option>
-                      </select>
+                        <Home className="w-4 h-4" />
+                        Busco Propiedad
+                      </button>
+                      <button
+                        onClick={() => setActiveTab('ofrecer')}
+                        className={`flex-1 flex items-center justify-center gap-2 whitespace-nowrap py-3 px-6 rounded-lg text-sm font-bold transition-all ${
+                          activeTab === 'ofrecer' 
+                            ? 'bg-white text-blue-900 shadow-sm border border-gray-200' 
+                            : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200/50'
+                        }`}
+                      >
+                        <Key className="w-4 h-4" />
+                        Asesoría / Mi Inmueble
+                      </button>
                     </div>
                   </div>
 
-                  {/* Mensaje */}
-                  <div>
-                    <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">
-                      Mensaje <span className="text-red-500">*</span>
-                    </label>
-                    <textarea 
-                      name="mensaje"
-                      required
-                      rows={5}
-                      value={formData.mensaje}
-                      onChange={handleChange}
-                      placeholder="Escribe tu consulta en detalle aquí..."
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-blue-700/80 focus:ring-4 focus:ring-blue-105 transition-all text-sm font-medium resize-y"
-                    />
-                  </div>
+                  <form onSubmit={handleSubmit} className="space-y-6 animate-fade-in relative">
+                    {activeTab === 'buscar' ? renderBusquedaForm() : renderOfrecerForm()}
 
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                    <div className="flex items-center gap-1.5 text-xs text-gray-400">
-                      <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                      <span>Tus datos personales están protegidos de forma segura.</span>
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-100">
+                      <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                        <ShieldCheck className="w-4 h-4 text-emerald-500" />
+                        <span>Tus datos personales están protegidos.</span>
+                      </div>
+
+                      <button 
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full sm:w-auto bg-blue-900 hover:bg-blue-800 active:scale-95 text-white font-bold py-3.5 px-7 rounded-xl flex items-center justify-center transition-all shadow-md hover:shadow-lg text-sm gap-2 disabled:opacity-50"
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span>Enviando...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4" />
+                            <span>Enviar mensaje</span>
+                          </>
+                        )}
+                      </button>
                     </div>
-
-                    <button 
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full sm:w-auto bg-blue-900 hover:bg-blue-800 active:scale-95 text-white font-bold py-3.5 px-7 rounded-xl flex items-center justify-center transition-all shadow-md hover:shadow-lg text-sm gap-2 disabled:opacity-50"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                          </svg>
-                          <span>Enviando...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Send className="w-4 h-4" />
-                          <span>Enviar mensaje</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
+                  </form>
+                </>
               )}
 
             </div>
@@ -355,3 +567,4 @@ export const ContactPage: React.FC = () => {
     </div>
   );
 };
+

@@ -108,6 +108,7 @@ export interface FilterState {
   minPrice: number;
   maxPrice: number;
   location: string;
+  minBeds?: number;
 }
 
 export interface ChatMessage {

@@ -154,13 +154,13 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         </div>
 
         {/* Main Stage Area */}
-        <div className="flex-grow w-full relative flex items-center justify-center overflow-hidden px-4">
+        <div className="flex-grow w-full relative flex items-center justify-center overflow-hidden px-4 py-4">
           
           {/* Previous Button (Float) */}
           {images.length > 1 && (
             <button
               onClick={handlePrev}
-              className="absolute left-4 md:left-8 z-10 p-3 bg-black/50 hover:bg-white text-white hover:text-black hover:scale-105 rounded-full transition-all duration-200 border border-white/10 shadow-lg"
+              className="absolute left-4 md:left-8 z-10 p-3 bg-black/50 hover:bg-white/90 text-white hover:text-black rounded-full transition-all duration-200 border border-white/10 shadow-lg"
               title="Anterior"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -168,7 +168,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
           )}
 
           {/* Active Image container */}
-          <div className="relative max-w-full max-h-[70vh] flex items-center justify-center overflow-hidden">
+          <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
             <motion.div
               drag={zoomScale > 1}
               dragConstraints={{ left: -150 * zoomScale, right: 150 * zoomScale, top: -150 * zoomScale, bottom: 150 * zoomScale }}
@@ -176,6 +176,11 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
               style={{
                 x: panOffset.x,
                 y: panOffset.y,
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
               onDrag={(e, info) => {
                 setPanOffset({
@@ -192,11 +197,11 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
                 key={currentIndex}
                 src={images[currentIndex]}
                 alt={`Image index ${currentIndex}`}
-                className="max-w-full max-h-[70vh] rounded-lg shadow-2xl object-contain object-center pointer-events-none"
-                initial={{ opacity: 0, scale: 0.95 }}
+                className="max-w-full max-h-full object-contain object-center pointer-events-none"
+                initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.2 }}
               />
             </motion.div>
           </div>
@@ -205,7 +210,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
           {images.length > 1 && (
             <button
               onClick={handleNext}
-              className="absolute right-4 md:right-8 z-10 p-3 bg-black/50 hover:bg-white text-white hover:text-black hover:scale-105 rounded-full transition-all duration-200 border border-white/10 shadow-lg"
+              className="absolute right-4 md:right-8 z-10 p-3 bg-black/50 hover:bg-white/90 text-white hover:text-black rounded-full transition-all duration-200 border border-white/10 shadow-lg"
               title="Siguiente"
             >
               <ChevronRight className="w-6 h-6" />
@@ -213,7 +218,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
           )}
 
           {/* Instruction indicator */}
-          <p className="absolute bottom-4 text-center text-xs text-gray-500 pointer-events-none hidden md:block">
+          <p className="absolute bottom-4 text-center text-xs text-white/50 pointer-events-none hidden md:block">
             {zoomScale > 1 
               ? 'Arrastra la imagen ampliada para ver detalles. Doble clic para restablecer.' 
               : 'Doble clic en la imagen para ampliar. Usa las flechas del teclado ← →.'
@@ -223,8 +228,8 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
 
         {/* Thumbnail Selector Area */}
         {images.length > 1 && (
-          <div className="w-full bg-black/60 backdrop-blur-sm border-t border-white/5 p-4 md:p-6 pb-6 select-none">
-            <div className="max-w-3xl mx-auto flex gap-3 overflow-x-auto pb-2 justify-center custom-scrollbar">
+          <div className="w-full bg-black/80 border-t border-white/5 p-4 md:p-6 pb-6 lg:pb-8 select-none">
+            <div className="max-w-5xl mx-auto flex gap-3 overflow-x-auto pb-2 justify-start md:justify-center custom-scrollbar snap-x">
               {images.map((img, idx) => (
                 <button
                   key={idx}
@@ -233,10 +238,10 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
                     setZoomScale(1);
                     setPanOffset({ x: 0, y: 0 });
                   }}
-                  className={`relative flex-shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-md overflow-hidden border-2 transition-all duration-200 ${
+                  className={`relative flex-shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-md overflow-hidden transition-all duration-200 snap-center ${
                     currentIndex === idx
-                      ? 'border-blue-500 scale-105 shadow-md ring-2 ring-blue-500/30'
-                      : 'border-transparent opacity-50 hover:opacity-100 hover:scale-[1.02]'
+                      ? 'border-2 border-white scale-100 shadow-md opacity-100'
+                      : 'border-2 border-transparent opacity-40 hover:opacity-100'
                   }`}
                 >
                   <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" />

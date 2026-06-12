@@ -551,6 +551,259 @@ export const MOCK_PROPERTIES: Property[] = [
       phone: '+54 299 443-1206'
     },
     status: 'available'
+  },
+  {
+    id: 'dpto-mendoza-450',
+    title: 'Departamento de Categoría – Mendoza 450',
+    price: 1300000,
+    currency: 'ARS',
+    type: 'Apartment',
+    operation: 'Rent',
+    location: 'Santa Genoveva, Neuquén',
+    coordinates: { lat: -38.951000, lng: -68.049000 },
+    beds: 2,
+    baths: 1,
+    sqft: 70,
+    imageUrl: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Hermosa unidad en Alquiler en el selecto barrio Santa Genoveva de Neuquén Capital. Edificio de categoría sobre calle Mendoza, seguridad digital, cochera propia techada, amplio balcón al frente, calefacción por radiadores, dos dormitorios con placares empotrados completos, cocina comedor y un baño de diseño moderno.',
+    features: ['Dos dormitorios', 'Santa Genoveva', 'Cochera techada', 'Seguridad digital', 'Balcón al frente', 'Calefacción central'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'local-av-argentina-800',
+    title: 'Local Comercial Premium – Av. Argentina 800',
+    price: 3500000,
+    currency: 'ARS',
+    type: 'Condo',
+    operation: 'Rent',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.946500, lng: -68.058000 },
+    beds: 0,
+    baths: 2,
+    sqft: 180,
+    imageUrl: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Importante local comercial en alquiler ubicado sobre el eje comercial de Avenida Argentina. Gran vidriera de doble altura con excelente exposición de marca, recepción espaciosa, dos baños aptos para el público, kitchenette y oficinas de administración en entrepiso. Totalmente acondicionado para banca, showroom o franquicias gastronómicas.',
+    features: ['Ubicación AAA', 'Vidriera doble altura', 'Kitchenette', 'Oficina en entrepiso', 'Apto Franquicias', 'Suministro trifásico'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'dpto-leloir-plaza-700',
+    title: 'Semipiso Premium Leloir - Edificio Leloir Plaza',
+    price: 1800000,
+    currency: 'ARS',
+    type: 'Apartment',
+    operation: 'Rent',
+    location: 'Área de Alta Gama, Neuquén',
+    coordinates: { lat: -38.942200, lng: -68.053500 },
+    beds: 1,
+    baths: 1,
+    sqft: 65,
+    imageUrl: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Exclusivo semipiso de 1 dormitorio en Alquiler ubicado en el Corredor Leloir (Edificio Leloir Plaza). Posee living con vista panorámica inigualable de la barda y río, pisos de porcelanato y madera pre-polished, cocina con amoblamientos de diseño marca Reno, vestidor completo, cochera subterránea, terraza con piscina, salón de usos múltiples y gimnasio con sauna.',
+    features: ['Leloir Plaza', 'Piscina y Gym', 'Cochera subterránea', 'Vista Panorámica', 'SUM', 'Vigilancia 24hs'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'dpto-santiago-320',
+    title: 'Depto un dormitorio - Santiago del Estero 320',
+    price: 950000,
+    currency: 'ARS',
+    type: 'Apartment',
+    operation: 'Rent',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.953100, lng: -68.067000 },
+    beds: 1,
+    baths: 1,
+    sqft: 45,
+    imageUrl: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Moderno departamento de 1 dormitorio en el centro de la ciudad de Neuquén. Dispone de cocina semi-integrada con barra desayunadora, dormitorio con moderno placard corredizo, baño completo con bañera, y luminoso balcón con vista al contrafrente urbano. Bajos costos de expensas, ideal para profesionales independientes.',
+    features: ['Un Dormitorio', 'Bajas Expensas', 'Cocina semi-integrada', 'Balcón', 'A metros de Sanatorio'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'casa-rincon-emilio',
+    title: 'Fabulosa Casa de Categoría – Rincón de Emilio',
+    price: 3200000,
+    currency: 'ARS',
+    type: 'House',
+    operation: 'Rent',
+    location: 'Rincón de Emilio, Neuquén',
+    coordinates: { lat: -38.932000, lng: -68.042000 },
+    beds: 3,
+    baths: 3,
+    sqft: 220,
+    imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Importante propiedad de categoría en Alquiler en el residencial barrio Rincón de Emilio, Neuquén. Desarrollada en dos plantas, cuenta con 3 dormitorios súper amplios (principal master suite con enorme vestidor), gran living estar con hogar a leña, cocina de estilo gastronómico independiente con isla de mármol, inmenso jardín parquizado con riego automatizado, piscina climatizada con solarium y quincho cerrado con gran parrilla y asador.',
+    features: ['Master Suite', 'Piscina Climatizada', 'Hogar a leña', 'Quincho cerrado', 'Gran jardín', 'Residencial y Seguro', 'Asador'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'dpto-alderete-800',
+    title: 'Monoambiente Premium Amoblado – Calle Alderete',
+    price: 850000,
+    currency: 'ARS',
+    type: 'Apartment',
+    operation: 'Rent',
+    location: 'Centro Este, Neuquén',
+    coordinates: { lat: -38.952200, lng: -68.051000 },
+    beds: 1,
+    baths: 1,
+    sqft: 38,
+    imageUrl: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Amplio monoambiente divisible y completamente amoblado en Alquiler. Excelente ubicación sobre calle Alderete en el Centro Este. Se encuentra equipado de primer nivel con sommier de dos plazas, TV Smart de 50\'\', juego de comedor, heladera con freezer, aire acondicionado frío/calor, vajilla completa. Edificio con laundry común y terraza.',
+    features: ['Totalmente amoblado', 'Smart TV', 'Aire Frío/Calor', 'Lavadero común', 'Apto Alquiler Temporal', 'Excelente Estado'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'local-olascoaga-1200',
+    title: 'Local Comercial – Avenida Olascoaga al 1200',
+    price: 2600000,
+    currency: 'ARS',
+    type: 'Condo',
+    operation: 'Rent',
+    location: 'Paseo de la Costa, Neuquén',
+    coordinates: { lat: -38.968000, lng: -68.059000 },
+    beds: 0,
+    baths: 1,
+    sqft: 90,
+    imageUrl: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Local sobre el principal corredor gastronómico de Av. Olascoaga, a pocas cuadras de las costaneras del Paseo de la Costa. Cuenta con planta libre con excelente iluminación, cielorraso suspendido, pisos de cemento micro-alisado, baño completo y kitchenette en la parte posterior. Aprobado para diversos ramos comerciales, incluidas cafetería y retail.',
+    features: ['Olascoaga Sur', 'Zona Comercial/Deportiva', 'Kitchenette', 'Micro-alisado', 'Paseo Costero'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'oficina-belgrano-350',
+    title: 'Oficina Corporativa en Planta Alta – Belgrano 350',
+    price: 1500000,
+    currency: 'ARS',
+    type: 'Condo',
+    operation: 'Rent',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.950700, lng: -68.061000 },
+    beds: 0,
+    baths: 2,
+    sqft: 110,
+    imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Oficina corporativa en alquiler ubicada en el centro de Neuquén Capital sobre calle Belgrano. Se compone de un gran salón central que permite divisiones modulares para 8 a 10 puestos de trabajo, despacho principal privado de gerencia con baño privado, sala de reuniones vidriada, segundo baño común, y kichenette equipada para Break. Aire acondicionado central frío/calor.',
+    features: ['Centro de Neuquén', 'Sala de reuniones', 'Despacho Privado', 'Climatización Central', 'Kitchenette Break', 'Estudios/Consultoras'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'dpto-rioja-600',
+    title: 'Duplex Luminoso Centro – Calle Rioja 600',
+    price: 1450000,
+    currency: 'ARS',
+    type: 'Apartment',
+    operation: 'Rent',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.949500, lng: -68.063500 },
+    beds: 2,
+    baths: 2,
+    sqft: 85,
+    imageUrl: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Unidad tipo duplex en los últimos pisos del edificio céntrico sobre calle Rioja. En planta baja, amplio living luminoso con gran vista, baño de servicio, cocina semi-integrada y balcón cubierto. En planta alta se encuentran dos hermosos dormitorios con pisos de madera flotante e iluminación Velux cenital y baño principal con hidromasaje. Cochera opcional.',
+    features: ['Dos niveles', 'Hidromasaje', 'Iluminación cenital', 'Vistas al Centro', 'Losa Radiante', 'Ascensores modernos'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
+  },
+  {
+    id: 'casa-bocas-limay',
+    title: 'Moderna Propiedad – Barrio Rincón del Limay',
+    price: 2900000,
+    currency: 'ARS',
+    type: 'House',
+    operation: 'Rent',
+    location: 'Rincón del Limay, Neuquén',
+    coordinates: { lat: -38.975000, lng: -68.058000 },
+    beds: 3,
+    baths: 3,
+    sqft: 195,
+    imageUrl: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1602941525421-8f8b81d3edbb?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Elegante y moderna propiedad residencial en Alquiler en el barrio cerrado Bocas del Limay. Cuenta con tres confortables dormitorios (uno en suite en planta baja), cocina totalmente equipada ultra moderna comunicada con el living por una barra minimalista, amplia galería techada con deck y parrilla empotrada, piscina climatizada con vista al bosque perimetral, calefacción central e internet por fibra óptica.',
+    features: ['Barrio Cerrado', 'Piscina Climatizada', 'Parrilla en Galería', 'Suite en Planta Baja', 'Deck de madera', 'Calefacción Central'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
   }
 ];
 
@@ -784,11 +1037,21 @@ export const MOCK_BLOG_POSTS: BlogPost[] = [
 ];
 
 // Dynamically convert all USD prices to ARS in-place (at a 1 USD = 1000 ARS exchange rate)
+// Replace ?random= with /seed/ to make them stable
+const stableUrl = (url: string) => {
+  // Converts https://picsum.photos/800/600?random=1 to https://picsum.photos/seed/1/800/600
+  return url.replace(/https:\/\/picsum\.photos\/(\d+)\/(\d+)\?random=(\d+)/, "https://picsum.photos/seed/$3/$1/$2");
+};
+
 MOCK_PROPERTIES.forEach(p => {
   if (p.currency === 'USD') {
     p.price = p.price * 1000;
     p.currency = 'ARS';
   }
+  
+  if (p.imageUrl) p.imageUrl = stableUrl(p.imageUrl);
+  if (p.images) p.images = p.images.map(img => stableUrl(img));
+  if (p.agent && p.agent.photo) p.agent.photo = stableUrl(p.agent.photo);
 });
 
 MOCK_DEVELOPMENTS.forEach(d => {
@@ -796,4 +1059,19 @@ MOCK_DEVELOPMENTS.forEach(d => {
     d.priceFrom = d.priceFrom * 1000;
     d.currency = 'ARS';
   }
+  
+  if (d.imageUrl) d.imageUrl = stableUrl(d.imageUrl);
+  if (d.images) d.images = d.images.map(img => stableUrl(img));
+});
+
+MOCK_AGENTS.forEach(a => {
+  if (a.photo) a.photo = stableUrl(a.photo);
+});
+
+MOCK_OFFICES.forEach(o => {
+  if (o.imageUrl) o.imageUrl = stableUrl(o.imageUrl);
+});
+
+MOCK_BLOG_POSTS.forEach(b => {
+  if (b.imageUrl) b.imageUrl = stableUrl(b.imageUrl);
 });

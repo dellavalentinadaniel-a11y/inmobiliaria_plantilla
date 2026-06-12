@@ -15,7 +15,7 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 9;
+  const itemsPerPage = 6;
 
   useEffect(() => {
     setCurrentPage(1);

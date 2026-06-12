@@ -30,7 +30,8 @@ import {
   Italic,
   Heading,
   Quote,
-  List as ListIcon
+  List as ListIcon,
+  BarChart3
 } from 'lucide-react';
 import { 
   addProperty, 
@@ -46,8 +47,9 @@ import {
 } from '../services/dataService';
 import { Property, Contract, Agent, VisibilitySettings, BlogPost } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
+import { DashboardAnalytics } from './DashboardAnalytics';
 
-type Tab = 'sales' | 'availableRentals' | 'rentedProperties' | 'blogManager';
+type Tab = 'sales' | 'availableRentals' | 'rentedProperties' | 'blogManager' | 'analytics';
 
 export const AgentDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<Tab>('sales');
@@ -512,6 +514,7 @@ export const AgentDashboard: React.FC = () => {
             { id: 'availableRentals', label: 'Alquileres sin Alquilar', icon: Home },
             { id: 'rentedProperties', label: 'Propiedades Alquiladas', icon: CheckCircle2 },
             { id: 'blogManager', label: 'Artículos de Blog', icon: FileText },
+            { id: 'analytics', label: 'Estadísticas e Informes', icon: BarChart3 },
           ].map((item) => (
             <button
               key={item.id}
@@ -569,7 +572,7 @@ export const AgentDashboard: React.FC = () => {
               <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-red-600 border-2 border-white rounded-full"></span>
             </button>
             <div className="h-8 w-px bg-gray-100"></div>
-            {!showForm && !showBlogForm && (
+            {!showForm && !showBlogForm && activeTab !== 'analytics' && (
               activeTab === 'blogManager' ? (
                 <button 
                   onClick={() => {
@@ -895,7 +898,9 @@ export const AgentDashboard: React.FC = () => {
                 exit={{ opacity: 0 }}
                 className="w-full"
               >
-                {activeTab !== 'blogManager' ? (
+                {activeTab === 'analytics' ? (
+                  <DashboardAnalytics />
+                ) : activeTab !== 'blogManager' ? (
                   <div className="space-y-8 animate-fade-in animate-duration-300">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                       <div>

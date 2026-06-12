@@ -2,6 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import { initFirebase } from './services/firebase';
+import { CompareProvider } from './components/CompareContext';
+import { DarkModeProvider } from './components/DarkModeContext';
 
 // Initialize Firebase
 initFirebase();
@@ -14,6 +16,10 @@ if (!rootElement) {
 const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
-    <App />
+    <DarkModeProvider>
+      <CompareProvider>
+        <App />
+      </CompareProvider>
+    </DarkModeProvider>
   </React.StrictMode>
 );

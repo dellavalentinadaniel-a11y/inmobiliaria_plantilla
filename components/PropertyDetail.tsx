@@ -144,7 +144,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                 
                 {/* Visual Expand Icon */}
                 <div className="absolute top-4 right-4 bg-black/60 hover:bg-black text-white p-2.5 rounded-full backdrop-blur-sm shadow z-10 transition-all transform hover:scale-110 flex items-center justify-center">
-                  <Maximize2 className="w-5 h-5 text-gray-150" />
+                  <Maximize2 className="w-5 h-5 text-gray-100" />
                 </div>
 
                 <div className="absolute top-4 left-4 bg-red-600 text-white font-bold py-1 px-3 rounded text-sm uppercase z-10">
@@ -197,7 +197,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
             </div>
 
             <div className="mb-6 animate-fade-in">
-              <span className="text-[10px] bg-red-55 text-red-700 font-extrabold uppercase px-2.5 py-1 rounded-full tracking-wider border border-red-100 inline-block mb-2">
+              <span className="text-[10px] bg-red-50 text-red-700 font-extrabold uppercase px-2.5 py-1 rounded-full tracking-wider border border-red-100 inline-block mb-2">
                 📍 Ubicación disponible
               </span>
               <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3 tracking-tight">{property.title}</h1>
