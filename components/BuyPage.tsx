@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import { PropertyCard } from './PropertyCard';
 import { getProperties } from '../services/dataService';
 import { Property } from '../types';
@@ -562,15 +563,44 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
           {viewMode === 'list' ? (
             properties.length > 0 ? (
               <>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-10 animate-fade-in">
-                  {properties.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map(property => (
-                    <PropertyCard 
-                      key={property.id} 
-                      property={property} 
-                      onClick={onPropertyClick} 
-                    />
+                <motion.div 
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-10"
+                  variants={{
+                    hidden: { opacity: 0 },
+                    show: {
+                      opacity: 1,
+                      transition: {
+                        staggerChildren: 0.1
+                      }
+                    }
+                  }}
+                  initial="hidden"
+                  animate="show"
+                >
+                  {properties.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map((property, idx) => (
+                    <motion.div
+                      key={property.id}
+                      variants={{
+                        hidden: { opacity: 0, y: 25, scale: 0.97 },
+                        show: { 
+                          opacity: 1, 
+                          y: 0, 
+                          scale: 1,
+                          transition: { 
+                            type: 'spring', 
+                            stiffness: 120, 
+                            damping: 16 
+                          } 
+                        }
+                      }}
+                    >
+                      <PropertyCard 
+                        property={property} 
+                        onClick={onPropertyClick} 
+                      />
+                    </motion.div>
                   ))}
-                </div>
+                </motion.div>
                 <div className="pb-16">
                   <Pagination
                     currentPage={currentPage}

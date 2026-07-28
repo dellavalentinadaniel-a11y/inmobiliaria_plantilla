@@ -78,14 +78,25 @@ export const Testimonials: React.FC = () => {
             <div className="hidden sm:block w-px h-8 bg-gray-250" />
             <div className="text-center sm:text-left">
               <p className="text-xs text-gray-500 font-medium">Calificación promedio basada en opiniones reales en Google Maps</p>
-              <a 
-                href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-xs font-black text-blue-900 hover:text-blue-700 inline-flex items-center gap-1 mt-1 leading-none transition-colors"
-              >
-                Ver todas las reseñas de Google <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 mt-1">
+                <a 
+                  href="https://share.google/vUGfB2KdMJusu86WA" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-xs font-black text-red-600 hover:text-red-500 inline-flex items-center gap-1 leading-none transition-colors"
+                >
+                  📍 Reseñas Compartidas (Google Share Link) <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <span className="text-gray-300 hidden sm:inline">|</span>
+                <a 
+                  href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-xs font-black text-blue-900 hover:text-blue-700 inline-flex items-center gap-1 leading-none transition-colors"
+                >
+                  Ver todas las opiniones en Google <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

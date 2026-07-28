@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { PropertyCard } from './components/PropertyCard';
@@ -27,6 +28,18 @@ import { initFirebase, auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { ImageLightbox } from './components/ImageLightbox';
 import { CompareWidget } from './components/CompareWidget';
+
+const getDistanceInKm = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+  const R = 6371; // Radius of the Earth in km
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = 
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c; // Distance in km
+};
 
 const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'blog' | 'agent-dashboard' | 'servicios' | 'contacto' | 'legal' | 'trabaja'>('home');
@@ -206,7 +219,14 @@ const App: React.FC = () => {
       result = result.filter(p => p.operation === filters.operation);
     }
     
-    if (filters.location && filters.location.trim() !== '') {
+    if (filters.useGeolocation && filters.geoLat !== undefined && filters.geoLng !== undefined && filters.geoRadius !== undefined) {
+      const { geoLat, geoLng, geoRadius } = filters;
+      result = result.filter(p => {
+        if (!p.coordinates) return false;
+        const distance = getDistanceInKm(geoLat, geoLng, p.coordinates.lat, p.coordinates.lng);
+        return distance <= geoRadius;
+      });
+    } else if (filters.location && filters.location.trim() !== '') {
       const loc = filters.location.toLowerCase();
       result = result.filter(p => p.location.toLowerCase().includes(loc) || p.title.toLowerCase().includes(loc));
     }
@@ -296,15 +316,44 @@ const App: React.FC = () => {
               </div>
 
               {filteredProperties.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <motion.div 
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                  variants={{
+                    hidden: { opacity: 0 },
+                    show: {
+                      opacity: 1,
+                      transition: {
+                        staggerChildren: 0.15
+                      }
+                    }
+                  }}
+                  initial="hidden"
+                  animate="show"
+                >
                   {filteredProperties.slice(0, 3).map(property => (
-                    <PropertyCard 
-                      key={property.id} 
-                      property={property} 
-                      onClick={handlePropertyClick} 
-                    />
+                    <motion.div
+                      key={property.id}
+                      variants={{
+                        hidden: { opacity: 0, y: 30, scale: 0.95 },
+                        show: { 
+                          opacity: 1, 
+                          y: 0, 
+                          scale: 1,
+                          transition: { 
+                            type: 'spring', 
+                            stiffness: 100, 
+                            damping: 15 
+                          } 
+                        }
+                      }}
+                    >
+                      <PropertyCard 
+                        property={property} 
+                        onClick={handlePropertyClick} 
+                      />
+                    </motion.div>
                   ))}
-                </div>
+                </motion.div>
               ) : (
                 <div className="text-center py-20 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
                   <MapPin className="w-16 h-16 text-gray-300 dark:text-gray-700 mx-auto mb-4" />

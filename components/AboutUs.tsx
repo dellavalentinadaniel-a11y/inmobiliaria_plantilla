@@ -206,7 +206,7 @@ export const AboutUs: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 border-b border-gray-100 pb-8">
             <div>
               <span className="text-blue-950 text-xs font-black uppercase tracking-widest mb-2 block">
-                Opiniones de Clientes Extraídas de Google Maps
+                Opiniones de Clientes Extraídas del <a href="https://share.google/vUGfB2KdMJusu86WA" target="_blank" rel="noopener noreferrer" className="text-red-650 hover:underline inline-flex items-center gap-0.5">Enlace Compartido de Google Maps ↗</a>
               </span>
               <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
                 Qué dicen de ROOS PROPIEDADES
@@ -271,14 +271,23 @@ export const AboutUs: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a 
+              href="https://share.google/vUGfB2KdMJusu86WA"
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="inline-flex items-center gap-2 text-sm font-bold text-white bg-red-650 hover:bg-red-700 transition-all px-6 py-3 rounded-full shadow-md"
+            >
+              📍 Ver Reseñas Compartidas (Google Share)
+              <ArrowRight className="w-4 h-4" />
+            </a>
             <a 
               href="https://www.google.com/maps/place/ROOS+PROPIEDADES/@-38.9544635,-68.0559621,17z"
               target="_blank" 
               rel="noopener noreferrer" 
               className="inline-flex items-center gap-2 text-sm font-bold text-blue-900 hover:text-blue-800 transition-all bg-blue-50 hover:bg-blue-100/80 px-6 py-3 rounded-full"
             >
-              Ver Todas las Reseñas en Google Maps
+              Ubicación Completa en Google Maps
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

@@ -15,6 +15,15 @@ const CAROUSEL_IMAGES = [
   "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80"
 ];
 
+const GEOPRESETS = [
+  { name: 'Sede Central (Neuquén)', lat: -38.95156, lng: -68.05888 },
+  { name: 'Área Centro (Neuquén)', lat: -38.95116, lng: -68.05948 },
+  { name: 'Palermo Hollywood (CABA)', lat: -34.586200, lng: -58.432600 },
+  { name: 'Nordelta (Tigre)', lat: -34.422300, lng: -58.628800 },
+  { name: 'Cipolletti (Río Negro)', lat: -38.937748, lng: -67.994461 },
+  { name: 'Plottier (Neuquén)', lat: -38.9482, lng: -68.2299 }
+];
+
 export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
   const [activeTab, setActiveTab] = useState<'Sale' | 'Rent'>('Sale');
   const [location, setLocation] = useState('');
@@ -23,6 +32,39 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
   const [maxPrice, setMaxPrice] = useState('');
   const [minBeds, setMinBeds] = useState('');
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Geolocation States
+  const [useGeo, setUseGeo] = useState(false);
+  const [geoLat, setGeoLat] = useState<number>(-38.95156);
+  const [geoLng, setGeoLng] = useState<number>(-68.05888);
+  const [geoRadius, setGeoRadius] = useState<number>(10);
+  const [selectedGeoName, setSelectedGeoName] = useState<string>('Sede Central (Neuquén)');
+  const [geoLoading, setGeoLoading] = useState(false);
+  const [geoStatusMsg, setGeoStatusMsg] = useState('');
+
+  const handleGetDeviceGeo = () => {
+    if (!navigator.geolocation) {
+      setGeoStatusMsg('Tu navegador no soporta geolocalización.');
+      return;
+    }
+    setGeoLoading(true);
+    setGeoStatusMsg('Obteniendo ubicación del dispositivo...');
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setGeoLat(position.coords.latitude);
+        setGeoLng(position.coords.longitude);
+        setGeoLoading(false);
+        setSelectedGeoName('Mi ubicación actual');
+        setGeoStatusMsg(`¡Ubicación cargada! (${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)})`);
+      },
+      (error) => {
+        setGeoLoading(false);
+        setGeoStatusMsg('No pudimos acceder a tu ubicación. Se usará la ubicación manual seleccionada.');
+        console.error(error);
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  };
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -34,11 +76,15 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
   const handleSearch = () => {
     onSearch({ 
       operation: activeTab, 
-      location: location,
+      location: useGeo ? `Cerca de ${selectedGeoName}` : location,
       type: propertyType,
       minPrice: minPrice ? Number(minPrice) : 0,
       maxPrice: maxPrice ? Number(maxPrice) : 9999999999,
-      minBeds: minBeds ? Number(minBeds) : 0
+      minBeds: minBeds ? Number(minBeds) : 0,
+      useGeolocation: useGeo,
+      geoLat: useGeo ? geoLat : undefined,
+      geoLng: useGeo ? geoLng : undefined,
+      geoRadius: useGeo ? geoRadius : undefined
     });
   };
 
@@ -101,36 +147,115 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
 
         {/* Search Box */}
         <div id="hero-search-box" className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm p-4 rounded-[2rem] shadow-2xl max-w-4xl mx-auto text-gray-800 dark:text-gray-100 border border-white/20 dark:border-gray-800">
-          <div className="flex border-b border-gray-100 dark:border-gray-800 mb-4">
-            <button 
-              id="search-tab-sale"
-              className={`flex-1 py-3 font-bold text-base transition-all ${activeTab === 'Sale' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
-              onClick={() => setActiveTab('Sale')}
+          <div className="flex border-b border-gray-100 dark:border-gray-800 mb-4 pb-2 items-center justify-between">
+            <div className="flex space-x-4">
+              <button 
+                id="search-tab-sale"
+                type="button"
+                className={`py-3 font-bold text-base transition-all cursor-pointer ${activeTab === 'Sale' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
+                onClick={() => setActiveTab('Sale')}
+              >
+                Comprar
+              </button>
+              <button 
+                id="search-tab-rent"
+                type="button"
+                className={`py-3 font-bold text-base transition-all cursor-pointer ${activeTab === 'Rent' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
+                onClick={() => setActiveTab('Rent')}
+              >
+                Alquilar
+              </button>
+            </div>
+
+            {/* Geolocation Filter Toggler */}
+            <button
+              type="button"
+              onClick={() => setUseGeo(!useGeo)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all cursor-pointer select-none leading-none ${
+                useGeo 
+                  ? 'bg-red-50 text-red-600 border border-red-200 dark:bg-red-950/20 dark:border-red-900/50' 
+                  : 'bg-gray-50 text-gray-500 border border-gray-150/80 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 hover:dark:bg-gray-750'
+              }`}
             >
-              Comprar
-            </button>
-            <button 
-              id="search-tab-rent"
-              className={`flex-1 py-3 font-bold text-base transition-all ${activeTab === 'Rent' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
-              onClick={() => setActiveTab('Rent')}
-            >
-              Alquilar
+              <MapPin className="w-3.5 h-3.5" />
+              🛰️ Geolocalización: {useGeo ? 'Activa' : 'Inactiva'}
             </button>
           </div>
 
+          {useGeo && geoStatusMsg && (
+            <div className="text-[10px] sm:text-xs font-bold text-red-650 dark:text-red-405 text-left bg-red-50/50 dark:bg-red-950/20 px-4 py-2 rounded-xl border border-red-100/50 dark:border-red-900/30 mb-3 animate-fade-in flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping shrink-0" />
+              {geoStatusMsg}
+            </div>
+          )}
+
           <div className="flex flex-col gap-4 p-1">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="md:col-span-2 relative">
-                <MapPin className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
-                <input 
-                  id="hero-search-location"
-                  type="text" 
-                  placeholder="Barrio, Ciudad o Provincia" 
-                  className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-gray-850 rounded-xl border border-transparent focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-200 focus:outline-none transition-all font-semibold text-sm dark:text-white"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                />
-              </div>
+              {useGeo ? (
+                <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 bg-red-50/20 dark:bg-red-950/10 border border-red-150/50 dark:border-red-900/30 rounded-xl items-center text-left animate-fade-in">
+                  <div className="sm:col-span-5 relative">
+                    <label className="block text-[9px] font-black text-red-600 uppercase tracking-widest leading-none mb-1.5 select-none">Ubicación Origen</label>
+                    <select
+                      value={selectedGeoName === 'Mi ubicación actual' ? 'current' : GEOPRESETS.findIndex(p => p.name === selectedGeoName)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val === 'current') {
+                          handleGetDeviceGeo();
+                        } else {
+                          const idx = parseInt(val);
+                          const preset = GEOPRESETS[idx];
+                          setGeoLat(preset.lat);
+                          setGeoLng(preset.lng);
+                          setSelectedGeoName(preset.name);
+                          setGeoStatusMsg(`Ubicación seleccionada: ${preset.name}`);
+                        }
+                      }}
+                      className="w-full px-2 py-2 bg-white dark:bg-gray-850 rounded-lg border border-gray-250 text-gray-750 dark:text-gray-200 text-xs font-bold focus:outline-none cursor-pointer"
+                    >
+                      <option value="current">📍 Obtener mi ubicación (GPS)</option>
+                      {GEOPRESETS.map((p, idx) => (
+                        <option key={idx} value={idx}>{p.name}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="sm:col-span-4 flex flex-col justify-center">
+                    <div className="flex justify-between items-center text-[9px] leading-none mb-1.5 select-none">
+                      <label className="font-black text-red-600 uppercase tracking-widest">Radio de búsqueda</label>
+                      <span className="font-black text-blue-900 dark:text-blue-400">{geoRadius} km</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 h-6">
+                      <span className="text-[9px] text-gray-400 font-bold">1k</span>
+                      <input
+                        type="range"
+                        min="1"
+                        max="100"
+                        value={geoRadius}
+                        onChange={(e) => setGeoRadius(Number(e.target.value))}
+                        className="w-full accent-red-600 bg-gray-200 dark:bg-gray-750 rounded-lg appearance-none cursor-pointer h-1.5"
+                      />
+                      <span className="text-[9px] text-gray-400 font-bold">100k</span>
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-3 text-[10px] text-gray-500 dark:text-gray-400 border-t sm:border-t-0 sm:border-l border-gray-150/80 dark:border-gray-805/50 pt-2 sm:pt-0 sm:pl-3 flex flex-col">
+                    <span className="font-extrabold text-gray-750 dark:text-gray-300 select-none">Coordenadas:</span>
+                    <span className="font-mono text-[9px] mt-0.5 text-blue-900 dark:text-blue-400 font-bold truncate select-all">{geoLat.toFixed(4)}, {geoLng.toFixed(4)}</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="md:col-span-2 relative">
+                  <MapPin className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
+                  <input 
+                    id="hero-search-location"
+                    type="text" 
+                    placeholder="Barrio, Ciudad o Provincia" 
+                    className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-gray-850 rounded-xl border border-transparent focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-200 focus:outline-none transition-all font-semibold text-sm dark:text-white"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                  />
+                </div>
+              )}
               
               <div className="relative">
                 <select 

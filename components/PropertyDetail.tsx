@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Property, openLightbox } from '../types';
+import { motion, AnimatePresence } from 'motion/react';
 import { 
   ArrowLeft, MapPin, Bed, Bath, Move, Share2, Printer, 
   CheckCircle, Phone, MessageCircle, ChevronLeft, ChevronRight, 
-  Maximize2, Instagram, Facebook, Linkedin, Link2, Check 
+  Maximize2, Instagram, Facebook, Linkedin, Link2, Check,
+  Sparkles, Expand, Shrink
 } from 'lucide-react';
 import { getProperties } from '../services/dataService';
 import { PropertyCard } from './PropertyCard';
@@ -20,6 +22,8 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
   const [showShare, setShowShare] = useState(false);
   const [copied, setCopied] = useState(false);
   const [instagramNotification, setInstagramNotification] = useState(false);
+  const [imageFit, setImageFit] = useState<'cover' | 'contain'>('contain');
+  const [autoEnhance, setAutoEnhance] = useState(false);
 
   // Use property.images if available, otherwise fallback to imageUrl inside an array
   const galleryImages = property.images && property.images.length > 0 
@@ -132,61 +136,135 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
             <div className="mb-8 select-none">
               {/* Main Image Stage */}
               <div 
-                onClick={handleMainImageClick}
-                className="relative rounded-xl overflow-hidden shadow-lg h-[400px] md:h-[500px] bg-gray-200 group cursor-zoom-in"
+                className="relative rounded-2xl overflow-hidden shadow-xl h-[420px] md:h-[550px] bg-slate-950 group flex flex-col justify-between border border-gray-200 dark:border-gray-800"
                 title="Haga clic para ampliar imagen"
               >
-                <img 
-                  src={galleryImages[currentImageIndex] || 'https://via.placeholder.com/800x600'} 
-                  alt={`${property.title} - View ${currentImageIndex + 1}`} 
-                  className="w-full h-full object-cover transition-all duration-300 group-hover:scale-[1.01]"
-                />
-                
-                {/* Visual Expand Icon */}
-                <div className="absolute top-4 right-4 bg-black/60 hover:bg-black text-white p-2.5 rounded-full backdrop-blur-sm shadow z-10 transition-all transform hover:scale-110 flex items-center justify-center">
-                  <Maximize2 className="w-5 h-5 text-gray-100" />
+                {/* Background Layer: Blurred image for visual depth and padding-fill */}
+                <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                  <img 
+                    src={galleryImages[currentImageIndex] || 'https://via.placeholder.com/800x600'} 
+                    alt="Background blur" 
+                    className="w-full h-full object-cover blur-2xl opacity-30 scale-105"
+                  />
                 </div>
 
-                <div className="absolute top-4 left-4 bg-red-600 text-white font-bold py-1 px-3 rounded text-sm uppercase z-10">
-                  {property.operation === 'Sale' ? 'En Venta' : 'En Alquiler'}
+                {/* Top Action Bar (Inside the Stage) */}
+                <div className="relative z-10 w-full p-4 flex justify-between items-center bg-gradient-to-b from-black/60 via-black/30 to-transparent">
+                  <div className="flex gap-2">
+                    <span className="bg-red-600 text-white font-bold py-1 px-3 rounded text-xs uppercase shadow-sm">
+                      {property.operation === 'Sale' ? 'En Venta' : 'En Alquiler'}
+                    </span>
+                    {autoEnhance && (
+                      <span className="bg-blue-600 text-white font-bold py-1 px-2.5 rounded text-xs uppercase flex items-center gap-1 shadow-sm animate-pulse">
+                        <Sparkles className="w-3.5 h-3.5" /> HD
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
+                    {/* Auto-Enhance Switch */}
+                    <button
+                      onClick={() => setAutoEnhance(!autoEnhance)}
+                      className={`py-1.5 px-3 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 backdrop-blur-md shadow border ${
+                        autoEnhance 
+                          ? 'bg-blue-650/90 text-white border-blue-500' 
+                          : 'bg-black/40 text-gray-300 border-white/10 hover:bg-black/60 hover:text-white'
+                      }`}
+                      title="Auto-Mejorar iluminación y nitidez"
+                    >
+                      <Sparkles className={`w-3.5 h-3.5 ${autoEnhance ? 'animate-bounce text-yellow-300' : ''}`} />
+                      <span className="hidden sm:inline">Auto-Mejora</span>
+                    </button>
+
+                    {/* Image Aspect ratio Fit / Cover */}
+                    <button
+                      onClick={() => setImageFit(imageFit === 'contain' ? 'cover' : 'contain')}
+                      className="py-1.5 px-3 bg-black/40 hover:bg-black/60 text-gray-300 hover:text-white rounded-full text-xs font-bold transition-all flex items-center gap-1.5 backdrop-blur-md border border-white/10 shadow"
+                      title={imageFit === 'contain' ? 'Expandir imagen (Rellenar)' : 'Ajustar imagen (Proporción original)'}
+                    >
+                      {imageFit === 'contain' ? <Expand className="w-3.5 h-3.5" /> : <Shrink className="w-3.5 h-3.5" />}
+                      <span className="hidden sm:inline">{imageFit === 'contain' ? 'Rellenar' : 'Ajustar'}</span>
+                    </button>
+
+                    {/* Expand Button */}
+                    <button
+                      onClick={handleMainImageClick}
+                      className="bg-black/40 hover:bg-black/65 text-white p-2 rounded-full backdrop-blur-md border border-white/10 transition-all transform hover:scale-110 flex items-center justify-center shadow"
+                      title="Pantalla Completa / Visor"
+                    >
+                      <Maximize2 className="w-4 h-4 text-gray-150" />
+                    </button>
+                  </div>
                 </div>
 
-                {/* Navigation Arrows */}
-                {galleryImages.length > 1 && (
-                  <>
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); prevImage(); }}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform hover:scale-110"
-                    >
-                      <ChevronLeft className="w-6 h-6" />
-                    </button>
-                    
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); nextImage(); }}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform hover:scale-110"
-                    >
-                      <ChevronRight className="w-6 h-6" />
-                    </button>
-                  </>
-                )}
+                {/* Main Interactive Stage Area */}
+                <div 
+                  onClick={handleMainImageClick}
+                  className="flex-grow w-full relative flex items-center justify-center overflow-hidden cursor-zoom-in px-4 py-2"
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.img 
+                      key={currentImageIndex}
+                      src={galleryImages[currentImageIndex] || 'https://via.placeholder.com/800x600'} 
+                      alt={`${property.title} - View ${currentImageIndex + 1}`} 
+                      className={`max-w-full max-h-full rounded-lg transition-all duration-300 shadow-md ${
+                        imageFit === 'cover' ? 'w-full h-full object-cover' : 'object-contain'
+                      }`}
+                      style={{
+                        filter: autoEnhance 
+                          ? 'brightness(1.08) contrast(1.03) saturate(1.06)' 
+                          : 'none',
+                        backfaceVisibility: 'hidden'
+                      }}
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.25 }}
+                    />
+                  </AnimatePresence>
 
-                {/* Image Counter */}
-                <div className="absolute bottom-4 right-4 bg-black/60 text-white px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm">
-                  {currentImageIndex + 1} / {galleryImages.length}
+                  {/* Navigation Arrows */}
+                  {galleryImages.length > 1 && (
+                    <>
+                      <button 
+                        onClick={(e) => { e.stopPropagation(); prevImage(); }}
+                        className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-white text-white hover:text-black p-2.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform hover:scale-105 z-10 border border-white/10"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+                      
+                      <button 
+                        onClick={(e) => { e.stopPropagation(); nextImage(); }}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-white text-white hover:text-black p-2.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform hover:scale-105 z-10 border border-white/10"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {/* Bottom Overlay Info (Image Counter & Zoom Instructions) */}
+                <div className="relative z-10 w-full p-4 flex justify-between items-end bg-gradient-to-t from-black/60 to-transparent pointer-events-none">
+                  <p className="text-[10px] text-gray-300 font-medium">
+                    Clic para abrir visor interactivo (Soporta zoom y pantalla completa)
+                  </p>
+                  <div className="bg-black/55 text-white px-3 py-1 rounded-full text-xs font-bold border border-white/5">
+                    {currentImageIndex + 1} / {galleryImages.length}
+                  </div>
                 </div>
               </div>
 
               {/* Thumbnails */}
               {galleryImages.length > 1 && (
-                <div className="flex gap-3 mt-4 overflow-x-auto pb-2 scrollbar-hide">
+                <div className="flex gap-3 mt-4 overflow-x-auto pb-2 scrollbar-hide snap-x">
                   {galleryImages.map((img, idx) => (
                     <button
                       key={idx}
                       onClick={() => selectImage(idx)}
-                      className={`relative flex-shrink-0 w-24 h-24 rounded-lg overflow-hidden border-2 transition-all duration-200 ${
+                      className={`relative flex-shrink-0 w-24 h-24 rounded-xl overflow-hidden border-2 transition-all duration-250 snap-center shadow-sm ${
                         currentImageIndex === idx 
-                          ? 'border-blue-900 ring-2 ring-blue-900/30' 
-                          : 'border-transparent opacity-70 hover:opacity-100'
+                          ? 'border-blue-900 ring-2 ring-blue-900/30 scale-[0.98]' 
+                          : 'border-transparent opacity-60 hover:opacity-100 hover:scale-[1.02]'
                       }`}
                     >
                       <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />

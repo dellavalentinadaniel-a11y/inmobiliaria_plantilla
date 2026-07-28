@@ -109,6 +109,10 @@ export interface FilterState {
   maxPrice: number;
   location: string;
   minBeds?: number;
+  useGeolocation?: boolean;
+  geoLat?: number;
+  geoLng?: number;
+  geoRadius?: number;
 }
 
 export interface ChatMessage {

@@ -804,6 +804,44 @@ export const MOCK_PROPERTIES: Property[] = [
       phone: '+54 299 443-1206'
     },
     status: 'available'
+  },
+  {
+    id: 'dpto-entre-rios-935',
+    title: 'Departamento dos dormitorios – Entre Ríos 935, Neuquén',
+    price: 1700000,
+    currency: 'ARS',
+    type: 'Apartment',
+    operation: 'Rent',
+    location: 'Centro, Neuquén',
+    coordinates: { lat: -38.940872, lng: -68.050624 },
+    beds: 2,
+    baths: 1,
+    sqft: 75,
+    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.13.jpeg',
+    images: [
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.13.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.13-1.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.14.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.14-1.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.14-2.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.15.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.15-1.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.15-2.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.15-3.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.16.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.16-1.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.16-2.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.17.jpeg',
+      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.17-1.jpeg'
+    ],
+    description: 'Excelente departamento de dos dormitorios en alquiler ubicado sobre calle Entre Ríos 935, en Planta Baja, Neuquén Capital. Esta unidad ofrece un diseño cómodo y funcional que incluye dos amplios dormitorios con placares empotrados, un baño completo con grifería de calidad, cocina moderna equipada, living comedor espacioso y muy luminoso, cochera cubierta privada y un hermoso patio propio. Ubicación inmejorable en la zona centro, a pocos metros de comercios de cercanía, centros de salud y avenidas principales.',
+    features: ['Dos Dormitorios', 'Planta Baja', 'Cocina equipada', 'Living comedor', 'Baño completo', 'Cochera cubierta', 'Patio propio', 'Zona Centro', 'Excelente Ubicación'],
+    agent: {
+      name: 'Roos Propiedades',
+      photo: 'https://picsum.photos/100/100?random=99',
+      phone: '+54 299 443-1206'
+    },
+    status: 'available'
   }
 ];
 
