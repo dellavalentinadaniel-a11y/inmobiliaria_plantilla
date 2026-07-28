@@ -27,32 +27,32 @@ export const MortgageCalculator: React.FC = () => {
   }, [propertyPrice, downPayment, interestRate, loanTerm]);
 
   return (
-    <section className="py-24 bg-white overflow-hidden" id="calculator">
+    <section className="py-24 bg-white dark:bg-gray-950 overflow-hidden" id="calculator">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row gap-16 items-center">
             
             {/* Left side: Content */}
             <div className="md:w-1/2">
-              <div className="inline-flex items-center space-x-2 px-4 py-2 bg-red-50 text-red-600 rounded-full mb-6">
+              <div className="inline-flex items-center space-x-2 px-4 py-2 bg-red-50 dark:bg-red-950/40 text-red-600 rounded-full mb-6">
                 <CalcIcon className="w-4 h-4" />
                 <span className="text-xs font-black uppercase tracking-widest">Herramientas Financieras</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-8 tracking-tight leading-tight">
+              <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-8 tracking-tight leading-tight">
                 Calculá tu cuota mensual de forma <span className="text-red-600">instantánea</span>
               </h2>
-              <p className="text-gray-500 text-lg leading-relaxed mb-10">
+              <p className="text-gray-500 dark:text-gray-400 text-lg leading-relaxed mb-10">
                 Usá nuestra calculadora para tener una idea clara de tu inversión. Ajustá los valores según tu perfil financiero y encontrá el plan que mejor se adapte a tus necesidades.
               </p>
               
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-gray-50 dark:bg-gray-900 rounded-2xl flex items-center justify-center flex-shrink-0">
                     <Info className="w-6 h-6 text-gray-400" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-900">Asesoramiento Personalizado</h4>
-                    <p className="text-sm text-gray-500">Contactanos para obtener una tasa preferencial a través de nuestros convenios bancarios.</p>
+                    <h4 className="font-bold text-gray-900 dark:text-gray-105">Asesoramiento Personalizado</h4>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Contactanos para obtener una tasa preferencial a través de nuestros convenios bancarios.</p>
                   </div>
                 </div>
               </div>
@@ -63,7 +63,7 @@ export const MortgageCalculator: React.FC = () => {
               <motion.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                className="bg-gray-900 rounded-[3rem] p-8 md:p-12 shadow-2xl shadow-gray-200 text-white relative overflow-hidden"
+                className="bg-gray-900 rounded-[3rem] p-8 md:p-12 shadow-2xl shadow-gray-200/50 dark:shadow-none border border-transparent dark:border-gray-800 text-white relative overflow-hidden"
               >
                 {/* Decoration */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-red-600/10 rounded-full blur-3xl -mr-32 -mt-32"></div>

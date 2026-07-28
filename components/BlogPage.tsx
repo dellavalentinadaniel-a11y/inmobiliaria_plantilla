@@ -20,7 +20,7 @@ export const BlogPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 animate-fade-in">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 animate-fade-in transition-colors duration-200">
       {/* Premium Hero Banner Section */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
         {/* Background Image / Overlay pattern */}
@@ -87,14 +87,14 @@ export const BlogPage: React.FC = () => {
         )}
 
         {/* Latest Posts Grid */}
-        <h3 className="text-2xl font-bold text-gray-900 mb-8 flex items-center">
-          <span className="w-2 h-8 bg-blue-900 mr-3 rounded-full"></span>
+        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 flex items-center">
+          <span className="w-2 h-8 bg-blue-900 dark:bg-blue-800 mr-3 rounded-full"></span>
           Últimos Artículos
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {blogPosts.slice(1).map(post => (
-            <article key={post.id} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col hover:shadow-xl transition-all duration-300 group cursor-pointer">
+            <article key={post.id} className="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col hover:shadow-xl dark:hover:shadow-none transition-all duration-300 group cursor-pointer">
               <div className="h-48 overflow-hidden relative">
                 <img 
                   src={post.imageUrl} 
@@ -102,28 +102,28 @@ export const BlogPage: React.FC = () => {
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute top-4 left-4">
-                   <span className="bg-white/90 backdrop-blur-sm text-blue-900 text-xs font-bold px-3 py-1 rounded-full uppercase shadow-sm">
+                   <span className="bg-white/90 dark:bg-gray-900/95 backdrop-blur-sm text-blue-900 dark:text-blue-400 text-xs font-bold px-3 py-1 rounded-full uppercase shadow-sm">
                     {post.category}
                   </span>
                 </div>
               </div>
               
               <div className="p-6 flex-grow flex flex-col">
-                <div className="flex items-center text-gray-400 text-xs mb-3 gap-4">
+                <div className="flex items-center text-gray-400 dark:text-gray-500 text-xs mb-3 gap-4">
                   <span className="flex items-center"><Calendar className="w-3 h-3 mr-1" /> {post.date}</span>
                   <span className="flex items-center"><User className="w-3 h-3 mr-1" /> {post.author}</span>
                 </div>
                 
-                <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-700 transition-colors line-clamp-2">
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
                   {post.title}
                 </h3>
                 
-                <p className="text-gray-600 text-sm mb-4 line-clamp-3 flex-grow">
+                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-3 flex-grow">
                   {post.excerpt}
                 </p>
                 
-                <div className="mt-auto pt-4 border-t border-gray-50">
-                  <button className="text-blue-900 font-bold text-sm flex items-center hover:translate-x-1 transition-transform">
+                <div className="mt-auto pt-4 border-t border-gray-50 dark:border-gray-800/80">
+                  <button className="text-blue-900 dark:text-blue-400 font-bold text-sm flex items-center hover:translate-x-1 transition-transform">
                     Leer más <ArrowRight className="w-4 h-4 ml-2" />
                   </button>
                 </div>

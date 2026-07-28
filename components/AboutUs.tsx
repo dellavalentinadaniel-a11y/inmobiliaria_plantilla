@@ -55,7 +55,7 @@ export const AboutUs: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 animate-fade-in font-sans">
+    <div className="min-h-screen bg-slate-50 dark:bg-gray-950 text-gray-800 dark:text-gray-150 animate-fade-in font-sans transition-colors duration-200">
       {/* Premium Hero Banner Section */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-24 md:py-32">
         {/* Background Image / Overlay pattern */}
@@ -106,37 +106,37 @@ export const AboutUs: React.FC = () => {
 
           {/* Letter / User Request Text */}
           <div className="lg:col-span-7 space-y-6">
-            <span className="text-blue-950 text-xs font-black uppercase tracking-widest">Nuestra Promesa</span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-blue-950 leading-tight">
+            <span className="text-blue-950 dark:text-blue-400 text-xs font-black uppercase tracking-widest">Nuestra Promesa</span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-blue-950 dark:text-white leading-tight">
               Te acompañamos en cada decisión importante
             </h2>
             
-            <div className="space-y-5 text-gray-700 text-base md:text-lg leading-relaxed">
+            <div className="space-y-5 text-gray-700 dark:text-gray-300 text-base md:text-lg leading-relaxed">
               <p>
                 Sabemos que dar el paso para comprar, vender o alquilar una propiedad representa una decisión fundamental en tu vida. Entendemos que las decisiones en materia de inversión no son fáciles; están llenas de expectativas y esfuerzo.
               </p>
               <p>
-                Por eso, en <strong className="text-blue-950">ROOS Propiedades</strong> nos enfocamos en ser tus aliados estratégicos. Te acompañamos de cerca en el análisis de las distintas opciones del mercado, brindándote un asesoramiento transparente y honesto para que puedas dar el siguiente paso con total seguridad y tranquilidad.
+                Por eso, en <strong className="text-blue-950 dark:text-blue-400">ROOS Propiedades</strong> nos enfocamos en ser tus aliados estratégicos. Te acompañamos de cerca en el análisis de las distintas opciones del mercado, brindándote un asesoramiento transparente y honesto para que puedas dar el siguiente paso con total seguridad y tranquilidad.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-gray-200 grid grid-cols-2 gap-6">
+            <div className="pt-4 border-t border-gray-200 dark:border-gray-800 grid grid-cols-2 gap-6">
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded-lg bg-blue-50 text-blue-950">
+                <div className="p-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/45 text-blue-950 dark:text-blue-300">
                   <Award className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-900 text-sm">Trayectoria</h4>
-                  <p className="text-gray-500 text-xs">Neuquén y alrededores</p>
+                  <h4 className="font-bold text-gray-900 dark:text-gray-105 text-sm">Trayectoria</h4>
+                  <p className="text-gray-500 dark:text-gray-400 text-xs">Neuquén y alrededores</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded-lg bg-blue-50 text-blue-950">
+                <div className="p-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/45 text-blue-950 dark:text-blue-300">
                   <Users className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-900 text-sm">Equipo Profesional</h4>
-                  <p className="text-gray-500 text-xs">Asesoramiento idóneo y colegiado</p>
+                  <h4 className="font-bold text-gray-900 dark:text-gray-105 text-sm">Equipo Profesional</h4>
+                  <p className="text-gray-500 dark:text-gray-400 text-xs">Asesoramiento idóneo y colegiado</p>
                 </div>
               </div>
             </div>
@@ -162,12 +162,12 @@ export const AboutUs: React.FC = () => {
               body: 'Entendemos los tiempos y el significado de mudar tus sueños. Te orientamos paso a paso con calidez y paciencia.' 
             }
           ].map((item, idx) => (
-            <div key={idx} className="p-8 bg-white rounded-2xl hover:shadow-[0_15px_30px_rgba(0,0,0,0.05)] border border-gray-100 transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-950 mb-6">
+            <div key={idx} className="p-8 bg-white dark:bg-gray-900 rounded-2xl hover:shadow-[0_15px_30px_rgba(0,0,0,0.05)] dark:hover:shadow-none border border-gray-100 dark:border-gray-800 transition-all duration-300">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-950 dark:text-blue-300 mb-6">
                 <item.icon className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{item.body}</p>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{item.title}</h3>
+              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{item.body}</p>
             </div>
           ))}
         </div>
@@ -202,32 +202,32 @@ export const AboutUs: React.FC = () => {
         </div>
 
         {/* Google Maps Testimonials Section */}
-        <div id="testimonios-google" className="bg-white rounded-3xl border border-gray-200 p-8 md:p-14 shadow-sm scroll-mt-24">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 border-b border-gray-100 pb-8">
+        <div id="testimonios-google" className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-200 dark:border-gray-800 p-8 md:p-14 shadow-sm scroll-mt-24">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 border-b border-gray-100 dark:border-gray-805/50 pb-8">
             <div>
-              <span className="text-blue-950 text-xs font-black uppercase tracking-widest mb-2 block">
+              <span className="text-blue-950 dark:text-blue-400 text-xs font-black uppercase tracking-widest mb-2 block">
                 Opiniones de Clientes Extraídas del <a href="https://share.google/vUGfB2KdMJusu86WA" target="_blank" rel="noopener noreferrer" className="text-red-650 hover:underline inline-flex items-center gap-0.5">Enlace Compartido de Google Maps ↗</a>
               </span>
-              <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+              <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
                 Qué dicen de ROOS PROPIEDADES
               </h2>
             </div>
 
             {/* Google review scorecard summary */}
-            <div className="flex items-center gap-4 bg-slate-50 border border-slate-100 rounded-2xl p-4 shadow-xs self-start md:self-auto">
+            <div className="flex items-center gap-4 bg-slate-50 dark:bg-gray-850 border border-slate-100 dark:border-gray-800 rounded-2xl p-4 shadow-xs self-start md:self-auto">
               <div className="bg-amber-400/20 p-2.5 rounded-xl text-amber-600">
                 <ThumbsUp className="w-6 h-6 fill-amber-500/10" />
               </div>
               <div>
                 <div className="flex items-center gap-1">
-                  <span className="text-2xl font-black text-gray-900 leading-none">5.0</span>
+                  <span className="text-2xl font-black text-gray-900 dark:text-white leading-none">5.0</span>
                   <div className="flex text-amber-500">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-current text-amber-400" />
                     ))}
                   </div>
                 </div>
-                <p className="text-xs text-gray-500 mt-1 font-medium">Rating excelente basado en opiniones reales</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 font-medium">Rating excelente basado en opiniones reales</p>
               </div>
             </div>
           </div>
@@ -235,7 +235,7 @@ export const AboutUs: React.FC = () => {
           {/* Testimonies Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {reviews.map((rev, idx) => (
-              <div key={idx} className="flex flex-col bg-slate-50/50 hover:bg-slate-50 p-6 rounded-2xl border border-slate-100 transition-colors duration-300">
+              <div key={idx} className="flex flex-col bg-slate-50/50 dark:bg-gray-850/50 hover:bg-slate-50 dark:hover:bg-gray-850 p-6 rounded-2xl border border-slate-100 dark:border-gray-800 transition-colors duration-300">
                 
                 {/* Rating with stars */}
                 <div className="flex items-center justify-between mb-4">
@@ -244,26 +244,26 @@ export const AboutUs: React.FC = () => {
                       <Star key={i} className="w-4 h-4 fill-current text-amber-400" />
                     ))}
                   </div>
-                  <span className="text-xs text-slate-400 font-medium">{rev.date}</span>
+                  <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">{rev.date}</span>
                 </div>
 
                 {/* Review Text */}
-                <p className="text-gray-700 text-sm leading-relaxed flex-1 italic mb-6">
+                <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed flex-1 italic mb-6">
                   "{rev.text}"
                 </p>
 
                 {/* Author Info */}
-                <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
-                  <div className="w-10 h-10 rounded-full bg-blue-900 text-white font-bold flex items-center justify-center text-xs shadow-sm">
+                <div className="flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
+                  <div className="w-10 h-10 rounded-full bg-blue-900 dark:bg-blue-800 text-white font-bold flex items-center justify-center text-xs shadow-sm">
                     {rev.avatar}
                   </div>
                   <div>
-                    <h5 className="font-bold text-gray-950 text-sm leading-none mb-1">{rev.name}</h5>
-                    <span className="text-xs text-slate-500">{rev.role}</span>
+                    <h5 className="font-bold text-gray-950 dark:text-white text-sm leading-none mb-1">{rev.name}</h5>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">{rev.role}</span>
                   </div>
                   
                   {/* Small Maps marker or google icon */}
-                  <span className="ml-auto flex items-center justify-center w-6 h-6 rounded-full bg-red-50 text-red-500">
+                  <span className="ml-auto flex items-center justify-center w-6 h-6 rounded-full bg-red-50 dark:bg-red-950/40 text-red-500 dark:text-red-400">
                     <MapPin className="w-3.5 h-3.5 fill-current" />
                   </span>
                 </div>
@@ -285,7 +285,7 @@ export const AboutUs: React.FC = () => {
               href="https://www.google.com/maps/place/ROOS+PROPIEDADES/@-38.9544635,-68.0559621,17z"
               target="_blank" 
               rel="noopener noreferrer" 
-              className="inline-flex items-center gap-2 text-sm font-bold text-blue-900 hover:text-blue-800 transition-all bg-blue-50 hover:bg-blue-100/80 px-6 py-3 rounded-full"
+              className="inline-flex items-center gap-2 text-sm font-bold text-blue-900 dark:text-blue-300 hover:text-blue-800 transition-all bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-950/65 px-6 py-3 rounded-full"
             >
               Ubicación Completa en Google Maps
               <ArrowRight className="w-4 h-4" />

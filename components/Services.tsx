@@ -83,7 +83,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
   };
 
   return (
-    <div className="bg-gray-50 font-sans">
+    <div className="bg-gray-50 dark:bg-gray-950 font-sans transition-colors duration-200">
       {isFullPage && (
         <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
           {/* Background Image / Overlay pattern */}
@@ -121,7 +121,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight"
+                className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight"
               >
                 Nuestros Servicios
               </motion.h2>
@@ -135,7 +135,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed"
+                className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed"
               >
                 Ofrecemos soluciones integrales en el mercado inmobiliario, brindando seguridad y confianza en cada operación con excelencia y profesionalismo.
               </motion.p>
@@ -146,13 +146,13 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
             <div className="flex items-center justify-between absolute top-1/2 -translate-y-1/2 w-full left-0 z-10 px-2 pointer-events-none">
               <button 
                 onClick={prev}
-                className="w-12 h-12 rounded-full bg-white/90 shadow-xl flex items-center justify-center text-gray-800 hover:bg-white hover:scale-110 transition-all pointer-events-auto -ml-6 border border-gray-100"
+                className="w-12 h-12 rounded-full bg-white/90 dark:bg-gray-900/90 shadow-xl flex items-center justify-center text-gray-800 dark:text-gray-200 hover:bg-white dark:hover:bg-gray-800 hover:scale-110 transition-all pointer-events-auto -ml-6 border border-gray-100 dark:border-gray-800"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
               <button 
                 onClick={next}
-                className="w-12 h-12 rounded-full bg-white/90 shadow-xl flex items-center justify-center text-gray-800 hover:bg-white hover:scale-110 transition-all pointer-events-auto -mr-6 border border-gray-100"
+                className="w-12 h-12 rounded-full bg-white/90 dark:bg-gray-900/90 shadow-xl flex items-center justify-center text-gray-800 dark:text-gray-200 hover:bg-white dark:hover:bg-gray-800 hover:scale-110 transition-all pointer-events-auto -mr-6 border border-gray-100 dark:border-gray-800"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>
@@ -167,7 +167,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                 {services.map((service, index) => (
                   <motion.div 
                     key={index} 
-                    className={`flex-shrink-0 relative h-[450px] rounded-3xl overflow-hidden shadow-2xl group/card cursor-pointer transition-all duration-300 ${selectedServiceIndex === index ? 'ring-4 ring-red-600 ring-offset-4 ring-offset-gray-50' : ''}`}
+                    className={`flex-shrink-0 relative h-[450px] rounded-3xl overflow-hidden shadow-2xl group/card cursor-pointer transition-all duration-300 ${selectedServiceIndex === index ? 'ring-4 ring-red-600 ring-offset-4 ring-offset-gray-50 dark:ring-offset-gray-950' : ''}`}
                     style={{ width: `calc(${100 / itemsToShow}% - ${(8 * (itemsToShow - 1)) / itemsToShow}px)` }}
                     whileHover={{ y: -10 }}
                     onClick={() => setSelectedServiceIndex(index)}
@@ -208,7 +208,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                   key={i}
                   onClick={() => setCurrentIndex(i)}
                   className={`h-2.5 rounded-full transition-all duration-300 ${
-                    currentIndex === i ? 'w-12 bg-red-600' : 'w-2.5 bg-gray-300 hover:bg-gray-400'
+                    currentIndex === i ? 'w-12 bg-red-600' : 'w-2.5 bg-gray-300 dark:bg-gray-750 hover:bg-gray-400 dark:hover:bg-gray-650'
                   }`}
                 />
               ))}
@@ -223,27 +223,27 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
-                    className="bg-white rounded-[3rem] p-8 md:p-16 shadow-xl border border-gray-100 flex flex-col md:flex-row gap-12 items-center"
+                    className="bg-white dark:bg-gray-900 rounded-[3rem] p-8 md:p-16 shadow-xl border border-gray-100 dark:border-gray-800 flex flex-col md:flex-row gap-12 items-center"
                   >
                     <div className="md:w-1/4 flex flex-col items-center text-center">
-                       <div className="w-24 h-24 rounded-3xl bg-gray-50 flex items-center justify-center mb-6 shadow-inner">
+                       <div className="w-24 h-24 rounded-3xl bg-gray-50 dark:bg-gray-850 flex items-center justify-center mb-6 shadow-inner">
                          {React.createElement(services[selectedServiceIndex].icon, { className: `w-12 h-12 ${services[selectedServiceIndex].color}` })}
                        </div>
-                       <h4 className="text-2xl font-black text-gray-900 leading-tight">
+                       <h4 className="text-2xl font-black text-gray-900 dark:text-white leading-tight">
                          {services[selectedServiceIndex].title}
                        </h4>
                     </div>
                     
                     <div className="md:w-3/4 flex flex-col">
                       <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-4">¿Cómo podemos ayudarte?</span>
-                      <p className="text-gray-600 text-lg md:text-xl leading-relaxed italic mb-8">
+                      <p className="text-gray-600 dark:text-gray-300 text-lg md:text-xl leading-relaxed italic mb-8">
                         "{services[selectedServiceIndex].longDescription}"
                       </p>
                       <div className="flex flex-wrap gap-4">
-                        <button className="px-8 py-4 bg-gray-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-red-600 transition-all shadow-xl shadow-gray-200">
+                        <button className="px-8 py-4 bg-gray-900 dark:bg-gray-800 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-red-600 dark:hover:bg-red-700 transition-all shadow-xl shadow-gray-200 dark:shadow-none">
                           Solicitar Asesoramiento
                         </button>
-                        <button className="px-8 py-4 bg-gray-50 text-gray-900 border border-gray-100 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-white transition-all">
+                        <button className="px-8 py-4 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-gray-100 dark:border-gray-700 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-white dark:hover:bg-gray-750 transition-all">
                           Ver Listado Relacionado
                         </button>
                       </div>

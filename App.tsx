@@ -397,16 +397,16 @@ const App: React.FC = () => {
             <Testimonials />
 
             {/* Novedades Section */}
-            <section className="py-20 bg-gray-50">
+            <section className="py-20 bg-gray-50 dark:bg-gray-950/60 border-t border-gray-100 dark:border-gray-900 transition-colors duration-200">
               <div className="container mx-auto px-4">
                 <div className="flex justify-between items-end mb-12">
                   <div>
-                    <h2 className="text-3xl font-bold text-gray-900 mb-2">Novedades e Información</h2>
-                    <p className="text-gray-500">Mantenete al tanto del mercado inmobiliario y consejos útiles.</p>
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Novedades e Información</h2>
+                    <p className="text-gray-500 dark:text-gray-400">Mantenete al tanto del mercado inmobiliario y consejos útiles.</p>
                   </div>
                   <button 
                     onClick={handleNavigateBlog}
-                    className="hidden md:flex items-center text-blue-900 font-bold hover:underline"
+                    className="hidden md:flex items-center text-blue-900 dark:text-blue-400 font-bold hover:underline"
                   >
                     Ver todas las noticias <ArrowRight className="w-5 h-5 ml-2" />
                   </button>
@@ -414,7 +414,7 @@ const App: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {blogPosts.slice(0, 3).map(post => (
-                    <article key={post.id} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition-shadow group flex flex-col h-full">
+                    <article key={post.id} className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg dark:hover:shadow-none transition-all group flex flex-col h-full">
                       <div className="relative overflow-hidden h-48">
                         <img 
                           src={post.imageUrl} 
@@ -426,19 +426,19 @@ const App: React.FC = () => {
                         </div>
                       </div>
                       <div className="p-6 flex flex-col flex-grow">
-                        <div className="flex items-center text-xs text-gray-400 mb-3 space-x-4">
+                        <div className="flex items-center text-xs text-gray-400 dark:text-gray-500 mb-3 space-x-4">
                           <span className="flex items-center"><Calendar className="w-3 h-3 mr-1" /> {post.date}</span>
                           <span className="flex items-center"><UserIcon className="w-3 h-3 mr-1" /> {post.author}</span>
                         </div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-blue-900 transition-colors">
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">
                           {post.title}
                         </h3>
-                        <p className="text-gray-500 text-sm line-clamp-3 mb-6">
+                        <p className="text-gray-500 dark:text-gray-400 text-sm line-clamp-3 mb-6">
                           {post.excerpt}
                         </p>
                         <button 
                           onClick={handleNavigateBlog}
-                          className="mt-auto text-blue-900 font-bold text-sm flex items-center hover:underline"
+                          className="mt-auto text-blue-900 dark:text-blue-400 font-bold text-sm flex items-center hover:underline"
                         >
                           Leer más <ArrowRight className="w-4 h-4 ml-1" />
                         </button>
