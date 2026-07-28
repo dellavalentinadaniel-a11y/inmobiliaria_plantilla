@@ -1,13 +1,25 @@
 import React, { useState } from 'react';
 import { useCompare } from './CompareContext';
-import { X, ArrowRight, Bed, Bath, Expand, Grid } from 'lucide-react';
+import { 
+  X, ArrowRight, Bed, Bath, Expand, Grid, MapPin, 
+  Eye, CheckCircle2, Sparkles, Sliders, LayoutGrid
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { openPropertyDetail } from '../types';
 
 export const CompareWidget: React.FC = () => {
   const { comparedProperties, removePropertyFromCompare, clearCompared } = useCompare();
   const [isOpen, setIsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<'cards' | 'table'>('table');
 
   if (comparedProperties.length === 0) return null;
+
+  // Gather all unique features across all compared properties for the dynamic checklist matrix
+  const allUniqueFeatures = Array.from(
+    new Set(
+      comparedProperties.flatMap((p) => p.features || [])
+    )
+  ).filter(Boolean);
 
   return (
     <>
@@ -22,116 +34,440 @@ export const CompareWidget: React.FC = () => {
           >
             <button
               onClick={() => setIsOpen(true)}
-              className="bg-blue-900 text-white font-bold py-3 px-6 rounded-full shadow-2xl flex items-center gap-3 hover:bg-blue-800 transition-all hover:scale-105"
+              className="bg-blue-900 text-white font-extrabold py-3.5 px-6 rounded-full shadow-2xl flex items-center gap-3 hover:bg-blue-850 transition-all hover:scale-105 border border-blue-850/50"
             >
-              <div className="bg-red-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">
-                {comparedProperties.length}
-              </div>
-              Comparar Propiedades
-              <ArrowRight className="w-5 h-5 ml-1" />
+              <span className="relative flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500 text-white text-[9px] font-bold items-center justify-center">
+                  {comparedProperties.length}
+                </span>
+              </span>
+              Comparar ({comparedProperties.length})
+              <ArrowRight className="w-4 h-4 ml-0.5" />
             </button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Compare Modal */}
+      {/* Compare Modal Backdrop */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-gray-900/40 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+            className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 md:p-6 lg:p-8"
             onClick={() => setIsOpen(false)}
           >
+            {/* Modal Body */}
             <motion.div
-              initial={{ scale: 0.95, y: 20 }}
+              initial={{ scale: 0.96, y: 15 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
+              exit={{ scale: 0.96, y: 15 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-3xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col"
+              className="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[92vh] overflow-hidden flex flex-col border border-gray-150"
             >
               {/* Header */}
-              <div className="flex justify-between items-center p-6 border-b border-gray-100 bg-gray-50/50">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-5 md:p-6 border-b border-gray-100 bg-gray-50/80 gap-4">
                 <div className="flex items-center gap-3">
-                  <Grid className="w-6 h-6 text-blue-900" />
-                  <h2 className="text-xl md:text-2xl font-extrabold text-blue-900 tracking-tight">Comparar Propiedades</h2>
+                  <div className="bg-blue-50 p-2 rounded-xl text-blue-900 border border-blue-100">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg md:text-xl font-extrabold text-blue-900 tracking-tight leading-none">
+                      Comparador Profesional de Propiedades
+                    </h2>
+                    <p className="text-xs text-gray-500 mt-1 font-medium">
+                      Análisis detallado de características, dimensiones y comodidades ({comparedProperties.length} de 3 seleccionadas)
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <button onClick={clearCompared} className="text-sm font-bold text-gray-500 hover:text-red-500 transition-colors">
-                    Limpiar todo
+
+                <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+                  <button 
+                    onClick={clearCompared} 
+                    className="text-xs font-bold text-gray-400 hover:text-red-500 px-3 py-2 rounded-lg transition-colors"
+                  >
+                    Limpiar lista
                   </button>
-                  <button onClick={() => setIsOpen(false)} className="bg-white hover:bg-red-50 text-gray-400 hover:text-red-500 rounded-full p-2 transition-colors border border-gray-150 shadow-sm">
-                    <X className="w-6 h-6" />
+                  <button 
+                    onClick={() => setIsOpen(false)} 
+                    className="bg-white hover:bg-red-50 text-gray-400 hover:text-red-500 rounded-full p-2 transition-all border border-gray-150 shadow-sm flex items-center justify-center"
+                    title="Cerrar comparador"
+                  >
+                    <X className="w-5 h-5" />
                   </button>
                 </div>
               </div>
 
-              {/* Content */}
-              <div className="flex-1 overflow-x-auto p-6 md:p-8 custom-scrollbar">
-                <div className="min-w-max md:min-w-0 md:w-full flex justify-start gap-4 md:gap-6">
-                  {comparedProperties.map((prop) => (
-                    <div key={prop.id} className="w-72 md:flex-1 bg-white border border-gray-150 rounded-2xl p-5 shadow-sm relative overflow-hidden flex-shrink-0 relative group">
-                      <button 
-                        onClick={() => removePropertyFromCompare(prop.id)}
-                        className="absolute top-3 right-3 bg-white/80 hover:bg-white text-gray-500 hover:text-red-500 p-1.5 rounded-full shadow-sm z-10 transition-all opacity-0 group-hover:opacity-100"
-                        title="Eliminar de comparación"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                      
-                      <div className="h-40 rounded-xl overflow-hidden mb-5">
-                        <img src={prop.imageUrl} alt={prop.title} className="w-full h-full object-cover transition-transform duration-700 hover:scale-110" />
-                      </div>
-                      
-                      <div className="mb-6">
-                        <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-2">{prop.type}</span>
-                        <h3 className="text-base font-bold text-gray-900 leading-tight mb-2 line-clamp-2 h-10">{prop.title}</h3>
-                        <p className="text-2xl font-black text-blue-900">$ {prop.price.toLocaleString('es-AR')}</p>
-                      </div>
-
-                      <div className="space-y-4">
-                        <div className="flex justify-between items-center border-b border-gray-100 pb-3">
-                          <span className="text-xs font-bold text-gray-500 uppercase flex items-center gap-2"><MapPin className="w-4 h-4 text-red-500" /> Ubicación</span>
-                          <span className="text-sm font-semibold text-gray-900 truncate max-w-[120px]" title={prop.location}>{prop.location.split(',')[0]}</span>
-                        </div>
-                        <div className="flex justify-between items-center border-b border-gray-100 pb-3">
-                          <span className="text-xs font-bold text-gray-500 uppercase flex items-center gap-2"><Bed className="w-4 h-4 text-red-500" /> Habitaciones</span>
-                          <span className="text-sm font-semibold text-gray-900">{prop.beds}</span>
-                        </div>
-                        <div className="flex justify-between items-center border-b border-gray-100 pb-3">
-                          <span className="text-xs font-bold text-gray-500 uppercase flex items-center gap-2"><Bath className="w-4 h-4 text-red-500" /> Baños</span>
-                          <span className="text-sm font-semibold text-gray-900">{prop.baths}</span>
-                        </div>
-                        <div className="flex justify-between items-center border-b border-gray-100 pb-3">
-                          <span className="text-xs font-bold text-gray-500 uppercase flex items-center gap-2"><Expand className="w-4 h-4 text-red-500" /> Superficie</span>
-                          <span className="text-sm font-semibold text-gray-900">{prop.sqft} m²</span>
-                        </div>
-                         <div className="flex justify-between items-center pb-1">
-                          <span className="text-xs font-bold text-gray-500 uppercase flex items-center gap-2">Operación</span>
-                          <span className={`text-xs font-black uppercase px-2 py-1 rounded-md ${prop.operation === 'Sale' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'}`}>
-                            {prop.operation === 'Sale' ? 'Venta' : 'Alquiler'}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-
-                  {/* Empty state slots for visual consistency if less than 3 */}
-                  {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
-                    <div key={`empty-${i}`} className="hidden md:flex flex-col items-center justify-center w-72 md:flex-1 bg-gray-50 border border-dashed border-gray-300 rounded-2xl p-5 flex-shrink-0 text-center opacity-70">
-                      <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-4">
-                        <Grid className="w-6 h-6 text-gray-300" />
-                      </div>
-                      <p className="text-sm font-bold text-gray-400">Añadir propiedad</p>
-                      <p className="text-xs text-gray-400 mt-1">Podés seleccionar hasta {3 - comparedProperties.length} más</p>
-                    </div>
-                  ))}
+              {/* Subheader tabs control */}
+              <div className="px-6 py-3 border-b border-gray-100 bg-white flex flex-wrap justify-between items-center gap-3">
+                <div className="inline-flex bg-gray-100 p-1 rounded-xl">
+                  <button
+                    onClick={() => setActiveTab('table')}
+                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
+                      activeTab === 'table'
+                        ? 'bg-white text-blue-900 shadow-sm'
+                        : 'text-gray-500 hover:text-gray-900'
+                    }`}
+                  >
+                    <Sliders className="w-3.5 h-3.5" />
+                    Tabla Comparativa
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('cards')}
+                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
+                      activeTab === 'cards'
+                        ? 'bg-white text-blue-900 shadow-sm'
+                        : 'text-gray-500 hover:text-gray-900'
+                    }`}
+                  >
+                    <LayoutGrid className="w-3.5 h-3.5" />
+                    Tarjetas Rápidas
+                  </button>
                 </div>
+                <div className="text-xs text-gray-400 font-medium hidden md:block">
+                  Comparando {comparedProperties.length} {comparedProperties.length === 1 ? 'propiedad' : 'propiedades'}
+                </div>
+              </div>
+
+              {/* Modal Core Scrollable Content */}
+              <div className="flex-grow overflow-y-auto p-4 md:p-6 bg-slate-50/30 custom-scrollbar">
+                
+                {/* Mode 1: Detailed Table Comparison */}
+                {activeTab === 'table' && (
+                  <div className="w-full overflow-x-auto border border-gray-150 rounded-2xl bg-white shadow-sm custom-scrollbar">
+                    <table className="w-full text-left border-collapse min-w-[750px]">
+                      <thead>
+                        <tr className="bg-slate-50/80 border-b border-gray-150">
+                          <th className="p-4 text-xs font-extrabold text-gray-500 uppercase tracking-wider w-1/4 select-none">
+                            Características
+                          </th>
+                          {comparedProperties.map((prop) => (
+                            <th key={prop.id} className="p-4 w-1/4 border-l border-gray-100">
+                              <div className="flex flex-col gap-1.5 relative group">
+                                <div className="w-full h-24 rounded-xl overflow-hidden relative mb-2 shadow-sm bg-slate-100">
+                                  <img 
+                                    src={prop.imageUrl || 'https://via.placeholder.com/800x600'} 
+                                    alt={prop.title} 
+                                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" 
+                                  />
+                                  <button 
+                                    onClick={() => removePropertyFromCompare(prop.id)}
+                                    className="absolute top-1.5 right-1.5 bg-black/70 hover:bg-red-600 text-white p-1 rounded-full shadow-md z-10 transition-colors"
+                                    title="Quitar de la lista"
+                                  >
+                                    <X className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                                <h4 className="text-xs font-bold text-gray-900 line-clamp-2 leading-tight min-h-[32px]" title={prop.title}>
+                                  {prop.title}
+                                </h4>
+                                <span className={`text-[10px] font-black uppercase tracking-wide self-start px-2 py-0.5 rounded-md ${
+                                  prop.operation === 'Sale' 
+                                    ? 'bg-blue-50 text-blue-700 border border-blue-100' 
+                                    : 'bg-emerald-50 text-emerald-700 border border-emerald-100'
+                                }`}>
+                                  {prop.operation === 'Sale' ? 'Venta' : 'Alquiler'}
+                                </span>
+                              </div>
+                            </th>
+                          ))}
+                          
+                          {/* Empty state columns to keep visual structure for 3 slots */}
+                          {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                            <th key={`empty-th-${i}`} className="p-4 w-1/4 border-l border-gray-100 bg-gray-50/20 text-center select-none font-normal text-xs text-gray-400">
+                              <div className="flex flex-col items-center justify-center py-6">
+                                <div className="w-10 h-10 rounded-full border border-dashed border-gray-300 flex items-center justify-center text-gray-300 mb-1.5">
+                                  +
+                                </div>
+                                <span>Espacio Libre</span>
+                              </div>
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {/* Row: Precio */}
+                        <tr className="border-b border-gray-100 hover:bg-slate-50/40 transition-colors">
+                          <td className="p-4 font-bold text-gray-600 text-sm">
+                            Precio
+                          </td>
+                          {comparedProperties.map((prop) => (
+                            <td key={prop.id} className="p-4 border-l border-gray-100 text-lg font-black text-blue-900">
+                              {prop.currency} $ {prop.price.toLocaleString('es-AR')}
+                            </td>
+                          ))}
+                          {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                            <td key={`empty-p-${i}`} className="p-4 border-l border-gray-100 bg-gray-50/20 text-center text-gray-300">—</td>
+                          ))}
+                        </tr>
+
+                        {/* Row: Superficie */}
+                        <tr className="border-b border-gray-100 hover:bg-slate-50/40 transition-colors">
+                          <td className="p-4 font-bold text-gray-600 text-sm flex items-center gap-2">
+                            <Expand className="w-4 h-4 text-gray-400" /> Superficie (m²)
+                          </td>
+                          {comparedProperties.map((prop) => (
+                            <td key={prop.id} className="p-4 border-l border-gray-100 text-sm font-bold text-gray-900">
+                              {prop.sqft ? `${prop.sqft} m²` : 'Consultar'}
+                            </td>
+                          ))}
+                          {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                            <td key={`empty-sq-${i}`} className="p-4 border-l border-gray-100 bg-gray-50/20 text-center text-gray-300">—</td>
+                          ))}
+                        </tr>
+
+                        {/* Row: Habitaciones */}
+                        <tr className="border-b border-gray-100 hover:bg-slate-50/40 transition-colors">
+                          <td className="p-4 font-bold text-gray-600 text-sm flex items-center gap-2">
+                            <Bed className="w-4 h-4 text-gray-400" /> Dormitorios
+                          </td>
+                          {comparedProperties.map((prop) => (
+                            <td key={prop.id} className="p-4 border-l border-gray-100 text-sm font-bold text-gray-900">
+                              {prop.beds ? `${prop.beds} ${prop.beds === 1 ? 'dormitorio' : 'dormitorios'}` : 'Sin definir'}
+                            </td>
+                          ))}
+                          {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                            <td key={`empty-b-${i}`} className="p-4 border-l border-gray-100 bg-gray-50/20 text-center text-gray-300">—</td>
+                          ))}
+                        </tr>
+
+                        {/* Row: Baños */}
+                        <tr className="border-b border-gray-100 hover:bg-slate-50/40 transition-colors">
+                          <td className="p-4 font-bold text-gray-600 text-sm flex items-center gap-2">
+                            <Bath className="w-4 h-4 text-gray-400" /> Baños
+                          </td>
+                          {comparedProperties.map((prop) => (
+                            <td key={prop.id} className="p-4 border-l border-gray-100 text-sm font-bold text-gray-900">
+                              {prop.baths ? `${prop.baths} ${prop.baths === 1 ? 'baño' : 'baños'}` : 'Sin definir'}
+                            </td>
+                          ))}
+                          {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                            <td key={`empty-ba-${i}`} className="p-4 border-l border-gray-100 bg-gray-50/20 text-center text-gray-300">—</td>
+                          ))}
+                        </tr>
+
+                        {/* Row: Tipo */}
+                        <tr className="border-b border-gray-100 hover:bg-slate-50/40 transition-colors">
+                          <td className="p-4 font-bold text-gray-600 text-sm">
+                            Tipo de Propiedad
+                          </td>
+                          {comparedProperties.map((prop) => {
+                            let typeLabel = prop.type;
+                            if (prop.type === 'Apartment') typeLabel = 'Departamento';
+                            else if (prop.type === 'House') typeLabel = 'Casa';
+                            else if (prop.type === 'Condo') typeLabel = 'Duplex / Barrio Cerrado';
+                            else if (prop.type === 'Land') typeLabel = 'Lote / Terreno';
+                            return (
+                              <td key={prop.id} className="p-4 border-l border-gray-100 text-sm font-semibold text-gray-700">
+                                {typeLabel}
+                              </td>
+                            );
+                          })}
+                          {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                            <td key={`empty-t-${i}`} className="p-4 border-l border-gray-100 bg-gray-50/20 text-center text-gray-300">—</td>
+                          ))}
+                        </tr>
+
+                        {/* Row: Ubicación */}
+                        <tr className="border-b border-gray-100 hover:bg-slate-50/40 transition-colors">
+                          <td className="p-4 font-bold text-gray-600 text-sm flex items-center gap-2">
+                            <MapPin className="w-4 h-4 text-gray-400" /> Ubicación
+                          </td>
+                          {comparedProperties.map((prop) => (
+                            <td key={prop.id} className="p-4 border-l border-gray-100 text-xs font-semibold text-gray-700 leading-normal" title={prop.location}>
+                              {prop.location}
+                            </td>
+                          ))}
+                          {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                            <td key={`empty-l-${i}`} className="p-4 border-l border-gray-100 bg-gray-50/20 text-center text-gray-300">—</td>
+                          ))}
+                        </tr>
+
+                        {/* Section Header: Amenities */}
+                        <tr className="bg-slate-50/60 border-b border-gray-100">
+                          <td colSpan={4} className="p-3 px-4 text-xs font-black text-blue-900 uppercase tracking-widest bg-gray-50/40">
+                            Equipamiento, Amenities y Comodidades
+                          </td>
+                        </tr>
+
+                        {/* Unique Features Comparison List */}
+                        {allUniqueFeatures.length > 0 ? (
+                          allUniqueFeatures.map((feature) => (
+                            <tr key={feature} className="border-b border-gray-100 hover:bg-slate-50/40 transition-colors">
+                              <td className="p-3 px-4 font-medium text-gray-500 text-xs truncate max-w-[190px]" title={feature}>
+                                {feature}
+                              </td>
+                              {comparedProperties.map((prop) => {
+                                const hasFeature = prop.features?.some(
+                                  (f) => f.toLowerCase().trim() === feature.toLowerCase().trim()
+                                );
+                                return (
+                                  <td key={prop.id} className="p-3 border-l border-gray-100 text-left">
+                                    {hasFeature ? (
+                                      <div className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full text-[11px] font-black border border-emerald-100">
+                                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Si
+                                      </div>
+                                    ) : (
+                                      <span className="text-gray-300 text-xs ml-3">—</span>
+                                    )}
+                                  </td>
+                                );
+                              })}
+                              {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                                <td key={`empty-feat-${i}`} className="p-3 border-l border-gray-100 bg-gray-50/20 text-center text-gray-300">—</td>
+                              ))}
+                            </tr>
+                          ))
+                        ) : (
+                          <tr className="border-b border-gray-100">
+                            <td colSpan={4} className="p-4 text-center text-xs text-gray-400 italic">
+                              No hay características particulares definidas para comparar.
+                            </td>
+                          </tr>
+                        )}
+
+                        {/* Action Buttons Row */}
+                        <tr className="bg-slate-50/30">
+                          <td className="p-4 text-xs font-bold text-gray-400 uppercase select-none">
+                            Acciones de Consulta
+                          </td>
+                          {comparedProperties.map((prop) => (
+                            <td key={prop.id} className="p-4 border-l border-gray-100 text-center">
+                              <div className="flex flex-col gap-2">
+                                <button
+                                  onClick={() => {
+                                    setIsOpen(false);
+                                    openPropertyDetail(prop);
+                                  }}
+                                  className="w-full bg-blue-900 hover:bg-blue-800 text-white font-extrabold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all hover:scale-[1.02]"
+                                >
+                                  <Eye className="w-3.5 h-3.5" />
+                                  Ver Ficha
+                                </button>
+                                <button
+                                  onClick={() => removePropertyFromCompare(prop.id)}
+                                  className="text-[10px] text-gray-400 hover:text-red-500 font-bold hover:underline transition-colors block text-center"
+                                >
+                                  Quitar de la lista
+                                </button>
+                              </div>
+                            </td>
+                          ))}
+                          {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                            <td key={`empty-act-${i}`} className="p-4 border-l border-gray-100 bg-gray-50/20"></td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {/* Mode 2: Cards Side-by-Side Overview */}
+                {activeTab === 'cards' && (
+                  <div className="flex flex-col md:flex-row justify-start gap-4 md:gap-6 pb-2">
+                    {comparedProperties.map((prop) => (
+                      <div 
+                        key={prop.id} 
+                        className="w-full md:flex-1 bg-white border border-gray-150 rounded-2xl p-5 shadow-sm relative overflow-hidden flex flex-col relative group"
+                      >
+                        <button 
+                          onClick={() => removePropertyFromCompare(prop.id)}
+                          className="absolute top-3 right-3 bg-white/90 hover:bg-white text-gray-500 hover:text-red-500 p-1.5 rounded-full shadow-md z-10 transition-all border border-gray-200"
+                          title="Eliminar de comparación"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                        
+                        <div className="h-44 rounded-xl overflow-hidden mb-4 relative bg-gray-100">
+                          <img 
+                            src={prop.imageUrl || 'https://via.placeholder.com/800x600'} 
+                            alt={prop.title} 
+                            className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" 
+                          />
+                        </div>
+                        
+                        <div className="mb-4 flex-grow">
+                          <span className="text-[9px] font-black text-blue-900 uppercase tracking-widest block mb-1">
+                            {prop.type === 'Apartment' ? 'Departamento' : prop.type === 'House' ? 'Casa' : 'Propiedad'}
+                          </span>
+                          <h3 className="text-sm font-bold text-gray-900 leading-tight mb-2 line-clamp-2 h-10">
+                            {prop.title}
+                          </h3>
+                          <p className="text-xl font-black text-blue-900 leading-none">
+                            {prop.currency} $ {prop.price.toLocaleString('es-AR')}
+                          </p>
+                        </div>
+
+                        <div className="space-y-3.5 border-t border-gray-100 pt-4 mb-5 text-xs">
+                          <div className="flex justify-between items-center border-b border-gray-50 pb-2">
+                            <span className="font-bold text-gray-500 flex items-center gap-1.5">
+                              <MapPin className="w-3.5 h-3.5 text-blue-900" /> Ubicación
+                            </span>
+                            <span className="font-semibold text-gray-900 truncate max-w-[130px]" title={prop.location}>
+                              {prop.location.split(',')[0]}
+                            </span>
+                          </div>
+                          <div className="flex justify-between items-center border-b border-gray-50 pb-2">
+                            <span className="font-bold text-gray-500 flex items-center gap-1.5">
+                              <Bed className="w-3.5 h-3.5 text-blue-900" /> Dormitorios
+                            </span>
+                            <span className="font-bold text-gray-900">{prop.beds || '—'}</span>
+                          </div>
+                          <div className="flex justify-between items-center border-b border-gray-50 pb-2">
+                            <span className="font-bold text-gray-500 flex items-center gap-1.5">
+                              <Bath className="w-3.5 h-3.5 text-blue-900" /> Baños
+                            </span>
+                            <span className="font-bold text-gray-900">{prop.baths || '—'}</span>
+                          </div>
+                          <div className="flex justify-between items-center pb-1">
+                            <span className="font-bold text-gray-500 flex items-center gap-1.5">
+                              <Expand className="w-3.5 h-3.5 text-blue-900" /> Superficie
+                            </span>
+                            <span className="font-bold text-gray-900">{prop.sqft ? `${prop.sqft} m²` : 'Consultar'}</span>
+                          </div>
+                        </div>
+
+                        <button 
+                          onClick={() => {
+                            setIsOpen(false);
+                            openPropertyDetail(prop);
+                          }}
+                          className="w-full bg-blue-900 hover:bg-blue-800 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all mt-auto shadow-sm"
+                        >
+                          <Eye className="w-4 h-4" /> Ver Ficha Detallada
+                        </button>
+                      </div>
+                    ))}
+
+                    {/* Empty state slots for visual consistency if less than 3 */}
+                    {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
+                      <div 
+                        key={`empty-slot-${i}`} 
+                        className="hidden md:flex flex-col items-center justify-center w-full md:flex-1 bg-gray-50/50 border-2 border-dashed border-gray-200 rounded-2xl p-6 text-center select-none"
+                      >
+                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-100 mb-3 text-gray-300">
+                          +
+                        </div>
+                        <p className="text-xs font-bold text-gray-400">Espacio Disponible</p>
+                        <p className="text-[10px] text-gray-400 mt-1 max-w-[160px]">
+                          Podés agregar hasta {3 - comparedProperties.length} propiedades más desde la grilla de búsqueda.
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
               
-              <div className="bg-gray-50/50 p-4 min-h-[60px] border-t border-gray-100 flex items-center justify-center">
-                 <p className="text-xs text-gray-400 font-medium">Deslizá hacia los lados en móviles para ver más propiedades</p>
+              {/* Footer notice */}
+              <div className="bg-gray-50 p-4 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left select-none">
+                <p className="text-[10px] text-gray-400 font-medium">
+                  * Las especificaciones, superficies y precios comparados son provistos directamente por el agente de Roos Propiedades.
+                </p>
+                <p className="text-[10px] text-gray-500 font-bold hidden md:block">
+                  Soporta scroll horizontal en dispositivos móviles
+                </p>
               </div>
             </motion.div>
           </motion.div>

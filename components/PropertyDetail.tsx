@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { getProperties } from '../services/dataService';
 import { PropertyCard } from './PropertyCard';
+import { Visualizer3D } from './Visualizer3D';
 
 interface PropertyDetailProps {
   property: Property;
@@ -346,6 +347,11 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                 <span className="font-semibold text-xl">{property.sqft}</span>
                 <span className="ml-1 text-gray-500">m² Totales</span>
               </div>
+            </div>
+
+            {/* Interactive 3D Floor Plan & Virtual 360 Tour section */}
+            <div className="mb-10">
+              <Visualizer3D property={property} />
             </div>
 
             <div className="mb-10">

@@ -70,9 +70,21 @@ const App: React.FC = () => {
       }
     };
 
+    const handleOpenPropertyDetail = (e: any) => {
+      const { property } = e.detail || {};
+      if (property) {
+        setSelectedProperty(property);
+        setCurrentView('property');
+        window.scrollTo(0, 0);
+      }
+    };
+
     window.addEventListener('open-lightbox', handleOpenLightbox);
+    window.addEventListener('open-property-detail', handleOpenPropertyDetail);
+    
     return () => {
       window.removeEventListener('open-lightbox', handleOpenLightbox);
+      window.removeEventListener('open-property-detail', handleOpenPropertyDetail);
     };
   }, []);
   const [allProperties, setAllProperties] = useState<Property[]>([]);

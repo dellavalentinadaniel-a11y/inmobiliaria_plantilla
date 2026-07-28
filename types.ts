@@ -125,3 +125,9 @@ export const openLightbox = (images: string[], index: number = 0, title: string 
     detail: { images, index, title }
   }));
 };
+
+export const openPropertyDetail = (property: Property) => {
+  window.dispatchEvent(new CustomEvent('open-property-detail', {
+    detail: { property }
+  }));
+};

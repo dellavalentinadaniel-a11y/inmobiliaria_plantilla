@@ -6,6 +6,7 @@ import { Property } from '../types';
 import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon, Building2, ShieldCheck } from 'lucide-react';
 import ReactDOMServer from 'react-dom/server';
 import { Pagination } from './Pagination';
+import { PropertyHeatMap } from './PropertyHeatMap';
 
 interface BuyPageProps {
   onPropertyClick: (property: Property) => void;
@@ -37,8 +38,6 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
   }, []);
 
   const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
-  const mapRef = useRef<any>(null);
-  const mapContainerRef = useRef<HTMLDivElement>(null);
 
   // Filter states
   const [location, setLocation] = useState('');
@@ -109,87 +108,6 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
     setMinSqft('');
     setProperties(allProperties);
   };
-
-  // Initialize Map
-  useEffect(() => {
-    if (viewMode === 'map' && mapContainerRef.current) {
-      const L = (window as any).L;
-      if (!L) return;
-
-      // Clean up existing map
-      if (mapRef.current) {
-        mapRef.current.remove();
-      }
-
-      // Default to Buenos Aires
-      const map = L.map(mapContainerRef.current).setView([-34.6037, -58.3816], 12);
-      
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 20
-      }).addTo(map);
-
-      // Add markers
-      const markers = L.featureGroup();
-      
-      properties.forEach((property) => {
-        // Create custom popup content string
-        // We use a simplified version of the card for the popup
-        const popupContent = `
-          <div class="cursor-pointer" onclick="window.dispatchEvent(new CustomEvent('property-click', { detail: '${property.id}' }))">
-            <div class="w-full h-32 relative">
-              <img src="${property.imageUrl}" class="w-full h-full object-cover rounded-t-lg" />
-              <div class="absolute top-2 left-2 bg-blue-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">
-                ${property.operation === 'Sale' ? 'Venta' : 'Alquiler'}
-              </div>
-            </div>
-            <div class="p-3 bg-white rounded-b-lg shadow-sm">
-              <h3 class="font-bold text-gray-800 text-sm mb-1 truncate">${property.title}</h3>
-              <p class="text-blue-900 font-bold text-base mb-1">$ ${property.price.toLocaleString('es-AR')}</p>
-              <div class="flex items-center text-gray-500 text-xs gap-2">
-                <span class="flex items-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mr-1"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg> ${property.beds}</span>
-                <span class="flex items-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mr-1"><path d="M9 21h6"/><path d="M10 4h4"/><path d="M5 21V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14"/><path d="M10 10h4v4h-4z"/></svg> ${property.baths}</span>
-              </div>
-            </div>
-          </div>
-        `;
-
-        const marker = L.marker([property.coordinates.lat, property.coordinates.lng])
-          .bindPopup(popupContent, {
-            maxWidth: 280,
-            className: 'custom-popup'
-          });
-        
-        marker.addTo(markers);
-      });
-
-      markers.addTo(map);
-      
-      if (properties.length > 0) {
-        map.fitBounds(markers.getBounds(), { padding: [50, 50] });
-      }
-
-      mapRef.current = map;
-    }
-
-    // Listener for custom event from popup
-    const handlePopupClick = (e: any) => {
-      const propId = e.detail;
-      const prop = properties.find(p => p.id === propId);
-      if (prop) onPropertyClick(prop);
-    };
-    
-    window.addEventListener('property-click', handlePopupClick);
-
-    return () => {
-      window.removeEventListener('property-click', handlePopupClick);
-      if (mapRef.current) {
-        mapRef.current.remove();
-        mapRef.current = null;
-      }
-    };
-  }, [viewMode, properties, onPropertyClick]);
 
   const hasActiveFilters = location || type || maxPrice || beds || baths || minSqft;
 
@@ -622,17 +540,11 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
               </div>
             )
           ) : (
-            <div className="w-full h-[600px] rounded-xl overflow-hidden shadow-lg border border-gray-200 relative">
-               <div ref={mapContainerRef} className="w-full h-full z-10" />
-               {properties.length === 0 && (
-                 <div className="absolute inset-0 z-20 bg-white/80 flex items-center justify-center">
-                    <div className="text-center">
-                      <Search className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                      <p className="text-gray-600 font-medium">No hay propiedades para mostrar en el mapa</p>
-                    </div>
-                 </div>
-               )}
-            </div>
+            <PropertyHeatMap 
+              properties={properties} 
+              onPropertyClick={onPropertyClick} 
+              operationType="Sale"
+            />
           )}
         </div>
       </div>
