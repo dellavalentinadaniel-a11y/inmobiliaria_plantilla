@@ -185,117 +185,148 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         ref={containerRef}
       >
         {/* Top bar */}
-        <div className="relative z-10 w-full bg-gradient-to-b from-black/90 via-black/40 to-transparent p-4 md:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/5">
-          <div className="flex flex-col mr-4">
-            {title && (
-              <h2 className="text-sm md:text-lg font-bold text-gray-100 truncate max-w-[280px] sm:max-w-[450px] md:max-w-[600px]">
-                {title}
-              </h2>
-            )}
-            <div className="flex items-center gap-2 mt-1">
-              <p className="text-xs text-gray-400 font-medium">
-                Imagen {currentIndex + 1} de {images.length}
-              </p>
-              {isPlaying && (
-                <span className="flex h-2 w-2 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
+        <div className="relative z-10 w-full bg-gradient-to-b from-black/95 via-black/60 to-transparent p-3 sm:p-4 md:p-6 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-2.5 md:gap-4 border-b border-white/5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col min-w-0">
+              {title && (
+                <h2 className="text-sm md:text-lg font-bold text-gray-100 truncate max-w-[230px] sm:max-w-[420px] md:max-w-[600px]">
+                  {title}
+                </h2>
               )}
+              <div className="flex items-center gap-2 mt-0.5">
+                <p className="text-xs text-gray-400 font-medium tabular-nums">
+                  Imagen {currentIndex + 1} de {images.length}
+                </p>
+                {isPlaying && (
+                  <span className="flex h-2 w-2 relative">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                )}
+              </div>
             </div>
+
+            {/* Mobile-pinned Close Button for instant thumb reach */}
+            <button
+              type="button"
+              onClick={onClose}
+              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/10 hover:bg-red-600 rounded-full transition-colors border border-white/15 shrink-0"
+              title="Cerrar visor"
+              aria-label="Cerrar visor"
+            >
+              <X className="w-5 h-5 text-gray-100" />
+            </button>
           </div>
 
-          {/* Controls Bar */}
-          <div className="flex flex-wrap items-center gap-2 md:gap-4 w-full md:w-auto justify-end">
+          {/* Controls Bar - scrollable single row on narrow mobile screens */}
+          <div className="flex items-center gap-2 md:gap-3 w-full md:w-auto justify-start md:justify-end overflow-x-auto scrollbar-hide pb-0.5 md:pb-0">
             
             {/* Auto-Play Slideshow toggle */}
             {images.length > 1 && (
               <button
+                type="button"
                 onClick={() => setIsPlaying(!isPlaying)}
-                className={`p-2 rounded-lg flex items-center justify-center transition-all duration-200 backdrop-blur-sm border ${
+                className={`min-w-[40px] min-h-[40px] p-2 rounded-lg flex items-center justify-center transition-all duration-200 backdrop-blur-sm border shrink-0 ${
                   isPlaying 
                     ? 'bg-emerald-600 border-emerald-500 text-white animate-pulse' 
                     : 'bg-white/10 hover:bg-white/20 border-white/10 text-gray-300 hover:text-white'
                 }`}
                 title={isPlaying ? "Pausar presentación" : "Iniciar presentación automática"}
+                aria-label={isPlaying ? "Pausar presentación" : "Iniciar presentación automática"}
               >
-                {isPlaying ? <Pause className="w-4 h-4 md:w-5 h-5" /> : <Play className="w-4 h-4 md:w-5 h-5" />}
+                {isPlaying ? <Pause className="w-4 h-4 md:w-5 md:h-5" /> : <Play className="w-4 h-4 md:w-5 md:h-5" />}
               </button>
             )}
 
             {/* Auto-Enhance Sparkles */}
             <button
+              type="button"
               onClick={() => setAutoEnhance(!autoEnhance)}
-              className={`p-2 rounded-lg flex items-center justify-center transition-all duration-200 backdrop-blur-sm border ${
+              className={`min-w-[40px] min-h-[40px] p-2 rounded-lg flex items-center justify-center transition-all duration-200 backdrop-blur-sm border shrink-0 ${
                 autoEnhance 
                   ? 'bg-blue-600 border-blue-500 text-white' 
                   : 'bg-white/10 hover:bg-white/20 border-white/10 text-gray-300 hover:text-white'
               }`}
               title="Auto-Mejorar calidad (iluminación y nitidez)"
+              aria-label="Mejorar calidad de imagen"
             >
-              <Sparkles className={`w-4 h-4 md:w-5 h-5 ${autoEnhance ? 'text-yellow-300 animate-spin' : ''}`} />
+              <Sparkles className={`w-4 h-4 md:w-5 md:h-5 ${autoEnhance ? 'text-yellow-300' : ''}`} />
             </button>
 
             {/* Rotate control */}
             <button
+              type="button"
               onClick={handleRotate}
-              className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10"
+              className="min-w-[40px] min-h-[40px] p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0"
               title="Rotar imagen 90°"
+              aria-label="Rotar imagen"
             >
-              <RotateCw className="w-4 h-4 md:w-5 h-5" />
+              <RotateCw className="w-4 h-4 md:w-5 md:h-5" />
             </button>
 
             {/* Zoom Suite */}
-            <div className="bg-white/10 rounded-lg p-1 flex items-center gap-1 backdrop-blur-sm border border-white/5">
+            <div className="bg-white/10 rounded-lg p-1 flex items-center gap-1 backdrop-blur-sm border border-white/5 shrink-0">
               <button
+                type="button"
                 onClick={handleZoomOut}
                 disabled={zoomScale <= 1}
-                className="p-1 px-2 hover:bg-white/10 rounded text-gray-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="min-w-[36px] min-h-[36px] p-1.5 hover:bg-white/10 rounded text-gray-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                 title="Alejar (Zoom -)"
+                aria-label="Alejar"
               >
-                <ZoomOut className="w-4 h-4 md:w-5 h-5" />
+                <ZoomOut className="w-4 h-4 md:w-5 md:h-5" />
               </button>
               <button
+                type="button"
                 onClick={handleResetZoom}
                 disabled={zoomScale === 1 && rotation === 0}
-                className="p-1 px-2 hover:bg-white/10 rounded text-gray-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="min-w-[36px] min-h-[36px] p-1.5 hover:bg-white/10 rounded text-gray-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                 title="Restablecer"
+                aria-label="Restablecer vista"
               >
-                <RotateCcw className="w-4 h-4 md:w-5 h-5" />
+                <RotateCcw className="w-4 h-4 md:w-5 md:h-5" />
               </button>
               <button
+                type="button"
                 onClick={handleZoomIn}
                 disabled={zoomScale >= 3}
-                className="p-1 px-2 hover:bg-white/10 rounded text-gray-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="min-w-[36px] min-h-[36px] p-1.5 hover:bg-white/10 rounded text-gray-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                 title="Acercar (Zoom +)"
+                aria-label="Acercar"
               >
-                <ZoomIn className="w-4 h-4 md:w-5 h-5" />
+                <ZoomIn className="w-4 h-4 md:w-5 md:h-5" />
               </button>
             </div>
 
             {/* Download Button */}
             <button
+              type="button"
               onClick={handleDownload}
-              className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10"
+              className="min-w-[40px] min-h-[40px] p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0"
               title="Descargar imagen en alta definición"
+              aria-label="Descargar imagen"
             >
-              <Download className="w-4 h-4 md:w-5 h-5" />
+              <Download className="w-4 h-4 md:w-5 md:h-5" />
             </button>
 
             {/* Fullscreen Trigger */}
             <button
+              type="button"
               onClick={handleToggleFullscreen}
-              className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10"
+              className="hidden sm:flex min-w-[40px] min-h-[40px] p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10 items-center justify-center shrink-0"
               title={isFullscreen ? "Salir de pantalla completa" : "Pantalla completa"}
+              aria-label="Pantalla completa"
             >
-              {isFullscreen ? <Minimize className="w-4 h-4 md:w-5 h-5" /> : <Maximize className="w-4 h-4 md:w-5 h-5" />}
+              {isFullscreen ? <Minimize className="w-4 h-4 md:w-5 md:h-5" /> : <Maximize className="w-4 h-4 md:w-5 md:h-5" />}
             </button>
 
-            {/* Close Button */}
+            {/* Desktop Close Button */}
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 bg-white/10 hover:bg-red-650 rounded-full transition-all duration-200 backdrop-blur-sm shadow-md border border-white/15"
+              className="hidden md:flex min-w-[44px] min-h-[44px] p-2 bg-white/10 hover:bg-red-600 rounded-full transition-all duration-200 backdrop-blur-sm shadow-md border border-white/15 items-center justify-center shrink-0"
               title="Cerrar visor (Esc)"
+              aria-label="Cerrar visor"
             >
               <X className="w-5 h-5 text-gray-100" />
             </button>
@@ -303,26 +334,30 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
         </div>
 
         {/* Main Stage Area */}
-        <div className="flex-grow w-full relative flex items-center justify-center overflow-hidden px-4 py-4">
+        <div className="flex-grow w-full relative flex items-center justify-center overflow-hidden px-2 sm:px-4 py-2 sm:py-4">
           
           {/* Previous Button (Float) */}
           {images.length > 1 && (
             <button
+              type="button"
               onClick={handlePrev}
-              className="absolute left-4 md:left-8 z-10 p-3.5 bg-black/60 hover:bg-white text-white hover:text-black rounded-full transition-all duration-250 border border-white/15 shadow-xl hover:scale-105"
+              className="absolute left-2 sm:left-4 md:left-8 z-20 min-w-[44px] min-h-[44px] p-2.5 md:p-3.5 bg-black/60 hover:bg-white text-white hover:text-black rounded-full transition-all duration-200 border border-white/15 shadow-xl active:scale-95 flex items-center justify-center"
               title="Anterior"
+              aria-label="Imagen anterior"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
             </button>
           )}
 
           {/* Active Image container */}
           <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
             {/* Ambient Blurred Lightbox Backdrop */}
-            <div className="absolute inset-0 z-0 pointer-events-none select-none opacity-20 overflow-hidden">
+            <div className="hidden sm:block absolute inset-0 z-0 pointer-events-none select-none opacity-20 overflow-hidden">
               <img 
                 src={images[currentIndex]} 
-                alt="Backdrop blur" 
+                alt="" 
+                decoding="async"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover blur-3xl scale-110"
               />
             </div>
@@ -352,7 +387,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
                 });
               }}
               onDoubleClick={handleDoubleTap}
-              className={`relative z-10 cursor-zoom-in flex items-center justify-center w-full h-full`}
+              className="relative z-10 cursor-zoom-in flex items-center justify-center w-full h-full"
               animate={{ scale: zoomScale }}
               transition={{ type: 'spring', damping: 28, stiffness: 220 }}
             >
@@ -366,7 +401,9 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
                 <motion.img
                   key={currentIndex}
                   src={images[currentIndex]}
-                  alt={`Image index ${currentIndex}`}
+                  alt={`Imagen ${currentIndex + 1}`}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
                   className="max-w-full max-h-full object-contain object-center pointer-events-none rounded-lg select-none shadow-2xl border border-white/5"
                   style={{
                     rotate: `${rotation}deg`,
@@ -374,10 +411,10 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
                       ? 'brightness(1.08) contrast(1.03) saturate(1.06)' 
                       : 'none',
                   }}
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.25 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.2 }}
                 />
               </motion.div>
             </motion.div>
@@ -386,16 +423,18 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
           {/* Next Button (Float) */}
           {images.length > 1 && (
             <button
+              type="button"
               onClick={handleNext}
-              className="absolute right-4 md:right-8 z-10 p-3.5 bg-black/60 hover:bg-white text-white hover:text-black rounded-full transition-all duration-250 border border-white/15 shadow-xl hover:scale-105"
+              className="absolute right-2 sm:right-4 md:right-8 z-20 min-w-[44px] min-h-[44px] p-2.5 md:p-3.5 bg-black/60 hover:bg-white text-white hover:text-black rounded-full transition-all duration-200 border border-white/15 shadow-xl active:scale-95 flex items-center justify-center"
               title="Siguiente"
+              aria-label="Siguiente imagen"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
             </button>
           )}
 
           {/* Instruction indicator */}
-          <p className="absolute bottom-4 text-center text-xs text-white/50 pointer-events-none hidden md:block z-10 bg-black/40 px-4 py-1.5 rounded-full border border-white/5 backdrop-blur-sm">
+          <p className="hidden md:block absolute bottom-4 text-center text-xs text-white/50 pointer-events-none z-10 bg-black/40 px-4 py-1.5 rounded-full border border-white/5 backdrop-blur-sm">
             {zoomScale > 1 
               ? 'Arrastra la imagen ampliada para ver detalles. Doble clic para restablecer.' 
               : 'Gestos: Desliza izquierda/derecha para navegar. Doble clic para zoom. Teclado: ← →, Barra espaciadora (Auto-Play).'
@@ -405,24 +444,33 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
 
         {/* Thumbnail Selector Area */}
         {images.length > 1 && (
-          <div className="w-full bg-black/90 border-t border-white/5 p-4 md:p-6 pb-6 lg:pb-8 select-none z-10">
-            <div className="max-w-5xl mx-auto flex gap-3 overflow-x-auto pb-2 justify-start md:justify-center custom-scrollbar snap-x">
+          <div className="w-full bg-black/90 border-t border-white/5 p-3 md:p-6 pb-safe select-none z-10">
+            <div className="max-w-5xl mx-auto flex gap-2.5 md:gap-3 overflow-x-auto pb-1 justify-start md:justify-center scrollbar-hide snap-x">
               {images.map((img, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => {
                     setCurrentIndex(idx);
                     setZoomScale(1);
                     setPanOffset({ x: 0, y: 0 });
                     setRotation(0);
                   }}
-                  className={`relative flex-shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden transition-all duration-200 snap-center ${
+                  aria-label={`Ver imagen ${idx + 1}`}
+                  className={`relative flex-shrink-0 w-14 h-14 md:w-20 md:h-20 rounded-lg overflow-hidden transition-all duration-200 snap-center ${
                     currentIndex === idx
                       ? 'border-2 border-blue-500 scale-105 shadow-lg opacity-100 ring-2 ring-blue-500/30'
-                      : 'border-2 border-transparent opacity-40 hover:opacity-100 hover:scale-[1.02]'
+                      : 'border-2 border-transparent opacity-45 hover:opacity-100'
                   }`}
                 >
-                  <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" />
+                  <img
+                    src={img}
+                    alt={`Miniatura ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
                 </button>
               ))}
             </div>

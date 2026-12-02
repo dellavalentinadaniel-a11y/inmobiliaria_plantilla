@@ -3,8 +3,7 @@ import { motion } from 'motion/react';
 import { PropertyCard } from './PropertyCard';
 import { getProperties } from '../services/dataService';
 import { Property } from '../types';
-import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon, Building2, ShieldCheck } from 'lucide-react';
-import ReactDOMServer from 'react-dom/server';
+import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon, Building2 } from 'lucide-react';
 import { Pagination } from './Pagination';
 import { PropertyHeatMap } from './PropertyHeatMap';
 
@@ -114,27 +113,29 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
   return (
     <div className="min-h-screen bg-gray-50 animate-fade-in flex flex-col">
       {/* Premium Hero Banner Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
+      <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-12 md:py-24">
         {/* Background Image / Overlay pattern */}
         <div className="absolute inset-0 opacity-15 mix-blend-overlay">
           <img 
-            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80" 
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1080&q=75" 
             alt="Modern luxury house"
             className="w-full h-full object-cover"
+            loading="eager"
+            decoding="async"
             referrerPolicy="no-referrer"
           />
         </div>
         
         <div className="container mx-auto px-4 relative z-10 text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-500/25 text-blue-100 border border-blue-400/30 uppercase tracking-widest mb-6">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/25 text-blue-100 border border-blue-400/30 uppercase tracking-widest mb-4">
               <Building2 className="w-4 h-4 text-blue-300" />
               Catálogo de Ventas
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-3 [text-wrap:balance]">
               Propiedades en Venta
             </h1>
-            <p className="text-base md:text-lg text-blue-100/90 leading-relaxed font-normal max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base md:text-lg text-blue-100/90 leading-relaxed font-normal max-w-2xl mx-auto">
               Explorá nuestra selección exclusiva de casas, departamentos y terrenos listos para escriturar en la provincia de Neuquén.
             </p>
           </div>
@@ -318,35 +319,41 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
               />
 
               {/* Slide-Up Bottom Drawer Sheet */}
-              <div className="fixed bottom-0 left-0 right-0 max-h-[85vh] bg-white rounded-t-2xl z-55 shadow-2xl flex flex-col overflow-hidden animate-slide-in-up">
+              <div className="fixed bottom-0 left-0 right-0 max-h-[85vh] bg-white rounded-t-3xl z-50 shadow-2xl flex flex-col overflow-hidden animate-slide-in-up">
+                {/* Drag Handle Affordance */}
+                <div className="pt-2.5 pb-1 bg-gray-50 flex justify-center">
+                  <div className="w-10 h-1.5 bg-gray-300 rounded-full" />
+                </div>
                 {/* Header of Drawer */}
-                <div className="flex justify-between items-center p-4 border-b border-gray-100 bg-gray-50">
+                <div className="flex justify-between items-center px-4 pb-3 border-b border-gray-100 bg-gray-50">
                   <div className="flex flex-col">
                     <h3 className="font-bold text-gray-900 text-base flex items-center gap-2">
                       <Filter className="w-4 h-4 text-blue-900" />
                       Filtros de Búsqueda
                     </h3>
-                    <p className="text-[10px] text-gray-400">Personalizá tu búsqueda inmobiliaria</p>
+                    <p className="text-[11px] text-gray-500">Personalizá tu búsqueda inmobiliaria</p>
                   </div>
                   <button
+                    type="button"
                     onClick={() => setShowMobileFilters(false)}
-                    className="p-1.5 hover:bg-gray-200 rounded-lg text-gray-400 hover:text-gray-900 transition-colors"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-gray-200 rounded-xl text-gray-500 hover:text-gray-900 transition-colors"
+                    aria-label="Cerrar filtros"
                   >
                     <X className="w-6 h-6" />
                   </button>
                 </div>
 
-                {/* Form fields - Scrollable list with touch friendliness */}
-                <div className="flex-1 overflow-y-auto p-5 space-y-5">
+                {/* Form fields - Scrollable list with touch friendliness (16px font to prevent iOS zoom) */}
+                <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
                   {/* Location field */}
                   <div>
-                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Ubicación</label>
+                    <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Ubicación</label>
                     <div className="relative">
-                      <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-450 w-4 h-4" />
+                      <MapPin className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                       <input 
                         type="text" 
                         placeholder="Barrio, Ciudad o Provincia" 
-                        className="w-full pl-9 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
+                        className="w-full min-h-[46px] pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-base"
                         value={location}
                         onChange={(e) => setLocation(e.target.value)}
                       />
@@ -355,9 +362,9 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
 
                   {/* Type select */}
                   <div>
-                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Tipo de Propiedad</label>
+                    <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Tipo de Propiedad</label>
                     <select 
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm text-gray-750"
+                      className="w-full min-h-[46px] px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-base text-gray-700"
                       value={type}
                       onChange={(e) => setType(e.target.value)}
                     >
@@ -371,25 +378,26 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
 
                   {/* Price input */}
                   <div>
-                    <label className="block text-xs font-bold text-gray-500 uppercase mb-2">Precio Máximo (ARS)</label>
+                    <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Precio Máximo (ARS)</label>
                     <input 
                       type="number" 
+                      inputMode="numeric"
                       placeholder="Ej: 150000000" 
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
+                      className="w-full min-h-[46px] px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-base"
                       value={maxPrice}
                       onChange={(e) => setMaxPrice(e.target.value)}
                     />
                   </div>
 
                   {/* Advanced settings row inside mobile */}
-                  <div className="pt-4 border-t border-gray-100">
+                  <div className="pt-3 border-t border-gray-100">
                     <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Especificaciones Técnicas</h4>
                     
                     <div className="grid grid-cols-2 gap-3 mb-4">
                       <div>
-                        <label className="block text-[11px] font-semibold text-gray-500 mb-1.5">Habitaciones (Mín)</label>
+                        <label className="block text-xs font-semibold text-gray-500 mb-1.5">Habitaciones (Mín)</label>
                         <select 
-                          className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs"
+                          className="w-full min-h-[44px] px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base"
                           value={beds}
                           onChange={(e) => setBeds(e.target.value)}
                         >
@@ -402,9 +410,9 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold text-gray-500 mb-1.5">Baños (Mín)</label>
+                        <label className="block text-xs font-semibold text-gray-500 mb-1.5">Baños (Mín)</label>
                         <select 
-                          className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs"
+                          className="w-full min-h-[44px] px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base"
                           value={baths}
                           onChange={(e) => setBaths(e.target.value)}
                         >
@@ -417,11 +425,12 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-gray-500 mb-1.5">Superficie Mínima (m²)</label>
+                      <label className="block text-xs font-semibold text-gray-500 mb-1.5">Superficie Mínima (m²)</label>
                       <input 
                         type="number" 
+                        inputMode="numeric"
                         placeholder="Ej: 60" 
-                        className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs"
+                        className="w-full min-h-[44px] px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base"
                         value={minSqft}
                         onChange={(e) => setMinSqft(e.target.value)}
                       />
@@ -430,16 +439,18 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
                 </div>
 
                 {/* Footer buttons pinned to bottom */}
-                <div className="p-4 border-t border-gray-100 bg-gray-50 flex gap-3">
+                <div className="p-4 border-t border-gray-100 bg-gray-50 flex gap-3 pb-safe">
                   <button
+                    type="button"
                     onClick={() => { clearFilters(); setShowMobileFilters(false); }}
-                    className="flex-1 py-3 border border-gray-200 hover:border-gray-300 text-gray-650 rounded-xl font-bold text-sm bg-white"
+                    className="flex-1 min-h-[48px] py-3 border border-gray-200 hover:border-gray-300 text-gray-700 rounded-xl font-bold text-sm bg-white active:scale-[0.98]"
                   >
                     Limpiar todo
                   </button>
                   <button
+                    type="button"
                     onClick={() => { handleFilter(); setShowMobileFilters(false); }}
-                    className="flex-1 py-3 bg-blue-900 text-white rounded-xl font-bold text-sm hover:bg-blue-800"
+                    className="flex-1 min-h-[48px] py-3 bg-blue-900 text-white rounded-xl font-bold text-sm hover:bg-blue-800 active:scale-[0.98]"
                   >
                     Aplicar filtros
                   </button>
@@ -477,18 +488,31 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
         </div>
 
         {/* View Content */}
-        <div className="flex-grow relative min-h-[500px]">
-          {viewMode === 'list' ? (
+        <div className="flex-grow relative min-h-[420px]">
+          {loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 pb-10">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="bg-white rounded-xl border border-gray-100 overflow-hidden animate-pulse">
+                  <div className="h-52 sm:h-64 bg-gray-200" />
+                  <div className="p-5 space-y-3">
+                    <div className="h-5 bg-gray-200 rounded w-3/4" />
+                    <div className="h-4 bg-gray-100 rounded w-1/2" />
+                    <div className="h-12 bg-gray-100 rounded" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : viewMode === 'list' ? (
             properties.length > 0 ? (
               <>
                 <motion.div 
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-10"
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 pb-10"
                   variants={{
                     hidden: { opacity: 0 },
                     show: {
                       opacity: 1,
                       transition: {
-                        staggerChildren: 0.1
+                        staggerChildren: 0.06
                       }
                     }
                   }}

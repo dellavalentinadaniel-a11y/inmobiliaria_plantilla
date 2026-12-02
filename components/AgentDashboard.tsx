@@ -31,7 +31,8 @@ import {
   Heading,
   Quote,
   List as ListIcon,
-  BarChart3
+  BarChart3,
+  TrendingUp
 } from 'lucide-react';
 import { 
   addProperty, 
@@ -311,7 +312,7 @@ export const AgentDashboard: React.FC = () => {
     const files = e.target.files;
     if (files) {
       const newImages: string[] = [];
-      const filesArray = Array.from(files);
+      const filesArray: File[] = Array.from(files);
       filesArray.forEach((file) => {
         const reader = new FileReader();
         reader.onloadend = () => {

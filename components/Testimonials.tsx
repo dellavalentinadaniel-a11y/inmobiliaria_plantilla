@@ -55,17 +55,17 @@ const testimonials = [
 
 export const Testimonials: React.FC = () => {
   return (
-    <section className="py-24 bg-gray-50 overflow-hidden" id="testimonials">
+    <section className="py-14 md:py-24 bg-gray-50 dark:bg-gray-950/40 overflow-hidden" id="testimonials">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-4 block">Confianza Real</span>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-4">Lo que dicen nuestros clientes</h2>
-          <p className="text-gray-500 text-lg max-w-2xl mx-auto mb-6">Experiencias reales de personas que ya encontraron su lugar ideal con nosotros en Neuquén.</p>
+        <div className="text-center mb-10 md:mb-12">
+          <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-3 block">Confianza Real</span>
+          <h2 className="text-3xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight mb-3 [text-wrap:balance]">Lo que dicen nuestros clientes</h2>
+          <p className="text-gray-500 dark:text-gray-400 text-base md:text-lg max-w-2xl mx-auto mb-6">Experiencias reales de personas que ya encontraron su lugar ideal con nosotros en Neuquén.</p>
           
           {/* Real Google Maps Rating Highlights */}
-          <div className="inline-flex flex-col sm:flex-row items-center gap-4 bg-white px-6 py-4 rounded-3xl shadow-sm border border-gray-150/80 mb-6">
+          <div className="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-4 bg-white dark:bg-gray-900 px-5 py-3.5 rounded-2xl sm:rounded-3xl shadow-sm border border-gray-150/80 dark:border-gray-800 mb-4">
             <div className="flex items-center gap-2">
-              <span className="text-3xl font-black text-gray-900">4.8</span>
+              <span className="text-3xl font-black text-gray-900 dark:text-white tabular-nums">4.8</span>
               <div className="flex flex-col items-start leading-none">
                 <div className="flex space-x-0.5">
                   {[...Array(5)].map((_, i) => (
@@ -75,51 +75,62 @@ export const Testimonials: React.FC = () => {
                 <span className="text-[11px] text-gray-400 font-bold mt-1">EXCELENTE COMPAÑÍA</span>
               </div>
             </div>
-            <div className="hidden sm:block w-px h-8 bg-gray-250" />
+            <div className="hidden sm:block w-px h-8 bg-gray-200 dark:bg-gray-700" />
             <div className="text-center sm:text-left">
-              <p className="text-xs text-gray-500 font-medium">Calificación promedio basada en opiniones reales en Google Maps</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Calificación promedio basada en opiniones reales en Google Maps</p>
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 mt-1">
                 <a 
                   href="https://share.google/vUGfB2KdMJusu86WA" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-xs font-black text-red-600 hover:text-red-500 inline-flex items-center gap-1 leading-none transition-colors"
+                  className="text-xs font-black text-red-600 hover:text-red-500 inline-flex items-center gap-1 leading-none transition-colors py-1"
                 >
-                  📍 Reseñas Compartidas (Google Share Link) <ExternalLink className="w-3.5 h-3.5" />
+                  Reseñas Compartidas <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <span className="text-gray-300 hidden sm:inline">|</span>
                 <a 
                   href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-xs font-black text-blue-900 hover:text-blue-700 inline-flex items-center gap-1 leading-none transition-colors"
+                  className="text-xs font-black text-blue-900 dark:text-blue-400 hover:text-blue-700 inline-flex items-center gap-1 leading-none transition-colors py-1"
                 >
-                  Ver todas las opiniones en Google <ExternalLink className="w-3.5 h-3.5" />
+                  Ver todas en Google <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
           </div>
+          <p className="md:hidden text-[11px] text-gray-400 font-medium mt-2">
+            Deslizá lateralmente para ver más reseñas
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        {/* Horizontal snap-carousel on mobile, 2-3 col grid on desktop */}
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 max-w-6xl mx-auto overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-auto md:px-0 scrollbar-hide">
           {testimonials.map((t, idx) => (
             <motion.div 
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.05 }}
-              className="bg-white p-8 rounded-[2.5rem] shadow-xl shadow-gray-200/50 border border-gray-100 flex flex-col items-center text-center relative group hover:border-blue-200/80 hover:shadow-2xl hover:shadow-gray-300/40 transition-all duration-300"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ delay: idx * 0.04 }}
+              className="w-[82vw] sm:w-[360px] md:w-auto flex-shrink-0 snap-center bg-white dark:bg-gray-900 p-6 sm:p-8 rounded-3xl shadow-md md:shadow-xl shadow-gray-200/50 dark:shadow-none border border-gray-100 dark:border-gray-800 flex flex-col items-center text-center relative group hover:border-blue-200/80 transition-all duration-300"
             >
-              <Quote className="absolute top-6 left-6 w-10 h-10 text-gray-100 opacity-60 pointer-events-none" />
+              <Quote className="absolute top-5 left-5 w-8 h-8 text-gray-100 dark:text-gray-800 opacity-70 pointer-events-none" />
               
-              {/* Badge indicating Google review */}
-              <div className="absolute top-6 right-6 flex items-center gap-1 bg-red-50 text-red-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-650 animate-pulse" />
+              {/* Google Maps label */}
+              <div className="absolute top-5 right-5 flex items-center gap-1 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
                 Google Maps
               </div>
 
-              <div className="relative mb-6 mt-2">
-                <img src={t.avatar} alt={t.name} className="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-white" />
+              <div className="relative mb-5 mt-2">
+                <img
+                  src={t.avatar}
+                  alt={t.name}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-white dark:border-gray-800"
+                />
                 <div className="absolute -bottom-1 -right-1 bg-red-600 p-1.5 rounded-lg text-white shadow-sm">
                   <Star className="w-2.5 h-2.5 fill-white text-white" />
                 </div>
@@ -131,27 +142,27 @@ export const Testimonials: React.FC = () => {
                 ))}
               </div>
 
-              <p className="text-gray-600 italic leading-relaxed text-sm mb-6 flex-grow">
+              <p className="text-gray-600 dark:text-gray-300 italic leading-relaxed text-sm mb-5 flex-grow">
                 "{t.content}"
               </p>
 
-              <div className="border-t border-gray-50 pt-4 w-full">
-                <h4 className="font-extrabold text-gray-900 text-base tracking-tight">{t.name}</h4>
-                <div className="flex justify-between items-center mt-2 px-2">
-                  <span className="text-red-600 text-[10px] font-black uppercase tracking-widest">{t.role}</span>
-                  <span className="text-gray-350 text-[10px] uppercase font-bold">{t.date}</span>
+              <div className="border-t border-gray-100 dark:border-gray-800 pt-4 w-full">
+                <h4 className="font-extrabold text-gray-900 dark:text-white text-base tracking-tight">{t.name}</h4>
+                <div className="flex justify-between items-center mt-2 px-1">
+                  <span className="text-red-600 text-[10px] font-black uppercase tracking-wider">{t.role}</span>
+                  <span className="text-gray-400 text-[10px] uppercase font-bold">{t.date}</span>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="text-center mt-12">
+        <div className="text-center mt-8 md:mt-12">
           <a
             href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-950 to-slate-900 hover:from-blue-900 hover:to-slate-800 text-white font-extrabold text-sm md:text-base px-8 py-4 rounded-2xl shadow-md hover:shadow-lg active:scale-95 transition-all text-center"
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-gradient-to-r from-blue-950 to-slate-900 hover:from-blue-900 hover:to-slate-800 text-white font-extrabold text-sm md:text-base px-7 py-3.5 rounded-2xl shadow-md hover:shadow-lg active:scale-95 transition-all text-center"
           >
             Escribir Reseña en Google Maps
             <ExternalLink className="w-4 h-4" />

@@ -1,33 +1,53 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { motion } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { PropertyCard } from './components/PropertyCard';
-import { PropertyDetail } from './components/PropertyDetail';
-import { Login } from './components/Login';
-import { AgentDashboard } from './components/AgentDashboard';
-import { BuyPage } from './components/BuyPage';
-import { RentPage } from './components/RentPage';
-import { AboutUs } from './components/AboutUs';
-import { BlogPage } from './components/BlogPage';
 import { Services } from './components/Services';
-import { ContactPage } from './components/ContactPage';
-import { LegalPages } from './components/LegalPages';
-import { WorkWithUs } from './components/WorkWithUs';
 import { CookieBanner } from './components/CookieBanner';
 import { MortgageCalculator } from './components/MortgageCalculator';
 import { Testimonials } from './components/Testimonials';
 import { Newsletter } from './components/Newsletter';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Logo } from './components/Logo';
-import { MOCK_PROPERTIES } from './services/mockData';
 import { getProperties, getBlogPosts } from './services/dataService';
-import { Property, FilterState, Development, BlogPost } from './types';
+import { Property, FilterState, BlogPost } from './types';
 import { MapPin, ArrowRight, Instagram, Facebook, Calendar, User as UserIcon } from 'lucide-react';
 import { initFirebase, auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
-import { ImageLightbox } from './components/ImageLightbox';
-import { CompareWidget } from './components/CompareWidget';
+
+const PropertyDetail = lazy(() => import('./components/PropertyDetail').then(m => ({ default: m.PropertyDetail })));
+const Login = lazy(() => import('./components/Login').then(m => ({ default: m.Login })));
+const AgentDashboard = lazy(() => import('./components/AgentDashboard').then(m => ({ default: m.AgentDashboard })));
+const BuyPage = lazy(() => import('./components/BuyPage').then(m => ({ default: m.BuyPage })));
+const RentPage = lazy(() => import('./components/RentPage').then(m => ({ default: m.RentPage })));
+const AboutUs = lazy(() => import('./components/AboutUs').then(m => ({ default: m.AboutUs })));
+const BlogPage = lazy(() => import('./components/BlogPage').then(m => ({ default: m.BlogPage })));
+const ContactPage = lazy(() => import('./components/ContactPage').then(m => ({ default: m.ContactPage })));
+const LegalPages = lazy(() => import('./components/LegalPages').then(m => ({ default: m.LegalPages })));
+const WorkWithUs = lazy(() => import('./components/WorkWithUs').then(m => ({ default: m.WorkWithUs })));
+const ImageLightbox = lazy(() => import('./components/ImageLightbox').then(m => ({ default: m.ImageLightbox })));
+const CompareWidget = lazy(() => import('./components/CompareWidget').then(m => ({ default: m.CompareWidget })));
+const TelegramChatWidget = lazy(() => import('./components/TelegramChatWidget').then(m => ({ default: m.TelegramChatWidget })));
+
+type ViewName = 'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'blog' | 'agent-dashboard' | 'servicios' | 'contacto' | 'legal' | 'trabaja';
+type LegalTab = 'aviso-legal' | 'privacidad' | 'cookies';
+
+interface HistoryEntry {
+  view: ViewName;
+  property: Property | null;
+  legalSubTab: LegalTab;
+}
+
+const PageLoader: React.FC = () => (
+  <div className="min-h-[55vh] flex flex-col items-center justify-center px-4 py-16">
+    <div className="w-10 h-10 rounded-full border-4 border-gray-200 dark:border-gray-800 border-t-blue-900 dark:border-t-blue-400 animate-spin mb-3" />
+    <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+      Cargando...
+    </p>
+  </div>
+);
 
 const getDistanceInKm = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
   const R = 6371; // Radius of the Earth in km
@@ -42,9 +62,21 @@ const getDistanceInKm = (lat1: number, lon1: number, lat2: number, lon2: number)
 };
 
 const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'blog' | 'agent-dashboard' | 'servicios' | 'contacto' | 'legal' | 'trabaja'>('home');
+  const [currentView, setCurrentView] = useState<ViewName>('home');
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
-  const [legalSubTab, setLegalSubTab] = useState<'aviso-legal' | 'privacidad' | 'cookies'>('aviso-legal');
+  const [legalSubTab, setLegalSubTab] = useState<LegalTab>('aviso-legal');
+  const [historyStack, setHistoryStack] = useState<HistoryEntry[]>([]);
+  const currentRouteRef = useRef<HistoryEntry>({
+    view: 'home',
+    property: null,
+    legalSubTab: 'aviso-legal',
+  });
+  currentRouteRef.current = {
+    view: currentView,
+    property: selectedProperty,
+    legalSubTab,
+  };
+
   const [lightbox, setLightbox] = useState<{
     isOpen: boolean;
     images: string[];
@@ -56,6 +88,49 @@ const App: React.FC = () => {
     index: 0,
     title: '',
   });
+
+  const navigateTo = (
+    nextView: ViewName,
+    options?: { property?: Property | null; legalTab?: LegalTab; skipScroll?: boolean }
+  ) => {
+    const prev = currentRouteRef.current;
+    const nextProperty = options?.property !== undefined ? options.property : null;
+    const nextLegalTab = options?.legalTab ?? prev.legalSubTab;
+
+    const isSameRoute =
+      prev.view === nextView &&
+      prev.property?.id === nextProperty?.id &&
+      (nextView !== 'legal' || prev.legalSubTab === nextLegalTab);
+
+    if (!isSameRoute) {
+      setHistoryStack((stack) => [...stack.slice(-19), prev]);
+    }
+
+    setSelectedProperty(nextProperty);
+    if (options?.legalTab) {
+      setLegalSubTab(options.legalTab);
+    }
+    setCurrentView(nextView);
+
+    if (!options?.skipScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleGoBack = () => {
+    if (historyStack.length > 0) {
+      const previous = historyStack[historyStack.length - 1];
+      setHistoryStack((stack) => stack.slice(0, -1));
+      setCurrentView(previous.view);
+      setSelectedProperty(previous.property);
+      setLegalSubTab(previous.legalSubTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (currentView !== 'home') {
+      setSelectedProperty(null);
+      setCurrentView('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     const handleOpenLightbox = (e: any) => {
@@ -73,9 +148,7 @@ const App: React.FC = () => {
     const handleOpenPropertyDetail = (e: any) => {
       const { property } = e.detail || {};
       if (property) {
-        setSelectedProperty(property);
-        setCurrentView('property');
-        window.scrollTo(0, 0);
+        navigateTo('property', { property });
       }
     };
 
@@ -89,6 +162,7 @@ const App: React.FC = () => {
   }, []);
   const [allProperties, setAllProperties] = useState<Property[]>([]);
   const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
+  const [activeQuickFilter, setActiveQuickFilter] = useState<'all' | 'Sale' | 'Rent'>('all');
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -133,95 +207,51 @@ const App: React.FC = () => {
   }, []);
 
   const handlePropertyClick = (property: Property) => {
-    setSelectedProperty(property);
-    setCurrentView('property');
-    window.scrollTo(0, 0);
+    navigateTo('property', { property });
   };
 
-  const handleDevelopmentClick = (dev: Development) => {
-    // Adapter to convert Development to Property for the Detail View
-    const adaptedProperty: Property = {
-      id: dev.id,
-      title: dev.title,
-      price: dev.priceFrom,
-      currency: dev.currency,
-      type: 'Apartment', 
-      operation: 'Sale', 
-      location: dev.location,
-      coordinates: dev.coordinates,
-      beds: 0,
-      baths: 0,
-      sqft: 0,
-      imageUrl: dev.imageUrl,
-      images: dev.images,
-      description: dev.description + `\n\nEntrega estimada: ${dev.deliveryDate}\nUnidades disponibles: ${dev.unitsAvailable}`,
-      features: dev.features,
-      agent: {
-        name: 'Roos Proyectos',
-        photo: 'https://picsum.photos/100/100?random=99',
-        phone: '+54 11 9999 8888'
-      }
-    };
-    
-    setSelectedProperty(adaptedProperty);
-    setCurrentView('property');
-    window.scrollTo(0, 0);
-  }
-
   const handleBackToHome = () => {
-    setSelectedProperty(null);
-    setCurrentView('home');
+    navigateTo('home');
   };
   
   const handleNavigateLogin = () => {
-    setCurrentView('login');
-    window.scrollTo(0, 0);
+    navigateTo('login');
   };
 
   const handleNavigateBuy = () => {
-    setCurrentView('buy');
-    window.scrollTo(0, 0);
+    navigateTo('buy');
   };
 
   const handleNavigateRent = () => {
-    setCurrentView('rent');
-    window.scrollTo(0, 0);
+    navigateTo('rent');
   };
 
   const handleNavigateAbout = () => {
-    setCurrentView('about');
-    window.scrollTo(0, 0);
+    navigateTo('about');
   };
 
   const handleNavigateBlog = () => {
-    setCurrentView('blog');
-    window.scrollTo(0, 0);
+    navigateTo('blog');
   };
 
   const handleNavigateServices = () => {
-    setCurrentView('servicios');
-    window.scrollTo(0, 0);
+    navigateTo('servicios');
   };
 
   const handleNavigateContact = () => {
-    setCurrentView('contacto');
-    window.scrollTo(0, 0);
+    navigateTo('contacto');
   };
 
   const handleNavigateTrabaja = () => {
-    setCurrentView('trabaja');
-    window.scrollTo(0, 0);
+    navigateTo('trabaja');
   };
 
-  const handleNavigateLegal = (tab: 'aviso-legal' | 'privacidad' | 'cookies') => {
-    setLegalSubTab(tab);
-    setCurrentView('legal');
-    window.scrollTo(0, 0);
+  const handleNavigateLegal = (tab: LegalTab) => {
+    navigateTo('legal', { legalTab: tab });
   };
 
   const handleLoginSuccess = () => {
-    setCurrentView('agent-dashboard');
-    window.scrollTo(0, 0);
+    navigateTo('agent-dashboard');
   };
 
   const handleSearch = (filters: Partial<FilterState>) => {
@@ -259,6 +289,12 @@ const App: React.FC = () => {
       result = result.filter(p => p.beds >= filters.minBeds!);
     }
 
+    if (filters.operation === 'Sale' || filters.operation === 'Rent') {
+      setActiveQuickFilter(filters.operation);
+    } else {
+      setActiveQuickFilter('all');
+    }
+
     setFilteredProperties(result);
     setCurrentView('home');
     
@@ -270,12 +306,19 @@ const App: React.FC = () => {
   };
 
   const resetFilters = () => {
+    setActiveQuickFilter('all');
     setFilteredProperties(allProperties);
   };
+
+  const showMobileBottomNav = currentView !== 'property' && currentView !== 'agent-dashboard';
+  const canGoBack = currentView !== 'home' || historyStack.length > 0;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col font-sans text-gray-900 dark:text-gray-100 transition-colors duration-200">
       <Header 
+        currentView={currentView}
+        canGoBack={canGoBack}
+        onGoBack={handleGoBack}
         onNavigateHome={handleBackToHome} 
         onNavigateLogin={handleNavigateLogin} 
         onNavigateBuy={handleNavigateBuy}
@@ -296,46 +339,74 @@ const App: React.FC = () => {
             <MortgageCalculator />
 
             {/* Featured Section */}
-            <div id="listings" className="container mx-auto px-4 py-16">
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-8">
+            <div id="listings" className="container mx-auto px-4 py-12 md:py-16">
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 gap-5 md:gap-8">
                 <div>
-                  <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-3 block">Selección Exclusiva</span>
-                  <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight mb-3">Propiedades Destacadas</h2>
-                  <p className="text-gray-500 dark:text-gray-400 text-base max-w-md">Nuestra selección curada de las mejores propiedades del mercado.</p>
+                  <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-2 md:mb-3 block">Selección Exclusiva</span>
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight mb-2 md:mb-3">Propiedades Destacadas</h2>
+                  <p className="text-gray-500 dark:text-gray-400 text-sm md:text-base max-w-md">Nuestra selección curada de las mejores propiedades del mercado.</p>
                 </div>
                 
                 {/* Visual quick filters */}
-                <div className="bg-white dark:bg-gray-900 p-2 rounded-3xl shadow-xl dark:shadow-none border border-gray-100 dark:border-gray-800 flex flex-wrap gap-2">
+                <div className="w-full md:w-auto bg-white dark:bg-gray-900 p-1.5 md:p-2 rounded-2xl md:rounded-3xl shadow-md md:shadow-xl dark:shadow-none border border-gray-100 dark:border-gray-800 grid grid-cols-3 md:flex gap-1.5 md:gap-2">
                   <button 
+                    type="button"
                     onClick={() => handleSearch({})} 
-                    className="px-6 py-3 bg-gray-900 dark:bg-gray-800 text-white dark:text-gray-100 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-black dark:hover:bg-gray-750 transition-all"
+                    className={`min-h-[44px] px-3 md:px-6 py-2.5 rounded-xl md:rounded-2xl text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
+                      activeQuickFilter === 'all'
+                        ? 'bg-gray-900 dark:bg-gray-800 text-white dark:text-gray-100 shadow-sm'
+                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                    }`}
                   >
                     Todos
                   </button>
                   <button 
+                    type="button"
                     onClick={() => handleSearch({ operation: 'Sale' })} 
-                    className="px-6 py-3 bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-800 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-white dark:hover:bg-gray-800 hover:text-red-600 dark:hover:text-red-400 transition-all"
+                    className={`min-h-[44px] px-3 md:px-6 py-2.5 rounded-xl md:rounded-2xl text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
+                      activeQuickFilter === 'Sale'
+                        ? 'bg-blue-900 text-white shadow-sm'
+                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400'
+                    }`}
                   >
                     Venta
                   </button>
                   <button 
+                    type="button"
                     onClick={() => handleSearch({ operation: 'Rent' })} 
-                    className="px-6 py-3 bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-800 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-white dark:hover:bg-gray-800 hover:text-red-600 dark:hover:text-red-400 transition-all"
+                    className={`min-h-[44px] px-3 md:px-6 py-2.5 rounded-xl md:rounded-2xl text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
+                      activeQuickFilter === 'Rent'
+                        ? 'bg-blue-900 text-white shadow-sm'
+                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400'
+                    }`}
                   >
                     Alquiler
                   </button>
                 </div>
               </div>
 
-              {filteredProperties.length > 0 ? (
+              {loading ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                  {[1, 2, 3].map((item) => (
+                    <div key={item} className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 animate-pulse">
+                      <div className="h-52 sm:h-64 bg-gray-200 dark:bg-gray-800" />
+                      <div className="p-5 space-y-3">
+                        <div className="h-5 bg-gray-200 dark:bg-gray-800 rounded w-3/4" />
+                        <div className="h-4 bg-gray-100 dark:bg-gray-850 rounded w-1/2" />
+                        <div className="h-10 bg-gray-100 dark:bg-gray-850 rounded-xl mt-4" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : filteredProperties.length > 0 ? (
                 <motion.div 
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
                   variants={{
                     hidden: { opacity: 0 },
                     show: {
                       opacity: 1,
                       transition: {
-                        staggerChildren: 0.15
+                        staggerChildren: 0.08
                       }
                     }
                   }}
@@ -346,15 +417,15 @@ const App: React.FC = () => {
                     <motion.div
                       key={property.id}
                       variants={{
-                        hidden: { opacity: 0, y: 30, scale: 0.95 },
+                        hidden: { opacity: 0, y: 20, scale: 0.97 },
                         show: { 
                           opacity: 1, 
                           y: 0, 
                           scale: 1,
                           transition: { 
                             type: 'spring', 
-                            stiffness: 100, 
-                            damping: 15 
+                            stiffness: 140, 
+                            damping: 18 
                           } 
                         }
                       }}
@@ -367,27 +438,29 @@ const App: React.FC = () => {
                   ))}
                 </motion.div>
               ) : (
-                <div className="text-center py-20 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
-                  <MapPin className="w-16 h-16 text-gray-300 dark:text-gray-700 mx-auto mb-4" />
+                <div className="text-center py-16 md:py-20 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 px-4">
+                  <MapPin className="w-14 h-14 md:w-16 md:h-16 text-gray-300 dark:text-gray-700 mx-auto mb-4" />
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">No encontramos propiedades</h3>
-                  <p className="text-gray-500 dark:text-gray-400">Intenta ajustar tu búsqueda con otros términos.</p>
-                  <button onClick={resetFilters} className="mt-4 text-blue-900 dark:text-blue-400 font-bold hover:underline">
+                  <p className="text-gray-500 dark:text-gray-400 text-sm md:text-base">Intenta ajustar tu búsqueda con otros términos.</p>
+                  <button onClick={resetFilters} className="mt-4 min-h-[44px] px-4 text-blue-900 dark:text-blue-400 font-bold hover:underline">
                     Ver todo el catálogo
                   </button>
                 </div>
               )}
 
-              <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-center">
+              <div className="mt-8 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center">
                 <button 
+                  type="button"
                   onClick={handleNavigateBuy}
-                  className="inline-flex justify-center items-center text-blue-900 dark:text-blue-400 font-bold hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm"
+                  className="min-h-[44px] px-4 inline-flex justify-center items-center text-blue-900 dark:text-blue-400 font-bold hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm"
                 >
                   Ver catálogo completo en Venta <ArrowRight className="w-4 h-4 ml-2" />
                 </button>
                 <div className="hidden sm:block w-1.5 h-1.5 bg-gray-300 dark:bg-gray-750 rounded-full"></div>
                 <button 
+                  type="button"
                   onClick={handleNavigateRent}
-                  className="inline-flex justify-center items-center text-gray-650 dark:text-gray-400 font-bold hover:text-blue-900 dark:hover:text-blue-400 transition-colors text-sm"
+                  className="min-h-[44px] px-4 inline-flex justify-center items-center text-gray-600 dark:text-gray-400 font-bold hover:text-blue-900 dark:hover:text-blue-400 transition-colors text-sm"
                 >
                   Ver opciones en Alquiler <ArrowRight className="w-4 h-4 ml-2" />
                 </button>
@@ -397,14 +470,15 @@ const App: React.FC = () => {
             <Testimonials />
 
             {/* Novedades Section */}
-            <section className="py-20 bg-gray-50 dark:bg-gray-950/60 border-t border-gray-100 dark:border-gray-900 transition-colors duration-200">
+            <section className="py-12 md:py-20 bg-gray-50 dark:bg-gray-950/60 border-t border-gray-100 dark:border-gray-900 transition-colors duration-200">
               <div className="container mx-auto px-4">
-                <div className="flex justify-between items-end mb-12">
+                <div className="flex justify-between items-end mb-8 md:mb-12">
                   <div>
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Novedades e Información</h2>
-                    <p className="text-gray-500 dark:text-gray-400">Mantenete al tanto del mercado inmobiliario y consejos útiles.</p>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">Novedades e Información</h2>
+                    <p className="text-gray-500 dark:text-gray-400 text-sm md:text-base">Mantenete al tanto del mercado inmobiliario y consejos útiles.</p>
                   </div>
                   <button 
+                    type="button"
                     onClick={handleNavigateBlog}
                     className="hidden md:flex items-center text-blue-900 dark:text-blue-400 font-bold hover:underline"
                   >
@@ -412,39 +486,53 @@ const App: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0">
                   {blogPosts.slice(0, 3).map(post => (
-                    <article key={post.id} className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg dark:hover:shadow-none transition-all group flex flex-col h-full">
-                      <div className="relative overflow-hidden h-48">
+                    <article key={post.id} className="min-w-[82vw] sm:min-w-[58vw] md:min-w-0 snap-center bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg dark:hover:shadow-none transition-all group flex flex-col h-full">
+                      <div className="relative overflow-hidden h-44 sm:h-48">
                         <img 
                           src={post.imageUrl} 
                           alt={post.title} 
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                        <div className="absolute top-3 left-3 md:top-4 md:left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
                           {post.category}
                         </div>
                       </div>
-                      <div className="p-6 flex flex-col flex-grow">
-                        <div className="flex items-center text-xs text-gray-400 dark:text-gray-500 mb-3 space-x-4">
+                      <div className="p-5 md:p-6 flex flex-col flex-grow">
+                        <div className="flex items-center text-xs text-gray-400 dark:text-gray-500 mb-2.5 md:mb-3 space-x-4">
                           <span className="flex items-center"><Calendar className="w-3 h-3 mr-1" /> {post.date}</span>
                           <span className="flex items-center"><UserIcon className="w-3 h-3 mr-1" /> {post.author}</span>
                         </div>
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">
+                        <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-2.5 md:mb-3 line-clamp-2 group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">
                           {post.title}
                         </h3>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm line-clamp-3 mb-6">
+                        <p className="text-gray-500 dark:text-gray-400 text-sm line-clamp-3 mb-5 md:mb-6">
                           {post.excerpt}
                         </p>
                         <button 
+                          type="button"
                           onClick={handleNavigateBlog}
-                          className="mt-auto text-blue-900 dark:text-blue-400 font-bold text-sm flex items-center hover:underline"
+                          className="mt-auto min-h-[40px] text-blue-900 dark:text-blue-400 font-bold text-sm flex items-center hover:underline"
                         >
                           Leer más <ArrowRight className="w-4 h-4 ml-1" />
                         </button>
                       </div>
                     </article>
                   ))}
+                </div>
+
+                <div className="mt-6 md:hidden text-center">
+                  <button 
+                    type="button"
+                    onClick={handleNavigateBlog}
+                    className="min-h-[44px] px-4 inline-flex items-center text-blue-900 dark:text-blue-400 font-bold text-sm hover:underline"
+                  >
+                    Ver todas las noticias <ArrowRight className="w-4 h-4 ml-1.5" />
+                  </button>
                 </div>
               </div>
             </section>
@@ -453,61 +541,67 @@ const App: React.FC = () => {
           </>
         )}
 
-        {currentView === 'property' && selectedProperty && (
-          <PropertyDetail 
-            property={selectedProperty} 
-            onBack={handleBackToHome} 
-            onPropertyClick={handlePropertyClick}
-          />
-        )}
+        {currentView !== 'home' && (
+          <div className="pt-20 md:pt-24">
+            <Suspense fallback={<PageLoader />}>
+              {currentView === 'property' && selectedProperty && (
+                <PropertyDetail 
+                  property={selectedProperty} 
+                  onBack={handleGoBack} 
+                  onPropertyClick={handlePropertyClick}
+                />
+              )}
 
-        {currentView === 'servicios' && (
-          <Services isFullPage={true} />
-        )}
+            {currentView === 'servicios' && (
+              <Services isFullPage={true} />
+            )}
 
-        {currentView === 'login' && (
-          <Login onLoginSuccess={handleLoginSuccess} />
-        )}
+            {currentView === 'login' && (
+              <Login onLoginSuccess={handleLoginSuccess} />
+            )}
 
-        {currentView === 'agent-dashboard' && (
-          <AgentDashboard />
-        )}
+            {currentView === 'agent-dashboard' && (
+              <AgentDashboard />
+            )}
 
-        {currentView === 'buy' && (
-          <BuyPage onPropertyClick={handlePropertyClick} />
-        )}
+            {currentView === 'buy' && (
+              <BuyPage onPropertyClick={handlePropertyClick} />
+            )}
 
-        {currentView === 'rent' && (
-          <RentPage onPropertyClick={handlePropertyClick} />
-        )}
+            {currentView === 'rent' && (
+              <RentPage onPropertyClick={handlePropertyClick} />
+            )}
 
-        {currentView === 'about' && (
-          <AboutUs />
-        )}
+            {currentView === 'about' && (
+              <AboutUs />
+            )}
 
-        {currentView === 'blog' && (
-          <BlogPage />
-        )}
+            {currentView === 'blog' && (
+              <BlogPage />
+            )}
 
-        {currentView === 'contacto' && (
-          <ContactPage />
-        )}
+            {currentView === 'contacto' && (
+              <ContactPage />
+            )}
 
-        {currentView === 'trabaja' && (
-          <WorkWithUs />
-        )}
+            {currentView === 'trabaja' && (
+              <WorkWithUs />
+            )}
 
-        {currentView === 'legal' && (
-          <LegalPages initialTab={legalSubTab} key={legalSubTab} />
+            {currentView === 'legal' && (
+              <LegalPages initialTab={legalSubTab} key={legalSubTab} />
+            )}
+            </Suspense>
+          </div>
         )}
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white pt-16 pb-8">
+      <footer className={`bg-gray-900 text-white pt-12 md:pt-16 ${showMobileBottomNav ? 'pb-24 md:pb-8' : 'pb-10 md:pb-8'}`}>
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10 md:mb-12">
             <div>
-              <div className="flex items-center mb-6">
+              <div className="flex items-center mb-5 md:mb-6">
                 <Logo size={45} className="mr-3" />
                 <div className="flex flex-col justify-center">
                   <span className="text-xl font-extrabold tracking-tight text-white leading-none font-sans">
@@ -524,31 +618,32 @@ const App: React.FC = () => {
             </div>
             
             <div>
-              <h4 className="font-bold text-lg mb-6">Propiedades</h4>
+              <h4 className="font-bold text-lg mb-4 md:mb-6">Propiedades</h4>
               <ul className="space-y-3 text-gray-400 text-sm">
-                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateBuy(); }} className="hover:text-white transition-colors">Casas en Venta</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateRent(); }} className="hover:text-white transition-colors">Departamentos en Alquiler</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateBuy(); }} className="inline-block py-1 hover:text-white transition-colors">Casas en Venta</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateRent(); }} className="inline-block py-1 hover:text-white transition-colors">Departamentos en Alquiler</a></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-6">La Empresa</h4>
+              <h4 className="font-bold text-lg mb-4 md:mb-6">La Empresa</h4>
               <ul className="space-y-3 text-gray-400 text-sm">
-                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateAbout(); }} className="hover:text-white transition-colors">Sobre Nosotros</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateBlog(); }} className="hover:text-white transition-colors">Novedades</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateContact(); }} className="hover:text-white transition-colors">Contacto</a></li>
-                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateTrabaja(); }} className="hover:text-white transition-colors">Trabajá con nosotros</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateAbout(); }} className="inline-block py-1 hover:text-white transition-colors">Sobre Nosotros</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateBlog(); }} className="inline-block py-1 hover:text-white transition-colors">Novedades</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateContact(); }} className="inline-block py-1 hover:text-white transition-colors">Contacto</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); handleNavigateTrabaja(); }} className="inline-block py-1 hover:text-white transition-colors">Trabajá con nosotros</a></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-6">Seguinos</h4>
-              <div className="flex space-x-4">
+              <h4 className="font-bold text-lg mb-4 md:mb-6">Seguinos</h4>
+              <div className="flex space-x-3">
                 <a 
                   href="https://www.facebook.com/RoosPropiedades/?ref=NONE_xav_ig_profile_page_web#" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="bg-gray-800 p-2 rounded-full hover:bg-blue-600 transition-colors"
+                  aria-label="Facebook de Roos Propiedades"
+                  className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-blue-600 transition-colors"
                 >
                   <Facebook className="w-5 h-5"/>
                 </a>
@@ -556,7 +651,8 @@ const App: React.FC = () => {
                   href="https://www.instagram.com/roospropiedades/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="bg-gray-800 p-2 rounded-full hover:bg-gradient-to-tr hover:from-amber-500 hover:via-red-500 hover:to-purple-600 transition-all"
+                  aria-label="Instagram de Roos Propiedades"
+                  className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gradient-to-tr hover:from-amber-500 hover:via-red-500 hover:to-purple-600 transition-all"
                 >
                   <Instagram className="w-5 h-5"/>
                 </a>
@@ -564,28 +660,56 @@ const App: React.FC = () => {
             </div>
           </div>
           
-          <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-            <p>&copy; 2024 Roos propiedades. Todos los derechos reservados.</p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 md:mt-0">
-              <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('aviso-legal'); }} className="hover:text-white transition-colors">Términos y Aviso Legal</a>
-              <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('privacidad'); }} className="hover:text-white transition-colors">Política de Privacidad</a>
-              <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('cookies'); }} className="hover:text-white transition-colors">Política de Cookies</a>
+          <div className="border-t border-gray-800 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+            <p>&copy; 2026 Roos propiedades. Todos los derechos reservados.</p>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 md:mt-0">
+              <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('aviso-legal'); }} className="py-1 hover:text-white transition-colors">Términos y Aviso Legal</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('privacidad'); }} className="py-1 hover:text-white transition-colors">Política de Privacidad</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('cookies'); }} className="py-1 hover:text-white transition-colors">Política de Cookies</a>
             </div>
           </div>
         </div>
       </footer>
 
-      <WhatsAppButton />
-      <CompareWidget />
+      <WhatsAppButton hideOnMobile={currentView === 'property'} />
+
+      {currentView !== 'agent-dashboard' && (
+        <Suspense fallback={null}>
+          <TelegramChatWidget
+            propertyTitle={currentView === 'property' ? selectedProperty?.title : undefined}
+            whatsappHiddenOnMobile={currentView === 'property'}
+          />
+        </Suspense>
+      )}
+
+      <Suspense fallback={null}>
+        <CompareWidget />
+      </Suspense>
+
       <CookieBanner onNavigateToCookies={() => handleNavigateLegal('cookies')} />
 
-      <ImageLightbox
-        isOpen={lightbox.isOpen}
-        images={lightbox.images}
-        initialIndex={lightbox.index}
-        title={lightbox.title}
-        onClose={() => setLightbox(prev => ({ ...prev, isOpen: false }))}
-      />
+      {showMobileBottomNav && (
+        <MobileBottomNav
+          currentView={currentView}
+          onNavigateHome={handleBackToHome}
+          onNavigateBuy={handleNavigateBuy}
+          onNavigateRent={handleNavigateRent}
+          onNavigateServices={handleNavigateServices}
+          onNavigateContact={handleNavigateContact}
+        />
+      )}
+
+      {lightbox.isOpen && (
+        <Suspense fallback={null}>
+          <ImageLightbox
+            isOpen={lightbox.isOpen}
+            images={lightbox.images}
+            initialIndex={lightbox.index}
+            title={lightbox.title}
+            onClose={() => setLightbox(prev => ({ ...prev, isOpen: false }))}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

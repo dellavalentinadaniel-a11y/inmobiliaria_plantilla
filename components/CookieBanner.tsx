@@ -33,8 +33,8 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onNavigateToCookies 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:right-auto md:max-w-md z-50 animate-fade-in font-sans">
-      <div className="bg-white/95 backdrop-blur-md rounded-2xl p-5 md:p-6 shadow-[0_10px_35px_rgba(0,0,0,0.12)] border border-gray-100 flex flex-col gap-4">
+    <div className="fixed bottom-[84px] md:bottom-4 left-3 right-3 md:right-auto md:max-w-md z-50 animate-fade-in font-sans">
+      <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-[0_10px_35px_rgba(0,0,0,0.14)] border border-gray-100 dark:border-gray-800 flex flex-col gap-3.5">
         
         {/* Header */}
         <div className="flex items-start gap-3">

@@ -5,6 +5,7 @@ import {
   ChevronRight, Eye, Settings, HelpCircle, Activity, Compass, Info, X
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { loadLeaflet } from '../utils/loadLeaflet';
 
 interface PropertyHeatMapProps {
   properties: Property[];
@@ -30,6 +31,8 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
   const [heatIntensity, setHeatIntensity] = useState<number>(0.45); // opacity
   const [showStatsPanel, setShowStatsPanel] = useState<boolean>(true);
   const [selectedZone, setSelectedZone] = useState<string | null>(null);
+  const [leafletReady, setLeafletReady] = useState<boolean>(false);
+  const [leafletError, setLeafletError] = useState<boolean>(false);
 
   const mapRef = useRef<any>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -95,8 +98,23 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
     setZoneActivities(calculatedZones);
   }, [properties]);
 
+  useEffect(() => {
+    let cancelled = false;
+    loadLeaflet()
+      .then(() => {
+        if (!cancelled) setLeafletReady(true);
+      })
+      .catch(() => {
+        if (!cancelled) setLeafletError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Leaflet Map Initialization and Layer drawing
   useEffect(() => {
+    if (!leafletReady) return;
     const L = (window as any).L;
     if (!L || !mapContainerRef.current) return;
 
@@ -255,7 +273,7 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
     return () => {
       window.removeEventListener('property-click', handlePopupClick);
     };
-  }, [properties, mapMode, heatRadius, heatIntensity, zoneActivities]);
+  }, [leafletReady, properties, mapMode, heatRadius, heatIntensity, zoneActivities]);
 
   // Fly to neighborhood cluster
   const flyToZone = (zone: ZoneActivity) => {
@@ -269,21 +287,35 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
   };
 
   return (
-    <div className="w-full bg-white rounded-xl overflow-hidden border border-gray-150 shadow-md flex flex-col lg:flex-row h-[600px] font-sans">
+    <div className="w-full bg-white rounded-xl overflow-hidden border border-gray-150 shadow-md flex flex-col lg:flex-row h-auto lg:h-[600px] font-sans">
       
       {/* Left Content Map Screen */}
-      <div className="flex-grow h-full relative min-h-[350px] lg:min-h-0">
+      <div className="flex-grow relative h-[360px] sm:h-[420px] lg:h-full">
         
         {/* Leaflet Raw Container */}
         <div ref={mapContainerRef} className="w-full h-full z-10" />
 
+        {!leafletReady && !leafletError && (
+          <div className="absolute inset-0 z-30 bg-slate-50 flex flex-col items-center justify-center gap-2 text-slate-500">
+            <div className="w-8 h-8 border-2 border-blue-900 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-semibold">Cargando mapa interactivo...</span>
+          </div>
+        )}
+
+        {leafletError && (
+          <div className="absolute inset-0 z-30 bg-slate-50 flex flex-col items-center justify-center p-4 text-center text-slate-600">
+            <p className="text-sm font-bold">No pudimos cargar el mapa</p>
+            <p className="text-xs mt-1">Verificá tu conexión e intentá nuevamente.</p>
+          </div>
+        )}
+
         {/* Dynamic Map HUD Overlays */}
         
         {/* Top-Left: Mode Toggle Switch Card */}
-        <div className="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-md p-3 rounded-xl border border-gray-150 shadow-xl max-w-[280px]">
-          <div className="flex items-center gap-2 mb-2">
+        <div className="absolute top-3 left-3 right-3 sm:right-auto z-20 bg-white/95 backdrop-blur-md p-2.5 sm:p-3 rounded-xl border border-gray-150 shadow-xl sm:max-w-[280px]">
+          <div className="hidden sm:flex items-center gap-2 mb-2">
             <div className="p-1.5 rounded-lg bg-orange-100 text-orange-600">
-              <Flame className="w-4 h-4 animate-pulse" />
+              <Flame className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-xs font-black text-slate-800 tracking-tight uppercase">Visualización de Actividad</h3>
@@ -399,10 +431,10 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
       <AnimatePresence>
         {showStatsPanel && (
           <motion.div 
-            initial={{ width: 0, opacity: 0 }}
-            animate={{ width: '100%', opacity: 1, transition: { duration: 0.3 } }}
-            exit={{ width: 0, opacity: 0 }}
-            className="w-full lg:w-[320px] shrink-0 bg-slate-950 text-white p-5 flex flex-col border-t lg:border-t-0 lg:border-l border-slate-850 h-[280px] lg:h-full select-none overflow-y-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.25 } }}
+            exit={{ opacity: 0 }}
+            className="w-full lg:w-[320px] shrink-0 bg-slate-950 text-white p-4 sm:p-5 flex flex-col border-t lg:border-t-0 lg:border-l border-slate-850 h-[260px] lg:h-full select-none overflow-y-auto"
           >
             <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-800 shrink-0">
               <div className="flex items-center gap-1.5 text-blue-400">

@@ -10,40 +10,40 @@ import { openPropertyDetail } from '../types';
 export const CompareWidget: React.FC = () => {
   const { comparedProperties, removePropertyFromCompare, clearCompared } = useCompare();
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'cards' | 'table'>('table');
+  const [activeTab, setActiveTab] = useState<'cards' | 'table'>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'cards' : 'table'
+  );
 
   if (comparedProperties.length === 0) return null;
 
   // Gather all unique features across all compared properties for the dynamic checklist matrix
-  const allUniqueFeatures = Array.from(
-    new Set(
+  const allUniqueFeatures: string[] = Array.from(
+    new Set<string>(
       comparedProperties.flatMap((p) => p.features || [])
     )
   ).filter(Boolean);
 
   return (
     <>
-      {/* Floating Button / Dock */}
+      {/* Floating Button / Dock (left side on mobile to avoid colliding with WhatsApp button) */}
       <AnimatePresence>
         {!isOpen && (
           <motion.div
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
-            className="fixed bottom-24 right-4 md:right-8 z-40"
+            className="fixed bottom-[84px] left-4 md:left-auto md:bottom-24 md:right-8 z-30"
           >
             <button
+              type="button"
               onClick={() => setIsOpen(true)}
-              className="bg-blue-900 text-white font-extrabold py-3.5 px-6 rounded-full shadow-2xl flex items-center gap-3 hover:bg-blue-850 dark:bg-blue-800 dark:hover:bg-blue-750 transition-all hover:scale-105 border border-blue-850/50 dark:border-blue-700/50"
+              className="min-h-[46px] bg-blue-900 text-white font-extrabold py-3 px-5 rounded-full shadow-2xl flex items-center gap-2.5 hover:bg-blue-800 dark:bg-blue-800 dark:hover:bg-blue-700 transition-all active:scale-95 border border-blue-800/50 text-sm"
             >
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500 text-white text-[9px] font-bold items-center justify-center">
-                  {comparedProperties.length}
-                </span>
+              <span className="inline-flex rounded-full h-5 w-5 bg-red-500 text-white text-[11px] font-bold items-center justify-center tabular-nums">
+                {comparedProperties.length}
               </span>
               Comparar ({comparedProperties.length})
-              <ArrowRight className="w-4 h-4 ml-0.5" />
+              <ArrowRight className="w-4 h-4" />
             </button>
           </motion.div>
         )}

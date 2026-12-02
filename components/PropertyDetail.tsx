@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import { getProperties } from '../services/dataService';
 import { PropertyCard } from './PropertyCard';
-import { Visualizer3D } from './Visualizer3D';
 
 interface PropertyDetailProps {
   property: Property;
@@ -116,71 +115,84 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
   return (
     <div className="animate-fade-in pb-28 lg:pb-20">
-      {/* Breadcrumb / Back */}
-      <div className="bg-gray-100 py-4">
-        <div className="container mx-auto px-4">
-          <button onClick={onBack} className="flex items-center text-gray-600 hover:text-blue-900 font-medium transition-colors">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Volver a la búsqueda
-          </button>
+      {/* Contextual Integrated Back & Breadcrumb */}
+      <div className="container mx-auto px-4 pt-2 md:pt-3 pb-1 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-full bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 text-gray-700 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-400 hover:border-blue-900/30 dark:hover:border-blue-400/40 shadow-sm text-xs sm:text-sm font-bold transition-all active:scale-95"
+        >
+          <ArrowLeft className="w-4 h-4 shrink-0" />
+          <span>Volver atrás</span>
+        </button>
+
+        <div className="hidden sm:flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 font-medium truncate max-w-md">
+          <span>{property.operation === 'Sale' ? 'Venta' : 'Alquiler'}</span>
+          <span>/</span>
+          <span className="truncate text-gray-800 dark:text-gray-200 font-semibold">{property.title}</span>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="container mx-auto px-4 mt-8">
+      <div className="container mx-auto px-4 mt-4 md:mt-6">
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Left Column: Images & Details */}
           <div className="lg:w-2/3">
             
             {/* Gallery Component */}
-            <div className="mb-8 select-none">
+            <div className="mb-6 md:mb-8 select-none">
               {/* Main Image Stage */}
               <div 
-                className="relative rounded-2xl overflow-hidden shadow-xl h-[420px] md:h-[550px] bg-slate-950 group flex flex-col justify-between border border-gray-200 dark:border-gray-800"
+                className="relative rounded-2xl overflow-hidden shadow-xl h-[280px] sm:h-[420px] md:h-[540px] bg-slate-950 group flex flex-col justify-between border border-gray-200 dark:border-gray-800"
                 title="Haga clic para ampliar imagen"
               >
                 {/* Background Layer: Blurred image for visual depth and padding-fill */}
                 <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
                   <img 
-                    src={galleryImages[currentImageIndex] || 'https://via.placeholder.com/800x600'} 
-                    alt="Background blur" 
+                    src={galleryImages[currentImageIndex]} 
+                    alt="" 
+                    aria-hidden="true"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover blur-2xl opacity-30 scale-105"
                   />
                 </div>
 
                 {/* Top Action Bar (Inside the Stage) */}
-                <div className="relative z-10 w-full p-4 flex justify-between items-center bg-gradient-to-b from-black/60 via-black/30 to-transparent">
+                <div className="relative z-10 w-full p-3 sm:p-4 flex justify-between items-center bg-gradient-to-b from-black/65 via-black/30 to-transparent">
                   <div className="flex gap-2">
-                    <span className="bg-red-600 text-white font-bold py-1 px-3 rounded text-xs uppercase shadow-sm">
+                    <span className="bg-red-600 text-white font-bold py-1.5 px-3 rounded-lg text-xs uppercase shadow-sm">
                       {property.operation === 'Sale' ? 'En Venta' : 'En Alquiler'}
                     </span>
                     {autoEnhance && (
-                      <span className="bg-blue-600 text-white font-bold py-1 px-2.5 rounded text-xs uppercase flex items-center gap-1 shadow-sm animate-pulse">
+                      <span className="bg-blue-600 text-white font-bold py-1.5 px-2.5 rounded-lg text-xs uppercase flex items-center gap-1 shadow-sm">
                         <Sparkles className="w-3.5 h-3.5" /> HD
                       </span>
                     )}
                   </div>
 
-                  <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
+                  <div className="flex gap-1.5 sm:gap-2" onClick={(e) => e.stopPropagation()}>
                     {/* Auto-Enhance Switch */}
                     <button
+                      type="button"
                       onClick={() => setAutoEnhance(!autoEnhance)}
-                      className={`py-1.5 px-3 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 backdrop-blur-md shadow border ${
+                      className={`min-h-[40px] min-w-[40px] py-1.5 px-2.5 sm:px-3 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 backdrop-blur-md shadow border ${
                         autoEnhance 
                           ? 'bg-blue-650/90 text-white border-blue-500' 
-                          : 'bg-black/40 text-gray-300 border-white/10 hover:bg-black/60 hover:text-white'
+                          : 'bg-black/45 text-gray-200 border-white/15 hover:bg-black/65 hover:text-white'
                       }`}
                       title="Auto-Mejorar iluminación y nitidez"
                     >
-                      <Sparkles className={`w-3.5 h-3.5 ${autoEnhance ? 'animate-bounce text-yellow-300' : ''}`} />
+                      <Sparkles className={`w-3.5 h-3.5 ${autoEnhance ? 'text-yellow-300' : ''}`} />
                       <span className="hidden sm:inline">Auto-Mejora</span>
                     </button>
 
                     {/* Image Aspect ratio Fit / Cover */}
                     <button
+                      type="button"
                       onClick={() => setImageFit(imageFit === 'contain' ? 'cover' : 'contain')}
-                      className="py-1.5 px-3 bg-black/40 hover:bg-black/60 text-gray-300 hover:text-white rounded-full text-xs font-bold transition-all flex items-center gap-1.5 backdrop-blur-md border border-white/10 shadow"
+                      className="min-h-[40px] min-w-[40px] py-1.5 px-2.5 sm:px-3 bg-black/45 hover:bg-black/65 text-gray-200 hover:text-white rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 backdrop-blur-md border border-white/15 shadow"
                       title={imageFit === 'contain' ? 'Expandir imagen (Rellenar)' : 'Ajustar imagen (Proporción original)'}
                     >
                       {imageFit === 'contain' ? <Expand className="w-3.5 h-3.5" /> : <Shrink className="w-3.5 h-3.5" />}
@@ -189,9 +201,11 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
                     {/* Expand Button */}
                     <button
+                      type="button"
                       onClick={handleMainImageClick}
-                      className="bg-black/40 hover:bg-black/65 text-white p-2 rounded-full backdrop-blur-md border border-white/10 transition-all transform hover:scale-110 flex items-center justify-center shadow"
+                      className="min-h-[40px] min-w-[40px] bg-black/45 hover:bg-black/65 text-white p-2 rounded-full backdrop-blur-md border border-white/15 transition-all flex items-center justify-center shadow"
                       title="Pantalla Completa / Visor"
+                      aria-label="Abrir galería en pantalla completa"
                     >
                       <Maximize2 className="w-4 h-4 text-gray-150" />
                     </button>
@@ -201,13 +215,15 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                 {/* Main Interactive Stage Area */}
                 <div 
                   onClick={handleMainImageClick}
-                  className="flex-grow w-full relative flex items-center justify-center overflow-hidden cursor-zoom-in px-4 py-2"
+                  className="flex-grow w-full relative flex items-center justify-center overflow-hidden cursor-zoom-in px-2 sm:px-4 py-1"
                 >
                   <AnimatePresence mode="wait">
                     <motion.img 
                       key={currentImageIndex}
-                      src={galleryImages[currentImageIndex] || 'https://via.placeholder.com/800x600'} 
-                      alt={`${property.title} - View ${currentImageIndex + 1}`} 
+                      src={galleryImages[currentImageIndex]} 
+                      alt={`${property.title} - Vista ${currentImageIndex + 1}`}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
                       className={`max-w-full max-h-full rounded-lg transition-all duration-300 shadow-md ${
                         imageFit === 'cover' ? 'w-full h-full object-cover' : 'object-contain'
                       }`}
@@ -220,23 +236,27 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                       initial={{ opacity: 0, scale: 0.98 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.25 }}
+                      transition={{ duration: 0.2 }}
                     />
                   </AnimatePresence>
 
-                  {/* Navigation Arrows */}
+                  {/* Navigation Arrows (always accessible on touch mobile, hover reveal on desktop) */}
                   {galleryImages.length > 1 && (
                     <>
                       <button 
+                        type="button"
                         onClick={(e) => { e.stopPropagation(); prevImage(); }}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-white text-white hover:text-black p-2.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform hover:scale-105 z-10 border border-white/10"
+                        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/55 hover:bg-white text-white hover:text-black rounded-full shadow-lg opacity-85 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200 z-10 border border-white/15 active:scale-90"
+                        aria-label="Imagen anterior"
                       >
                         <ChevronLeft className="w-5 h-5" />
                       </button>
                       
                       <button 
+                        type="button"
                         onClick={(e) => { e.stopPropagation(); nextImage(); }}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-white text-white hover:text-black p-2.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform hover:scale-105 z-10 border border-white/10"
+                        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/55 hover:bg-white text-white hover:text-black rounded-full shadow-lg opacity-85 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200 z-10 border border-white/15 active:scale-90"
+                        aria-label="Imagen siguiente"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </button>
@@ -244,12 +264,15 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                   )}
                 </div>
 
-                {/* Bottom Overlay Info (Image Counter & Zoom Instructions) */}
-                <div className="relative z-10 w-full p-4 flex justify-between items-end bg-gradient-to-t from-black/60 to-transparent pointer-events-none">
-                  <p className="text-[10px] text-gray-300 font-medium">
+                {/* Bottom Overlay Info */}
+                <div className="relative z-10 w-full p-3 sm:p-4 flex justify-between items-end bg-gradient-to-t from-black/65 to-transparent pointer-events-none">
+                  <p className="text-[11px] text-gray-200 font-medium hidden sm:block">
                     Clic para abrir visor interactivo (Soporta zoom y pantalla completa)
                   </p>
-                  <div className="bg-black/55 text-white px-3 py-1 rounded-full text-xs font-bold border border-white/5">
+                  <p className="text-[11px] text-gray-200 font-medium sm:hidden">
+                    Tocá la foto para ampliar
+                  </p>
+                  <div className="bg-black/60 text-white px-3 py-1 rounded-full text-xs font-bold border border-white/10 tabular-nums">
                     {currentImageIndex + 1} / {galleryImages.length}
                   </div>
                 </div>
@@ -257,18 +280,19 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
               {/* Thumbnails */}
               {galleryImages.length > 1 && (
-                <div className="flex gap-3 mt-4 overflow-x-auto pb-2 scrollbar-hide snap-x">
+                <div className="flex gap-2.5 mt-3 overflow-x-auto pb-2 scrollbar-hide snap-x">
                   {galleryImages.map((img, idx) => (
                     <button
+                      type="button"
                       key={idx}
                       onClick={() => selectImage(idx)}
-                      className={`relative flex-shrink-0 w-24 h-24 rounded-xl overflow-hidden border-2 transition-all duration-250 snap-center shadow-sm ${
+                      className={`relative flex-shrink-0 w-18 h-18 sm:w-22 sm:h-22 rounded-xl overflow-hidden border-2 transition-all duration-200 snap-center shadow-sm ${
                         currentImageIndex === idx 
                           ? 'border-blue-900 ring-2 ring-blue-900/30 scale-[0.98]' 
-                          : 'border-transparent opacity-60 hover:opacity-100 hover:scale-[1.02]'
+                          : 'border-transparent opacity-60 hover:opacity-100'
                       }`}
                     >
-                      <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                      <img src={img} alt={`Miniatura ${idx + 1}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-16 h-16 sm:w-20 sm:h-20 object-cover" />
                     </button>
                   ))}
                 </div>
@@ -347,11 +371,6 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                 <span className="font-semibold text-xl">{property.sqft}</span>
                 <span className="ml-1 text-gray-500">m² Totales</span>
               </div>
-            </div>
-
-            {/* Interactive 3D Floor Plan & Virtual 360 Tour section */}
-            <div className="mb-10">
-              <Visualizer3D property={property} />
             </div>
 
             <div className="mb-10">
@@ -552,20 +571,27 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
         </div>
       )}
       {/* Sticky Bottom Actions Bar (On Mobiles Only - hidden on LG) */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-100 p-3.5 flex justify-between items-center shadow-[0_-8px_30px_rgba(0,0,0,0.08)] px-5">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 py-3 px-4 pb-safe flex justify-between items-center shadow-[0_-8px_30px_rgba(0,0,0,0.08)]">
         <div className="flex flex-col">
-          <span className="text-[9px] text-gray-400 font-bold uppercase leading-none">Precio</span>
-          <span className="text-xl font-extrabold text-blue-900 leading-tight mt-0.5">
+          <span className="text-[10px] text-gray-500 dark:text-gray-400 font-bold uppercase leading-none">Precio</span>
+          <span className="text-lg sm:text-xl font-extrabold text-blue-900 dark:text-blue-400 leading-tight mt-0.5 tabular-nums">
             $ {property.price.toLocaleString('es-AR')}
           </span>
         </div>
         
         <div className="flex gap-2">
           <a
+            href={`tel:${property.agent.phone}`}
+            className="min-h-[44px] min-w-[44px] border border-blue-900 dark:border-blue-400 text-blue-900 dark:text-blue-400 font-bold px-3.5 py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95"
+            aria-label="Llamar al agente"
+          >
+            <Phone className="w-4 h-4" />
+          </a>
+          <a
             href={`https://wa.me/${property.agent.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola ' + property.agent.name + ', quisiera realizar una consulta por la propiedad: ' + property.title)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-green-600 hover:bg-green-500 active:scale-95 text-white font-bold px-6 py-3 rounded-xl text-xs flex items-center gap-2 shadow-md transition-all uppercase tracking-wider"
+            className="min-h-[44px] bg-green-600 hover:bg-green-500 active:scale-95 text-white font-bold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-md transition-all uppercase tracking-wider"
           >
             <MessageCircle className="w-4 h-4 fill-current" />
             Contactar
