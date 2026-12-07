@@ -12,6 +12,8 @@ export interface Property {
   type: 'House' | 'Apartment' | 'Condo' | 'Land';
   operation: 'Sale' | 'Rent';
   location: string;
+  /** Dirección de la propiedad (calle y número o referencia). */
+  address?: string;
   coordinates: {
     lat: number;
     lng: number;

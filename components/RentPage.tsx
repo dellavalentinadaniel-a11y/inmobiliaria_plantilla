@@ -2,16 +2,19 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { PropertyCard } from './PropertyCard';
 import { getProperties } from '../services/dataService';
-import { Property } from '../types';
+import { Property, FilterState } from '../types';
+import { filterProperties, fromFilterState, getLocationSuggestions } from '../utils/search';
 import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon, Building2, Key } from 'lucide-react';
 import { Pagination } from './Pagination';
 import { PropertyHeatMap } from './PropertyHeatMap';
 
 interface RentPageProps {
   onPropertyClick: (property: Property) => void;
+  /** Filtros que llegan desde el buscador de la portada. */
+  initialFilters?: Partial<FilterState> | null;
 }
 
-export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
+export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick, initialFilters }) => {
   const [allProperties, setAllProperties] = useState<Property[]>([]);
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
@@ -28,7 +31,18 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
         const data = await getProperties();
         const rentProps = data.filter(p => p.operation === 'Rent' && p.status === 'available');
         setAllProperties(rentProps);
-        setProperties(rentProps);
+        if (initialFilters) {
+          const search = fromFilterState(initialFilters);
+          setLocation(initialFilters.useGeolocation ? '' : initialFilters.location || '');
+          setType(initialFilters.type || '');
+          setMaxPrice(search.maxPrice ? String(search.maxPrice) : '');
+          setMinPrice(search.minPrice ? String(search.minPrice) : '');
+          setBeds(search.minBeds ? String(search.minBeds) : '');
+          setGeo(search.geo ? { ...search.geo, label: (initialFilters.location || '').replace(/^Cerca de /, '') } : null);
+          setProperties(filterProperties(rentProps, search));
+        } else {
+          setProperties(rentProps);
+        }
       } finally {
         setLoading(false);
       }
@@ -42,6 +56,8 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
   const [location, setLocation] = useState('');
   const [type, setType] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
+  const [minPrice, setMinPrice] = useState('');
+  const [geo, setGeo] = useState<{ lat: number; lng: number; radiusKm: number; label: string } | null>(null);
   
   // Advanced filters
   const [beds, setBeds] = useState('');
@@ -51,64 +67,41 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const handleFilter = () => {
-    let result = allProperties;
-
-    // Basic Filters
-    if (location.trim()) {
-      const loc = location.toLowerCase();
-      result = result.filter(p => 
-        p.location.toLowerCase().includes(loc) || 
-        p.title.toLowerCase().includes(loc)
-      );
-    }
-
-    if (type) {
-      result = result.filter(p => p.type === type);
-    }
-
-    if (maxPrice) {
-      const price = parseInt(maxPrice);
-      if (!isNaN(price)) {
-        result = result.filter(p => p.price <= price);
-      }
-    }
-
-    // Advanced Filters
-    if (beds) {
-      const minBeds = parseInt(beds);
-      if (!isNaN(minBeds)) {
-        result = result.filter(p => p.beds >= minBeds);
-      }
-    }
-
-    if (baths) {
-      const minBaths = parseInt(baths);
-      if (!isNaN(minBaths)) {
-        result = result.filter(p => p.baths >= minBaths);
-      }
-    }
-
-    if (minSqft) {
-      const sqft = parseInt(minSqft);
-      if (!isNaN(sqft)) {
-        result = result.filter(p => p.sqft >= sqft);
-      }
-    }
-
-    setProperties(result);
+    setProperties(
+      filterProperties(allProperties, {
+        location,
+        type,
+        minPrice: parseInt(minPrice) || undefined,
+        maxPrice: parseInt(maxPrice) || undefined,
+        minBeds: parseInt(beds) || undefined,
+        minBaths: parseInt(baths) || undefined,
+        minSqft: parseInt(minSqft) || undefined,
+        geo,
+      })
+    );
   };
+
+  // Al escribir una ubicación nueva se deja de buscar "cerca de".
+  const handleLocationChange = (value: string) => {
+    setLocation(value);
+    if (geo) setGeo(null);
+  };
+
+  const locationSuggestions = getLocationSuggestions(allProperties);
 
   const clearFilters = () => {
     setLocation('');
     setType('');
     setMaxPrice('');
+    setMinPrice('');
+    setGeo(null);
     setBeds('');
     setBaths('');
     setMinSqft('');
     setProperties(allProperties);
   };
 
-  const hasActiveFilters = location || type || maxPrice || beds || baths || minSqft;
+  const hasActiveFilters = location || type || maxPrice || minPrice || beds || baths || minSqft || geo;
 
   return (
     <div className="min-h-screen bg-gray-50 animate-fade-in flex flex-col dark:bg-gray-950">
@@ -142,6 +135,10 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
         </div>
       </div>
 
+      <datalist id="rent-locations">
+        {locationSuggestions.map((loc) => <option key={loc} value={loc} />)}
+      </datalist>
+
       {/* Filter Bar */}
       <div className="container mx-auto px-4 -mt-8 md:-mt-12 mb-8 z-20 relative font-sans">
         {/* DESKTOP FILTER BAR (Hidden on mobile) */}
@@ -157,7 +154,9 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
                   placeholder="Barrio o Ciudad" 
                   className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm dark:bg-gray-950 dark:border-gray-700"
                   value={location}
-                  onChange={(e) => setLocation(e.target.value)}
+                  onChange={(e) => handleLocationChange(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleFilter()}
+                  list="rent-locations"
                 />
               </div>
             </div>
@@ -178,10 +177,10 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
             </div>
 
             <div className="w-full">
-              <label className="block text-xs font-bold text-gray-500 uppercase mb-1 dark:text-gray-400">Precio Máx (ARS)</label>
+              <label className="block text-xs font-bold text-gray-500 uppercase mb-1 dark:text-gray-400">Precio Máx. mensual (ARS)</label>
               <input 
                 type="number" 
-                placeholder="Ej: 500000" 
+                placeholder="Ej: 900000" 
                 className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm dark:bg-gray-950 dark:border-gray-700"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
@@ -352,7 +351,9 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
                         placeholder="Barrio, Ciudad o Provincia" 
                         className="w-full min-h-[46px] pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-base dark:bg-gray-950 dark:border-gray-700"
                         value={location}
-                        onChange={(e) => setLocation(e.target.value)}
+                        onChange={(e) => handleLocationChange(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleFilter()}
+                  list="rent-locations"
                       />
                     </div>
                   </div>
@@ -375,11 +376,11 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
 
                   {/* Price input */}
                   <div>
-                    <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5 dark:text-gray-400">Precio Máximo (ARS)</label>
+                    <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5 dark:text-gray-400">Precio Máx. mensual (ARS)</label>
                     <input 
                       type="number" 
                       inputMode="numeric"
-                      placeholder="Ej: 500000" 
+                      placeholder="Ej: 900000" 
                       className="w-full min-h-[46px] px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-900 focus:outline-none text-base dark:bg-gray-950 dark:border-gray-700"
                       value={maxPrice}
                       onChange={(e) => setMaxPrice(e.target.value)}
@@ -465,6 +466,20 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
           <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
             {properties.length} {properties.length === 1 ? 'Propiedad en alquiler' : 'Propiedades en alquiler'}
           </h2>
+          {geo && (
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-blue-900 bg-blue-50 border border-blue-100 rounded-full pl-3 pr-1 py-1 dark:text-accent-400 dark:bg-blue-950/50 dark:border-blue-900">
+              <MapPin className="w-4 h-4" />
+              A menos de {geo.radiusKm} km de {geo.label}
+              <button
+                type="button"
+                onClick={() => { setGeo(null); setProperties(filterProperties(allProperties, { location, type, minPrice: parseInt(minPrice) || undefined, maxPrice: parseInt(maxPrice) || undefined, minBeds: parseInt(beds) || undefined, minBaths: parseInt(baths) || undefined, minSqft: parseInt(minSqft) || undefined })); }}
+                className="p-1 rounded-full hover:bg-blue-100 dark:hover:bg-blue-900"
+                aria-label="Quitar búsqueda por cercanía"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </span>
+          )}
           
           <div className="flex bg-white p-1 rounded-lg border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
             <button 

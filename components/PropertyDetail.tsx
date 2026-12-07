@@ -88,6 +88,13 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
   };
 
   const shareUrl = `${window.location.origin}/?property=${property.id}`;
+
+  // Enlaces de Google Maps a partir de las coordenadas de la propiedad.
+  const coords = property.coordinates ? `${property.coordinates.lat},${property.coordinates.lng}` : '';
+  const mapsQuery = coords || `${property.location}, Neuquén`;
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapsQuery)}`;
+  const mapsEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapsQuery)}&z=15&output=embed`;
   const shareText = `Mira esta propiedad en ${BRAND.name}: ${property.title}`;
   
   const shareLinks = {
@@ -309,12 +316,12 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-gray-50/50 p-3.5 rounded-xl border border-gray-150 text-gray-600 text-sm md:text-base dark:bg-gray-950/50 dark:text-gray-300 dark:border-gray-800">
                 <div className="flex items-center gap-2 font-medium text-gray-800 dark:text-gray-100">
                   <MapPin className="w-5 h-5 text-blue-800 dark:text-accent-400 shrink-0 animate-bounce" />
-                  <span>{property.location}</span>
+                  <span>{property.address ? `${property.address}, ` : ''}{property.location}</span>
                 </div>
                 
                 <div className="flex items-center gap-2 sm:border-l sm:border-gray-350 sm:pl-3">
                   <a 
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(property.location)}`} 
+                    href={mapsUrl} 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-950 rounded-lg transition-all border border-emerald-250/60 active:scale-95 shadow-sm"
@@ -379,7 +386,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               <p className="text-gray-700 leading-relaxed whitespace-pre-line text-lg dark:text-gray-200">
                 {property.description}
                 <br /><br />
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                {`La propiedad se ubica en ${property.location}${property.address ? ` (${property.address})` : ''} y cuenta con ${property.sqft} m²${property.beds > 0 ? `, ${property.beds} ${property.beds === 1 ? 'dormitorio' : 'dormitorios'}` : ''}${property.baths > 0 ? ` y ${property.baths} ${property.baths === 1 ? 'baño' : 'baños'}` : ''}. Coordiná una visita con nuestro equipo para conocerla y recibir asesoramiento personalizado.`}
               </p>
             </div>
 
@@ -393,6 +400,46 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                   </div>
                 ))}
               </div>
+            </div>
+
+            {/* Ubicación en Google Maps */}
+            <div className="mb-10">
+              <h2 className="text-2xl font-bold text-gray-900 mb-2 dark:text-white">Ubicación</h2>
+              <p className="text-gray-600 dark:text-gray-300 mb-4 flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-blue-800 dark:text-accent-400 shrink-0" />
+                {property.address ? `${property.address}, ` : ''}{property.location}, Neuquén
+              </p>
+              <div className="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm h-[320px] bg-gray-100 dark:bg-gray-900">
+                <iframe
+                  title={`Mapa de ${property.title}`}
+                  src={mapsEmbedUrl}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+              <div className="flex flex-wrap gap-3 mt-4">
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold text-white bg-blue-900 hover:bg-blue-800 transition-colors"
+                >
+                  <MapPin className="w-4 h-4" /> Abrir en Google Maps
+                </a>
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-100 transition-colors dark:text-accent-400 dark:bg-blue-950/50 dark:border-blue-900 dark:hover:bg-blue-950"
+                >
+                  Cómo llegar
+                </a>
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">La ubicación es aproximada. La dirección exacta se informa al coordinar la visita.</p>
             </div>
           </div>
 

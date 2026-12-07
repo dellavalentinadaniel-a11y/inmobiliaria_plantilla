@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Search, MapPin, ChevronLeft, ChevronRight, SlidersHorizontal, ChevronDown, ChevronUp } from 'lucide-react';
 import { FilterState } from '../types';
+import { NEUQUEN_PLACES, getLocationSuggestions } from '../utils/search';
+import { getProperties } from '../services/dataService';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface HeroProps {
@@ -30,14 +32,7 @@ const CAROUSEL_SLIDES = [
   }
 ];
 
-const GEOPRESETS = [
-  { name: 'Sede Central (Neuquén)', lat: -38.95156, lng: -68.05888 },
-  { name: 'Área Centro (Neuquén)', lat: -38.95116, lng: -68.05948 },
-  { name: 'Palermo Hollywood (CABA)', lat: -34.586200, lng: -58.432600 },
-  { name: 'Nordelta (Tigre)', lat: -34.422300, lng: -58.628800 },
-  { name: 'Cipolletti (Río Negro)', lat: -38.937748, lng: -67.994461 },
-  { name: 'Plottier (Neuquén)', lat: -38.9482, lng: -68.2299 }
-];
+const GEOPRESETS = NEUQUEN_PLACES;
 
 export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
   const [activeTab, setActiveTab] = useState<'Sale' | 'Rent'>('Sale');
@@ -54,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
   const [geoLat, setGeoLat] = useState<number>(-38.95156);
   const [geoLng, setGeoLng] = useState<number>(-68.05888);
   const [geoRadius, setGeoRadius] = useState<number>(10);
-  const [selectedGeoName, setSelectedGeoName] = useState<string>('Sede Central (Neuquén)');
+  const [selectedGeoName, setSelectedGeoName] = useState<string>(NEUQUEN_PLACES[0].name);
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoStatusMsg, setGeoStatusMsg] = useState('');
 
@@ -90,6 +85,12 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
       setCurrentSlide((prev) => (prev + 1) % CAROUSEL_SLIDES.length);
     }, 6500);
     return () => clearInterval(interval);
+  }, []);
+
+  // Barrios y ciudades del catálogo para sugerir mientras se escribe.
+  const [locationOptions, setLocationOptions] = useState<string[]>([]);
+  useEffect(() => {
+    getProperties().then((data) => setLocationOptions(getLocationSuggestions(data)));
   }, []);
 
   const handleSearch = () => {
@@ -178,7 +179,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                 id="search-tab-sale"
                 type="button"
                 className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Sale' ? 'text-blue-800 dark:text-accent-400 border-b-2 border-accent-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
-                onClick={() => setActiveTab('Sale')}
+                onClick={() => { setActiveTab('Sale'); setMinPrice(''); setMaxPrice(''); }}
               >
                 Comprar
               </button>
@@ -186,7 +187,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                 id="search-tab-rent"
                 type="button"
                 className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Rent' ? 'text-blue-800 dark:text-accent-400 border-b-2 border-accent-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
-                onClick={() => setActiveTab('Rent')}
+                onClick={() => { setActiveTab('Rent'); setMinPrice(''); setMaxPrice(''); }}
               >
                 Alquilar
               </button>
@@ -269,11 +270,17 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                   <input 
                     id="hero-search-location"
                     type="text" 
-                    placeholder="Barrio, Ciudad o Provincia" 
+                    placeholder="Barrio o ciudad (ej: Plottier, Alta Barda)" 
                     className="w-full min-h-[46px] pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-accent-100 focus:border-accent-300 focus:outline-none transition-all font-medium text-base md:text-sm dark:text-white"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                    list="hero-locations"
+                    autoComplete="off"
                   />
+                  <datalist id="hero-locations">
+                    {locationOptions.map((loc) => <option key={loc} value={loc} />)}
+                  </datalist>
                 </div>
               )}
               
@@ -334,19 +341,18 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                     <option value="" className="dark:bg-gray-900">Precio Mínimo</option>
                     {activeTab === 'Sale' ? (
                       <>
-                        <option value="50000000" className="dark:bg-gray-900">$50.000.000</option>
-                        <option value="100000000" className="dark:bg-gray-900">$100.000.000</option>
-                        <option value="150000000" className="dark:bg-gray-900">$150.000.000</option>
-                        <option value="200000000" className="dark:bg-gray-900">$200.000.000</option>
-                        <option value="300000000" className="dark:bg-gray-900">$300.000.000</option>
+                        <option value="50000" className="dark:bg-gray-900">US$ 50.000</option>
+                        <option value="100000" className="dark:bg-gray-900">US$ 100.000</option>
+                        <option value="150000" className="dark:bg-gray-900">US$ 150.000</option>
+                        <option value="200000" className="dark:bg-gray-900">US$ 200.000</option>
+                        <option value="300000" className="dark:bg-gray-900">US$ 300.000</option>
                       </>
                     ) : (
                       <>
-                        <option value="100000" className="dark:bg-gray-900">$100.000</option>
-                        <option value="300000" className="dark:bg-gray-900">$300.000</option>
-                        <option value="500000" className="dark:bg-gray-900">$500.000</option>
-                        <option value="800000" className="dark:bg-gray-900">$800.000</option>
-                        <option value="1200000" className="dark:bg-gray-900">$1.200.000</option>
+                        <option value="500000" className="dark:bg-gray-900">$ 500.000</option>
+                        <option value="800000" className="dark:bg-gray-900">$ 800.000</option>
+                        <option value="1000000" className="dark:bg-gray-900">$ 1.000.000</option>
+                        <option value="1500000" className="dark:bg-gray-900">$ 1.500.000</option>
                       </>
                     )}
                   </select>
@@ -362,20 +368,18 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                     <option value="" className="dark:bg-gray-900">Precio Máximo</option>
                     {activeTab === 'Sale' ? (
                       <>
-                        <option value="100000000" className="dark:bg-gray-900">$100.000.000</option>
-                        <option value="150000000" className="dark:bg-gray-900">$150.000.000</option>
-                        <option value="200000000" className="dark:bg-gray-900">$200.000.000</option>
-                        <option value="300000000" className="dark:bg-gray-900">$300.000.000</option>
-                        <option value="500000000" className="dark:bg-gray-900">$500.000.000</option>
-                        <option value="1000000000" className="dark:bg-gray-900">+$1.000.000.000</option>
+                        <option value="100000" className="dark:bg-gray-900">US$ 100.000</option>
+                        <option value="150000" className="dark:bg-gray-900">US$ 150.000</option>
+                        <option value="200000" className="dark:bg-gray-900">US$ 200.000</option>
+                        <option value="300000" className="dark:bg-gray-900">US$ 300.000</option>
+                        <option value="500000" className="dark:bg-gray-900">US$ 500.000</option>
                       </>
                     ) : (
                       <>
-                        <option value="300000" className="dark:bg-gray-900">$300.000</option>
-                        <option value="500000" className="dark:bg-gray-900">$500.000</option>
-                        <option value="800000" className="dark:bg-gray-900">$800.000</option>
-                        <option value="1200000" className="dark:bg-gray-900">$1.200.000</option>
-                        <option value="2000000" className="dark:bg-gray-900">+$2.000.000</option>
+                        <option value="800000" className="dark:bg-gray-900">$ 800.000</option>
+                        <option value="1000000" className="dark:bg-gray-900">$ 1.000.000</option>
+                        <option value="1500000" className="dark:bg-gray-900">$ 1.500.000</option>
+                        <option value="2000000" className="dark:bg-gray-900">$ 2.000.000</option>
                       </>
                     )}
                   </select>

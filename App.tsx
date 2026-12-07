@@ -13,6 +13,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { Logo } from './components/Logo';
 import { getProperties, getBlogPosts } from './services/dataService';
 import { Property, FilterState, BlogPost } from './types';
+import { filterProperties, fromFilterState } from './utils/search';
 import { MapPin, ArrowRight, Instagram, Facebook, Globe, Calendar, User as UserIcon } from 'lucide-react';
 import { initFirebase, auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -49,18 +50,6 @@ const PageLoader: React.FC = () => (
     </p>
   </div>
 );
-
-const getDistanceInKm = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
-  const R = 6371; // Radius of the Earth in km
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = 
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-    Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c; // Distance in km
-};
 
 const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<ViewName>('home');
@@ -163,6 +152,8 @@ const App: React.FC = () => {
   }, []);
   const [allProperties, setAllProperties] = useState<Property[]>([]);
   const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
+  // Filtros del buscador de la portada, que se aplican en Comprar o Alquilar.
+  const [searchFilters, setSearchFilters] = useState<Partial<FilterState> | null>(null);
   const [activeQuickFilter, setActiveQuickFilter] = useState<'all' | 'Sale' | 'Rent'>('all');
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
@@ -220,10 +211,12 @@ const App: React.FC = () => {
   };
 
   const handleNavigateBuy = () => {
+    setSearchFilters(null);
     navigateTo('buy');
   };
 
   const handleNavigateRent = () => {
+    setSearchFilters(null);
     navigateTo('rent');
   };
 
@@ -255,40 +248,14 @@ const App: React.FC = () => {
     navigateTo('agent-dashboard');
   };
 
+  // Buscador de la portada: abre el catálogo completo de venta o alquiler con los filtros aplicados.
+  const handleHeroSearch = (filters: Partial<FilterState>) => {
+    setSearchFilters({ ...filters });
+    navigateTo(filters.operation === 'Rent' ? 'rent' : 'buy');
+  };
+
   const handleSearch = (filters: Partial<FilterState>) => {
-    let result = allProperties;
-
-    if (filters.operation) {
-      result = result.filter(p => p.operation === filters.operation);
-    }
-    
-    if (filters.useGeolocation && filters.geoLat !== undefined && filters.geoLng !== undefined && filters.geoRadius !== undefined) {
-      const { geoLat, geoLng, geoRadius } = filters;
-      result = result.filter(p => {
-        if (!p.coordinates) return false;
-        const distance = getDistanceInKm(geoLat, geoLng, p.coordinates.lat, p.coordinates.lng);
-        return distance <= geoRadius;
-      });
-    } else if (filters.location && filters.location.trim() !== '') {
-      const loc = filters.location.toLowerCase();
-      result = result.filter(p => p.location.toLowerCase().includes(loc) || p.title.toLowerCase().includes(loc));
-    }
-
-    if (filters.type && filters.type !== '') {
-      result = result.filter(p => p.type === filters.type);
-    }
-
-    if (filters.minPrice !== undefined && filters.minPrice > 0) {
-      result = result.filter(p => p.price >= filters.minPrice!);
-    }
-
-    if (filters.maxPrice !== undefined && filters.maxPrice < 9999999999) {
-      result = result.filter(p => p.price <= filters.maxPrice!);
-    }
-
-    if (filters.minBeds !== undefined && filters.minBeds > 0) {
-      result = result.filter(p => p.beds >= filters.minBeds!);
-    }
+    const result = filterProperties(allProperties, fromFilterState(filters));
 
     if (filters.operation === 'Sale' || filters.operation === 'Rent') {
       setActiveQuickFilter(filters.operation);
@@ -333,7 +300,7 @@ const App: React.FC = () => {
       <main className="flex-grow">
         {currentView === 'home' && (
           <>
-            <Hero onSearch={handleSearch} />
+            <Hero onSearch={handleHeroSearch} />
             
             <Services />
 
@@ -566,11 +533,11 @@ const App: React.FC = () => {
             )}
 
             {currentView === 'buy' && (
-              <BuyPage onPropertyClick={handlePropertyClick} />
+              <BuyPage key={JSON.stringify(searchFilters)} onPropertyClick={handlePropertyClick} initialFilters={searchFilters} />
             )}
 
             {currentView === 'rent' && (
-              <RentPage onPropertyClick={handlePropertyClick} />
+              <RentPage key={JSON.stringify(searchFilters)} onPropertyClick={handlePropertyClick} initialFilters={searchFilters} />
             )}
 
             {currentView === 'about' && (
