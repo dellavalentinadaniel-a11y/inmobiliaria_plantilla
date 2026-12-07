@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, ArrowRight, MessageSquare, ShieldCheck, Home, Key } from 'lucide-react';
+import { BRAND, mapsSearchUrl } from '../config/brand';
 
 export const ContactPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'buscar' | 'ofrecer'>('buscar');
@@ -369,8 +370,8 @@ export const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Línea Telefónica</h4>
-                    <a href="tel:+542994431206" className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
-                      +54 299 443-1206
+                    <a href={`tel:${BRAND.phone.href}`} className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
+                      {BRAND.phone.display}
                     </a>
                     <span className="text-xs text-gray-450">Atención técnica y comercial</span>
                   </div>
@@ -383,10 +384,10 @@ export const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Correo Electrónico</h4>
-                    <a href="mailto:info@roospropiedades.com.ar" className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
-                      info@roospropiedades.com.ar
+                    <a href={`mailto:${BRAND.emails.info}`} className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
+                      {BRAND.emails.info}
                     </a>
-                    <span className="text-xs text-gray-450 font-roboto">contacto@roospropiedades.com.ar</span>
+                    <span className="text-xs text-gray-450 font-roboto">{BRAND.emails.contact}</span>
                   </div>
                 </div>
 
@@ -421,11 +422,11 @@ export const ContactPage: React.FC = () => {
                   <div className="flex items-start justify-between">
                     <div>
                       <span className="text-[10px] bg-blue-100/70 dark:bg-blue-900/35 text-blue-900 dark:text-blue-300 font-bold px-2 py-0.5 rounded uppercase">Casa Central</span>
-                      <h4 className="text-sm font-bold text-gray-900 dark:text-white mt-1.5">Mendoza 446</h4>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Q8300 Neuquén Capital, Argentina</p>
+                      <h4 className="text-sm font-bold text-gray-900 dark:text-white mt-1.5">{BRAND.address.street}</h4>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{BRAND.address.city}</p>
                     </div>
                     <a 
-                      href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
+                      href={mapsSearchUrl()} 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="text-xs font-bold text-blue-900 dark:text-blue-400 group-hover:underline flex items-center gap-1 shrink-0"
@@ -446,19 +447,19 @@ export const ContactPage: React.FC = () => {
                   </div>
                   <div className="relative w-full h-[280px]">
                     <iframe
-                      src="https://maps.google.com/maps?q=Roos%20Propiedades,%20Mendoza%20446,%20Neuqu%C3%A9n,%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                      src={`https://maps.google.com/maps?q=${encodeURIComponent(BRAND.address.mapQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
                       width="100%"
                       height="100%"
                       style={{ border: 0 }}
                       allowFullScreen={true}
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      title="Ubicación satelital de Roos Propiedades"
+                      title={`Ubicación de ${BRAND.name}`}
                     />
                   </div>
                   <div className="p-3 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 text-center">
                     <a 
-                      href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
+                      href={mapsSearchUrl()} 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="text-xs font-black text-blue-900 dark:text-blue-400 hover:text-blue-700 transition-colors uppercase tracking-widest inline-flex items-center gap-1"

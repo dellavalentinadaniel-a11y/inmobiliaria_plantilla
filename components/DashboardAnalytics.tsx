@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useDarkMode } from './DarkModeContext';
+import { BRAND } from '../config/brand';
 
 // Monthly consultations per property type
 const monthlyData = [
@@ -307,7 +308,7 @@ export const DashboardAnalytics: React.FC = () => {
         >
           <div className="mb-4">
             <h3 className="text-lg font-black text-gray-900 dark:text-white tracking-tight">Crecimiento Acumulado de Consultas</h3>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Indicador de penetración de marca Roos Inmobiliaria</p>
+            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Indicador de penetración de marca {BRAND.name}</p>
           </div>
           
           <div className="flex-1 min-h-0 w-full">

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calculator as CalcIcon, DollarSign, Percent, Calendar, ArrowRight, Info } from 'lucide-react';
 import { motion } from 'motion/react';
+import { BRAND } from '../config/brand';
 
 export const MortgageCalculator: React.FC = () => {
   const [propertyPrice, setPropertyPrice] = useState(150000000);
@@ -138,7 +139,7 @@ export const MortgageCalculator: React.FC = () => {
                   </div>
 
                   <a
-                    href={`https://wa.me/542994524603?text=${encodeURIComponent(`Hola! Calculé una cuota estimada de $${Math.round(monthlyPayment).toLocaleString('es-AR')} para una propiedad de $${propertyPrice.toLocaleString('es-AR')} a ${loanTerm} años y quisiera asesoramiento.`)}`}
+                    href={`https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(`Hola! Calculé una cuota estimada de $${Math.round(monthlyPayment).toLocaleString('es-AR')} para una propiedad de $${propertyPrice.toLocaleString('es-AR')} a ${loanTerm} años y quisiera asesoramiento.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full min-h-[52px] bg-red-600 text-white font-black py-4 rounded-2xl shadow-xl shadow-red-900/40 hover:bg-red-700 active:scale-[0.98] transition-all uppercase tracking-widest text-xs sm:text-sm flex items-center justify-center space-x-2"

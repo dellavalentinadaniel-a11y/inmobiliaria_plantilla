@@ -1,4 +1,5 @@
 import { Property, Development, Agent, Office, BlogPost } from '../types';
+import { BRAND } from '../config/brand';
 
 export const MOCK_PROPERTIES: Property[] = [
   {
@@ -273,9 +274,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Excelente duplex en alquiler ubicado estratégicamente en calle Roca 1300, en el Área Centro Oeste de Neuquén Capital. Cuenta con dos amplios dormitorios y un espacio adicional de oficina que ofrece la posibilidad de acondicionarlo como un dormitorio pequeño. Dispone de un toilette de recepción y un baño completo en planta alta. Cocina independiente totalmente equipada, comedor diario, living luminoso, garage privado y un cómodo balcón al frente.',
     features: ['Dos Dormitorios', 'Oficina / Estudio', 'Toilette', 'Baño completo', 'Cocina', 'Comedor', 'Living', 'Garage', 'Balcón', 'Excelente Ubicación'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -301,9 +302,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Departamento de un dormitorio en alquiler ubicado en Tucumán 71, en la Zona Centro de Neuquén Capital. Cuenta con un baño completo, living comedor luminoso, cocina integrada, balcón al contrafrente y calefacción por caldera individual. Sin cochera.',
     features: ['Un Dormitorio', 'Un Baño Completo', 'Balcón', 'Calefacción por Caldera', 'Contrafrente', 'Zona Centro'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -329,9 +330,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Excelente duplex de dos dormitorios ubicado estratégicamente en calle Matheu Domingo N° 251, Neuquén Capital. En planta baja cuenta con cocina, living comedor, baño de servicio/toilette, patio pequeño y entrada para auto. El primer piso posee dos acogedores dormitorios y un baño completo. Ubicación inmejorable a solo una cuadra del hipermercado COTO y dos cuadras de la Avenida Argentina.',
     features: ['Dos Dormitorios', 'Baño de servicio', 'Patio Pequeño', 'Entrada para auto', 'Cerca de Hipermercado COTO', 'Dos cuadras de Av. Argentina'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -358,9 +359,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Hermoso y amplio duplex de tres dormitorios ubicado en la calle Pilar 3921, en el barrio Canal V, Neuquén Capital. Cuenta con dos baños completos, cocina equipada, living acogedor y cochera privada. Ideal para familias que busquen tranquilidad y comodidad en una zona residencial estupenda.',
     features: ['Tres Dormitorios', 'Dos Baños', 'Cochera', 'Canal V', 'Ubicación Residencial', 'Amplitud y Luminosidad'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -385,9 +386,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Departamento en alquiler ubicado sobre calle Carlos H Rodriguez 524, en el prestigioso microcentro de Neuquén Capital. Excelente unidad de un dormitorio con cocina comedor, baño de servicio completo y servicio de seguridad disponible. Ideal por su excelente conectividad a todos los centros comerciales y administrativos de la ciudad.',
     features: ['Un Dormitorio', 'Cocina Comedor', 'Un Baño', 'Seguridad', 'Zona Centro', 'Ideal Estudiantes/Profesionales'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -412,9 +413,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Se vende excelente terreno de 271,3 m², ubicado en el Barrio Villa María, una zona estratégica que combina entorno residencial y comercial. Ubicación en San Pedro 1348 – Neuquén – Listo para construir. Cuenta con VEP vigente, permisos aprobados, escritura al día, movimiento de suelo y compactación ya realizado.',
     features: ['Listo para Construir', 'VEP Vigente', 'Permisos Aprobados', 'Escritura al día', 'Movimiento de Suelo Hecho', 'Compactación Realizada', 'Barrio Villa María'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -439,9 +440,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Departamento ubicado en Bouquet Roldán 537, Neuquén. Cuenta con dos dormitorios, dos baños, cocina integrada, un cómodo living comedor muy luminoso, calefacción por losa radiante y un balcón al frente. Incluye cochera privada. El edificio cuenta con ascensor moderno, servicio de limpieza y seguridad en una excelente zona de la ciudad.',
     features: ['Dos Dormitorios', 'Dos Baños', 'Losa Radiante', 'Balcón al frente', 'Cochera privada', 'Ascensor', 'Cerca de Comercios'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -466,9 +467,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Espectacular casa de tres dormitorios ubicada en calle Las Caléndulas 657, emblemático Barrio Alta Barda de Neuquén Capital. Cuenta con living comedor amplio, cocina integrada de calidad, un baño completo, lavadero independiente, hermoso patio parquizado y parrilla. Posee entrada apta para cuatro o más vehículos. Propiedad muy sólida en una zona súper tranquila y residencial, con un lote de 627 m² y 150 m² cubiertos. Se acepta propiedad de menor valor.',
     features: ['Tres Dormitorios', 'Baño Completo', 'Patio Amplio', 'Parrilla', 'Lote de 627 m2', 'Entrada p/ 4 Vehículos', 'Lavadero Independiente', 'Alta Barda'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -492,9 +493,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Excelente terreno a la venta en calle Santa Cruz N° 345, en el corazón del Centro Sur de Neuquén Capital. Zona altamente comercial e ideal para desarrolladoras inmobiliarias. Cuenta con unas excelentes medidas de 10x40 metros (400 m² totales) con factibilidad constructiva.',
     features: ['Terreno de 10x40', 'Zona Comercial', 'Ideal Desarrolladores', 'Centro Sur Neuquén', 'Servicios Completos', 'Lote Comercial'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -519,9 +520,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Dúplex de diseño y categoría en calle Hilario Cuadros 2121, Neuquén Capital. Ubicación estratégica en el tranquilo barrio de Cumelén, con excelente conectividad, rodeado de servicios y comercios, y frente a escuelas de primer nivel. Distribuido en dos plantas: cuenta con dos dormitorios muy cómodos en planta alta, uno de ellos con baño en suite, cocina equipada, living luminoso, patio privado y entrada para vehículo.',
     features: ['Dos Dormitorios', 'Baño en Suite', 'Barrio Cumelén', 'Frente a Escuelas', 'Acceso Rápido', 'Patio Privado', 'Cochera'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -546,9 +547,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Oportunidad única para emprendedores, pymes o grandes empresas de la región. Venta de predio industrial/comercial ubicado sobre el principal corredor de Neuquén: calle Eugenio Perticone al 2000 (Ruta 22). Con una superficie total aproximada de 8.000 m², incluye amplios depósitos industriales, oficinas funcionales totalmente listas para operar y una generosa playa de maniobras para camiones de gran porte. Ubicación privilegiada de accesos ultrarrápidos.',
     features: ['Lote de 8000 m2', 'Eugenio Perticone', 'Ruta 22', 'Depósitos Cubiertos', 'Oficinas Listas', 'Playa de Maniobras', 'Acceso Industrial'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -572,9 +573,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Hermosa unidad en Alquiler en el selecto barrio Santa Genoveva de Neuquén Capital. Edificio de categoría sobre calle Mendoza, seguridad digital, cochera propia techada, amplio balcón al frente, calefacción por radiadores, dos dormitorios con placares empotrados completos, cocina comedor y un baño de diseño moderno.',
     features: ['Dos dormitorios', 'Santa Genoveva', 'Cochera techada', 'Seguridad digital', 'Balcón al frente', 'Calefacción central'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -597,9 +598,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Importante local comercial en alquiler ubicado sobre el eje comercial de Avenida Argentina. Gran vidriera de doble altura con excelente exposición de marca, recepción espaciosa, dos baños aptos para el público, kitchenette y oficinas de administración en entrepiso. Totalmente acondicionado para banca, showroom o franquicias gastronómicas.',
     features: ['Ubicación AAA', 'Vidriera doble altura', 'Kitchenette', 'Oficina en entrepiso', 'Apto Franquicias', 'Suministro trifásico'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -622,9 +623,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Exclusivo semipiso de 1 dormitorio en Alquiler ubicado en el Corredor Leloir (Edificio Leloir Plaza). Posee living con vista panorámica inigualable de la barda y río, pisos de porcelanato y madera pre-polished, cocina con amoblamientos de diseño marca Reno, vestidor completo, cochera subterránea, terraza con piscina, salón de usos múltiples y gimnasio con sauna.',
     features: ['Leloir Plaza', 'Piscina y Gym', 'Cochera subterránea', 'Vista Panorámica', 'SUM', 'Vigilancia 24hs'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -647,9 +648,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Moderno departamento de 1 dormitorio en el centro de la ciudad de Neuquén. Dispone de cocina semi-integrada con barra desayunadora, dormitorio con moderno placard corredizo, baño completo con bañera, y luminoso balcón con vista al contrafrente urbano. Bajos costos de expensas, ideal para profesionales independientes.',
     features: ['Un Dormitorio', 'Bajas Expensas', 'Cocina semi-integrada', 'Balcón', 'A metros de Sanatorio'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -673,9 +674,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Importante propiedad de categoría en Alquiler en el residencial barrio Rincón de Emilio, Neuquén. Desarrollada en dos plantas, cuenta con 3 dormitorios súper amplios (principal master suite con enorme vestidor), gran living estar con hogar a leña, cocina de estilo gastronómico independiente con isla de mármol, inmenso jardín parquizado con riego automatizado, piscina climatizada con solarium y quincho cerrado con gran parrilla y asador.',
     features: ['Master Suite', 'Piscina Climatizada', 'Hogar a leña', 'Quincho cerrado', 'Gran jardín', 'Residencial y Seguro', 'Asador'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -698,9 +699,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Amplio monoambiente divisible y completamente amoblado en Alquiler. Excelente ubicación sobre calle Alderete en el Centro Este. Se encuentra equipado de primer nivel con sommier de dos plazas, TV Smart de 50\'\', juego de comedor, heladera con freezer, aire acondicionado frío/calor, vajilla completa. Edificio con laundry común y terraza.',
     features: ['Totalmente amoblado', 'Smart TV', 'Aire Frío/Calor', 'Lavadero común', 'Apto Alquiler Temporal', 'Excelente Estado'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -723,9 +724,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Local sobre el principal corredor gastronómico de Av. Olascoaga, a pocas cuadras de las costaneras del Paseo de la Costa. Cuenta con planta libre con excelente iluminación, cielorraso suspendido, pisos de cemento micro-alisado, baño completo y kitchenette en la parte posterior. Aprobado para diversos ramos comerciales, incluidas cafetería y retail.',
     features: ['Olascoaga Sur', 'Zona Comercial/Deportiva', 'Kitchenette', 'Micro-alisado', 'Paseo Costero'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -748,9 +749,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Oficina corporativa en alquiler ubicada en el centro de Neuquén Capital sobre calle Belgrano. Se compone de un gran salón central que permite divisiones modulares para 8 a 10 puestos de trabajo, despacho principal privado de gerencia con baño privado, sala de reuniones vidriada, segundo baño común, y kichenette equipada para Break. Aire acondicionado central frío/calor.',
     features: ['Centro de Neuquén', 'Sala de reuniones', 'Despacho Privado', 'Climatización Central', 'Kitchenette Break', 'Estudios/Consultoras'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -773,9 +774,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Unidad tipo duplex en los últimos pisos del edificio céntrico sobre calle Rioja. En planta baja, amplio living luminoso con gran vista, baño de servicio, cocina semi-integrada y balcón cubierto. En planta alta se encuentran dos hermosos dormitorios con pisos de madera flotante e iluminación Velux cenital y baño principal con hidromasaje. Cochera opcional.',
     features: ['Dos niveles', 'Hidromasaje', 'Iluminación cenital', 'Vistas al Centro', 'Losa Radiante', 'Ascensores modernos'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -799,9 +800,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Elegante y moderna propiedad residencial en Alquiler en el barrio cerrado Bocas del Limay. Cuenta con tres confortables dormitorios (uno en suite en planta baja), cocina totalmente equipada ultra moderna comunicada con el living por una barra minimalista, amplia galería techada con deck y parrilla empotrada, piscina climatizada con vista al bosque perimetral, calefacción central e internet por fibra óptica.',
     features: ['Barrio Cerrado', 'Piscina Climatizada', 'Parrilla en Galería', 'Suite en Planta Baja', 'Deck de madera', 'Calefacción Central'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   },
@@ -837,9 +838,9 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Excelente departamento de dos dormitorios en alquiler ubicado sobre calle Entre Ríos 935, en Planta Baja, Neuquén Capital. Esta unidad ofrece un diseño cómodo y funcional que incluye dos amplios dormitorios con placares empotrados, un baño completo con grifería de calidad, cocina moderna equipada, living comedor espacioso y muy luminoso, cochera cubierta privada y un hermoso patio propio. Ubicación inmejorable en la zona centro, a pocos metros de comercios de cercanía, centros de salud y avenidas principales.',
     features: ['Dos Dormitorios', 'Planta Baja', 'Cocina equipada', 'Living comedor', 'Baño completo', 'Cochera cubierta', 'Patio propio', 'Zona Centro', 'Excelente Ubicación'],
     agent: {
-      name: 'Roos Propiedades',
+      name: BRAND.name,
       photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+      phone: BRAND.phone.display
     },
     status: 'available'
   }
@@ -899,14 +900,14 @@ export const MOCK_AGENTS: Agent[] = [
     id: 'a1',
     name: 'Camila Rodriguez',
     role: 'Agente Senior',
-    email: 'crodriguez@roos.com.ar',
+    email: 'crodriguez@seogrowthers.com',
     phone: '+54 11 1234 5678',
     whatsapp: '5491112345678',
     photo: 'https://picsum.photos/200/200?random=10',
     location: 'Palermo, CABA',
     listingsCount: 12,
     description: 'Especialista en propiedades de lujo con más de 10 años de experiencia en el mercado de Palermo.',
-    office: 'Roos Palermo',
+    office: 'SEO Growthers Palermo',
     position: 'Broker Senior',
     profession: 'Abogada',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
@@ -915,14 +916,14 @@ export const MOCK_AGENTS: Agent[] = [
     id: 'a2',
     name: 'Martin Perez',
     role: 'Líder de Equipo',
-    email: 'mperez@roos.com.ar',
+    email: 'mperez@seogrowthers.com',
     phone: '+54 11 8765 4321',
     whatsapp: '5491187654321',
     photo: 'https://picsum.photos/200/200?random=11',
     location: 'Tigre, Buenos Aires',
     listingsCount: 24,
     description: 'Liderando el equipo de zona norte con un enfoque en barrios cerrados y emprendimientos náuticos.',
-    office: 'Roos Norte',
+    office: 'SEO Growthers Norte',
     position: 'Team Leader',
     profession: 'Arquitecto',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
@@ -931,14 +932,14 @@ export const MOCK_AGENTS: Agent[] = [
     id: 'a3',
     name: 'Sofia Martinez',
     role: 'Agente Inmobiliario',
-    email: 'smartinez@roos.com.ar',
+    email: 'smartinez@seogrowthers.com',
     phone: '+54 11 2222 3333',
     whatsapp: '5491122223333',
     photo: 'https://picsum.photos/200/200?random=12',
     location: 'Centro, CABA',
     listingsCount: 8,
     description: 'Experta en el área comercial y oficinas corporativas en el centro de la ciudad.',
-    office: 'Roos Puerto Madero',
+    office: 'SEO Growthers Puerto Madero',
     position: 'Consultora Comercial',
     profession: 'Contadora',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
@@ -947,14 +948,14 @@ export const MOCK_AGENTS: Agent[] = [
     id: 'a4',
     name: 'Lucas Gomez',
     role: 'Especialista Residencial',
-    email: 'lgomez@roos.com.ar',
+    email: 'lgomez@seogrowthers.com',
     phone: '+54 11 4444 5555',
     whatsapp: '5491144445555',
     photo: 'https://picsum.photos/200/200?random=13',
     location: 'Belgrano, CABA',
     listingsCount: 15,
     description: 'Dedicado a encontrar el hogar ideal para familias en las mejores zones residenciales.',
-    office: 'Roos Palermo',
+    office: 'SEO Growthers Palermo',
     position: 'Asesor Residencial',
     profession: 'Martillero Público',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
@@ -963,14 +964,14 @@ export const MOCK_AGENTS: Agent[] = [
     id: 'a5',
     name: 'Elena Quintero',
     role: 'Agente de Lujo',
-    email: 'equintero@roos.com.ar',
+    email: 'equintero@seogrowthers.com',
     phone: '+54 11 6666 7777',
     whatsapp: '5491166667777',
     photo: 'https://picsum.photos/200/200?random=14',
     location: 'San Isidro, Buenos Aires',
     listingsCount: 18,
     description: 'Representando las propiedades más exclusivas de la zona norte con discreción y profesionalismo.',
-    office: 'Roos Norte',
+    office: 'SEO Growthers Norte',
     position: 'Luxury Specialist',
     profession: 'Lic. en Relaciones Públicas',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
@@ -979,13 +980,13 @@ export const MOCK_AGENTS: Agent[] = [
     id: 'a6',
     name: 'Javier Lopez',
     role: 'Agente Inmobiliario',
-    email: 'jlopez@roos.com.ar',
+    email: 'jlopez@seogrowthers.com',
     phone: '+54 11 8888 9999',
     photo: 'https://picsum.photos/200/200?random=15',
     location: 'Villa Crespo, CABA',
     listingsCount: 6,
     description: 'Joven profesional con gran dinamismo y conocimiento en tasaciones urbanas.',
-    office: 'Roos Palermo',
+    office: 'SEO Growthers Palermo',
     position: 'Asesor Junior',
     profession: 'Estudiante de Arquitectura',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
@@ -995,37 +996,37 @@ export const MOCK_AGENTS: Agent[] = [
 export const MOCK_OFFICES: Office[] = [
   {
     id: 'off-1',
-    name: 'Roos Palermo',
+    name: 'SEO Growthers Palermo',
     address: 'Av. Santa Fe 3400, Palermo',
     phone: '+54 11 4000 1000',
-    email: 'palermo@roos.com.ar',
+    email: 'palermo@seogrowthers.com',
     imageUrl: 'https://picsum.photos/600/400?random=50',
     location: 'Palermo, CABA'
   },
   {
     id: 'off-2',
-    name: 'Roos Norte',
+    name: 'SEO Growthers Norte',
     address: 'Av. Libertador 14500, San Isidro',
     phone: '+54 11 4000 2000',
-    email: 'norte@roos.com.ar',
+    email: 'norte@seogrowthers.com',
     imageUrl: 'https://picsum.photos/600/400?random=51',
     location: 'San Isidro, GBA Norte'
   },
   {
     id: 'off-3',
-    name: 'Roos Puerto Madero',
+    name: 'SEO Growthers Puerto Madero',
     address: 'Juana Manso 1200, Puerto Madero',
     phone: '+54 11 4000 3000',
-    email: 'madero@roos.com.ar',
+    email: 'madero@seogrowthers.com',
     imageUrl: 'https://picsum.photos/600/400?random=52',
     location: 'Puerto Madero, CABA'
   },
   {
     id: 'off-4',
-    name: 'Roos Nordelta',
+    name: 'SEO Growthers Nordelta',
     address: 'Av. De los Lagos 200, Tigre',
     phone: '+54 11 4000 4000',
-    email: 'nordelta@roos.com.ar',
+    email: 'nordelta@seogrowthers.com',
     imageUrl: 'https://picsum.photos/600/400?random=53',
     location: 'Nordelta, Tigre'
   }

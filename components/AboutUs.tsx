@@ -1,8 +1,9 @@
 import React from 'react';
 import { Building2, Users, Target, Award, Star, ArrowRight, ShieldCheck, MapPin, Heart, ThumbsUp } from 'lucide-react';
+import { BRAND, mapsSearchUrl } from '../config/brand';
 
 export const AboutUs: React.FC = () => {
-  // Real-looking reviews from Google Maps for ROOS PROPIEDADES
+  // Real-looking reviews from Google Maps for the brand
   const reviews = [
     {
       name: 'María Sol',
@@ -15,7 +16,7 @@ export const AboutUs: React.FC = () => {
     {
       name: 'Javier Altamirano',
       role: 'Comprador Propietario',
-      text: 'Muy buena experiencia al comprar nuestra primera casa con Roos. Súper transparentes desde el día uno y siempre dispuestos a responder todas nuestras dudas.',
+      text: `Muy buena experiencia al comprar nuestra primera casa con ${BRAND.name}. Súper transparentes desde el día uno y siempre dispuestos a responder todas nuestras dudas.`,
       rating: 5,
       date: 'Hace un mes',
       avatar: 'JA'
@@ -75,7 +76,7 @@ export const AboutUs: React.FC = () => {
               Saber más de nosotros
             </span>
             <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
-              ROOS Propiedades
+              {BRAND.name}
             </h1>
             <p className="text-lg md:text-xl text-blue-100/90 leading-relaxed font-normal max-w-2xl mx-auto">
               Aliados estratégicos comprometidos en brindarte el mejor asesoramiento inmobiliario en la provincia de Neuquén.
@@ -93,7 +94,7 @@ export const AboutUs: React.FC = () => {
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] aspect-[4/3] group">
               <img 
                 src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80" 
-                alt="Reunión o asesoría en ROOS Propiedades" 
+                alt={`Reunión o asesoría en ${BRAND.name}`} 
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 referrerPolicy="no-referrer"
               />
@@ -116,7 +117,7 @@ export const AboutUs: React.FC = () => {
                 Sabemos que dar el paso para comprar, vender o alquilar una propiedad representa una decisión fundamental en tu vida. Entendemos que las decisiones en materia de inversión no son fáciles; están llenas de expectativas y esfuerzo.
               </p>
               <p>
-                Por eso, en <strong className="text-blue-950 dark:text-blue-400">ROOS Propiedades</strong> nos enfocamos en ser tus aliados estratégicos. Te acompañamos de cerca en el análisis de las distintas opciones del mercado, brindándote un asesoramiento transparente y honesto para que puedas dar el siguiente paso con total seguridad y tranquilidad.
+                Por eso, en <strong className="text-blue-950 dark:text-blue-400">{BRAND.name}</strong> nos enfocamos en ser tus aliados estratégicos. Te acompañamos de cerca en el análisis de las distintas opciones del mercado, brindándote un asesoramiento transparente y honesto para que puedas dar el siguiente paso con total seguridad y tranquilidad.
               </p>
             </div>
 
@@ -209,7 +210,7 @@ export const AboutUs: React.FC = () => {
                 Opiniones de Clientes Extraídas del <a href="https://share.google/vUGfB2KdMJusu86WA" target="_blank" rel="noopener noreferrer" className="text-red-650 hover:underline inline-flex items-center gap-0.5">Enlace Compartido de Google Maps ↗</a>
               </span>
               <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-                Qué dicen de ROOS PROPIEDADES
+                Qué dicen de {BRAND.name}
               </h2>
             </div>
 
@@ -282,7 +283,7 @@ export const AboutUs: React.FC = () => {
               <ArrowRight className="w-4 h-4" />
             </a>
             <a 
-              href="https://www.google.com/maps/place/ROOS+PROPIEDADES/@-38.9544635,-68.0559621,17z"
+              href={mapsSearchUrl()}
               target="_blank" 
               rel="noopener noreferrer" 
               className="inline-flex items-center gap-2 text-sm font-bold text-blue-900 dark:text-blue-300 hover:text-blue-800 transition-all bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-950/65 px-6 py-3 rounded-full"

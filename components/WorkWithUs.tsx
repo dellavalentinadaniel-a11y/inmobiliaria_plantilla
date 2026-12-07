@@ -17,6 +17,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { motion } from 'motion/react';
+import { BRAND } from '../config/brand';
 
 interface ApplicationForm {
   fullName: string;
@@ -174,7 +175,7 @@ export const WorkWithUs: React.FC = () => {
       setIsSubmitted(true);
       // Generate a unique reference id for tracking
       const randomId = Math.random().toString(36).substring(2, 8).toUpperCase();
-      setApplicationId(`ROOS-TALENT-${randomId}`);
+      setApplicationId(`${BRAND.slug.toUpperCase()}-TALENT-${randomId}`);
       window.scrollTo({ top: 300, behavior: 'smooth' });
     }, 1800);
   };
@@ -211,7 +212,7 @@ export const WorkWithUs: React.FC = () => {
           <div className="max-w-4xl mx-auto">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-500/25 text-red-100 border border-red-500/30 uppercase tracking-widest mb-6 leading-none">
               <Sparkles className="w-4 h-4 text-red-405 fill-current" />
-              Sumate al Equipo Roos
+              Sumate al Equipo {BRAND.name}
             </span>
             <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
               Desarrollá tu potencial profesional
@@ -226,12 +227,12 @@ export const WorkWithUs: React.FC = () => {
       <div className="container mx-auto px-4 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
           
-          {/* Left Column: Why Join Roos */}
+          {/* Left Column: Why Join */}
           <div className="lg:col-span-5 space-y-8">
             <div>
               <span className="text-red-650 text-xs font-black uppercase tracking-widest block mb-1">Tu oportunidad es hoy</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-blue-950 tracking-tight leading-tight">
-                ¿Por qué unirte a Roos Propiedades?
+                ¿Por qué unirte a {BRAND.name}?
               </h2>
               <p className="text-gray-500 mt-4 text-base">
                 Formá parte de un proyecto sólido en pleno crecimiento, donde tu talento se valora y se potencia día tras día con el mejor soporte logístico y tecnológico.
@@ -290,15 +291,15 @@ export const WorkWithUs: React.FC = () => {
               <div className="space-y-2.5 pt-2 text-sm text-blue-100 z-15 relative">
                 <div className="flex items-center gap-2.5">
                   <MapPin className="w-4 h-4 text-red-500" />
-                  <span>Mendoza 446, Q8300 Neuquén, Argentina</span>
+                  <span>{BRAND.address.street}, {BRAND.address.city}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-red-500" />
-                  <span>+54 299 443-1206</span>
+                  <span>{BRAND.phone.display}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-red-500" />
-                  <span>rrhh@roospropiedades.com.ar</span>
+                  <span>{BRAND.emails.jobs}</span>
                 </div>
               </div>
             </div>

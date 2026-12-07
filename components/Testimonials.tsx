@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, Quote, ExternalLink } from 'lucide-react';
 import { motion } from 'motion/react';
+import { BRAND, mapsSearchUrl } from '../config/brand';
 
 const testimonials = [
   {
@@ -14,7 +15,7 @@ const testimonials = [
   {
     name: 'Gustavo Benítez',
     role: 'Propietario en Santa Genoveva',
-    content: 'Excelente atención de todo el equipo de Roos Propiedades. Son muy profesionales, cordiales y transparentes. Totalmente recomendados.',
+    content: `Excelente atención de todo el equipo de ${BRAND.name}. Son muy profesionales, cordiales y transparentes. Totalmente recomendados.`,
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80',
     stars: 5,
     date: 'Hace 5 meses'
@@ -46,7 +47,7 @@ const testimonials = [
   {
     name: 'Silvina Valenzuela',
     role: 'Propietaria Departamento',
-    content: 'Alquilé mi unidad a través de Roos Propiedades y el trato fue impecable. Sumamente profesionales, cumplidores y atentos a cada detalle del inmueble.',
+    content: `Alquilé mi unidad a través de ${BRAND.name} y el trato fue impecable. Sumamente profesionales, cumplidores y atentos a cada detalle del inmueble.`,
     avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80',
     stars: 5,
     date: 'Hace 4 meses'
@@ -89,7 +90,7 @@ export const Testimonials: React.FC = () => {
                 </a>
                 <span className="text-gray-300 hidden sm:inline">|</span>
                 <a 
-                  href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
+                  href={mapsSearchUrl()} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="text-xs font-black text-blue-900 dark:text-blue-400 hover:text-blue-700 inline-flex items-center gap-1 leading-none transition-colors py-1"
@@ -159,7 +160,7 @@ export const Testimonials: React.FC = () => {
 
         <div className="text-center mt-8 md:mt-12">
           <a
-            href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9"
+            href={mapsSearchUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-gradient-to-r from-blue-950 to-slate-900 hover:from-blue-900 hover:to-slate-800 text-white font-extrabold text-sm md:text-base px-7 py-3.5 rounded-2xl shadow-md hover:shadow-lg active:scale-95 transition-all text-center"

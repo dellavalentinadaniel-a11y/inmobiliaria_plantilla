@@ -13,9 +13,10 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { Logo } from './components/Logo';
 import { getProperties, getBlogPosts } from './services/dataService';
 import { Property, FilterState, BlogPost } from './types';
-import { MapPin, ArrowRight, Instagram, Facebook, Calendar, User as UserIcon } from 'lucide-react';
+import { MapPin, ArrowRight, Instagram, Facebook, Globe, Calendar, User as UserIcon } from 'lucide-react';
 import { initFirebase, auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
+import { BRAND } from './config/brand';
 
 const PropertyDetail = lazy(() => import('./components/PropertyDetail').then(m => ({ default: m.PropertyDetail })));
 const Login = lazy(() => import('./components/Login').then(m => ({ default: m.Login })));
@@ -605,10 +606,10 @@ const App: React.FC = () => {
                 <Logo size={45} className="mr-3" />
                 <div className="flex flex-col justify-center">
                   <span className="text-xl font-extrabold tracking-tight text-white leading-none font-sans">
-                    ROOS
+                    {BRAND.wordmark}
                   </span>
                   <span className="text-[10px] font-bold tracking-[0.25em] text-gray-400 uppercase leading-none mt-1 font-sans">
-                    propiedades
+                    {BRAND.wordmarkTagline}
                   </span>
                 </div>
               </div>
@@ -638,30 +639,43 @@ const App: React.FC = () => {
             <div>
               <h4 className="font-bold text-lg mb-4 md:mb-6">Seguinos</h4>
               <div className="flex space-x-3">
+                {BRAND.social.facebook && (
                 <a 
-                  href="https://www.facebook.com/RoosPropiedades/?ref=NONE_xav_ig_profile_page_web#" 
+                  href={BRAND.social.facebook} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  aria-label="Facebook de Roos Propiedades"
+                  aria-label={`Facebook de ${BRAND.name}`}
                   className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-blue-600 transition-colors"
                 >
                   <Facebook className="w-5 h-5"/>
                 </a>
+                )}
+                {BRAND.social.instagram && (
                 <a 
-                  href="https://www.instagram.com/roospropiedades/" 
+                  href={BRAND.social.instagram} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  aria-label="Instagram de Roos Propiedades"
+                  aria-label={`Instagram de ${BRAND.name}`}
                   className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gradient-to-tr hover:from-amber-500 hover:via-red-500 hover:to-purple-600 transition-all"
                 >
                   <Instagram className="w-5 h-5"/>
+                </a>
+                )}
+                <a
+                  href={`https://${BRAND.domain}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Sitio web de ${BRAND.name}`}
+                  className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-blue-600 transition-colors"
+                >
+                  <Globe className="w-5 h-5"/>
                 </a>
               </div>
             </div>
           </div>
           
           <div className="border-t border-gray-800 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-            <p>&copy; 2026 Roos propiedades. Todos los derechos reservados.</p>
+            <p>&copy; 2026 {BRAND.name}. Todos los derechos reservados.</p>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 md:mt-0">
               <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('aviso-legal'); }} className="py-1 hover:text-white transition-colors">Términos y Aviso Legal</a>
               <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('privacidad'); }} className="py-1 hover:text-white transition-colors">Política de Privacidad</a>

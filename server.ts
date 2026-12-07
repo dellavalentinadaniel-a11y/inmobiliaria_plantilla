@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { WebSocketServer, WebSocket } from 'ws';
+import { BRAND } from './config/brand';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -129,7 +130,7 @@ const sendToTelegram = async (
   }
 
   const lines = [
-    `<b>Nueva consulta web · ROOS Propiedades</b>`,
+    `<b>Nueva consulta web · ${BRAND.name}</b>`,
     `<b>Sesión:</b> <code>#${escapeHtml(session.id)}</code>`,
     `<b>Nombre:</b> ${escapeHtml(session.visitorName || 'Visitante web')}`,
   ];
@@ -214,7 +215,7 @@ const handleIncomingTelegramUpdate = (update: any) => {
 
   const session = getOrCreateSession(targetSessionId);
   const agentName = sanitizeText(
-    [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(' ') || 'Asesor Roos',
+    [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(' ') || `Asesor ${BRAND.name}`,
     MAX_META_LENGTH
   );
 
@@ -514,7 +515,7 @@ const createServer = async () => {
 
   const port = Number(process.env.PORT) || 3000;
   httpServer.listen(port, '0.0.0.0', () => {
-    console.log(`Roos Propiedades server listening on http://0.0.0.0:${port}`);
+    console.log(`${BRAND.name} server listening on http://0.0.0.0:${port}`);
     void startTelegramPollingIfAvailable();
   });
 };

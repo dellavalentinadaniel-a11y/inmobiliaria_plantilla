@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { getBlogPosts } from '../services/dataService';
 import { BlogPost } from '../types';
 import { Calendar, User, ArrowRight, Tag, BookOpen } from 'lucide-react';
+import { BRAND } from '../config/brand';
 
 export const BlogPage: React.FC = () => {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
@@ -37,7 +38,7 @@ export const BlogPage: React.FC = () => {
           <div className="max-w-4xl mx-auto">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-500/25 text-blue-100 border border-blue-400/30 uppercase tracking-widest mb-6">
               <BookOpen className="w-4 h-4 text-blue-300" />
-              Roos Propiedades Blog
+              Blog de {BRAND.name}
             </span>
             <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white mb-4">
               Novedades e Información

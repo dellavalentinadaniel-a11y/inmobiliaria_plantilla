@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Database } from 'lucide-react';
 import { seedDatabase } from '../services/seedService';
 import { Logo } from './Logo';
+import { BRAND } from '../config/brand';
 
 interface LoginProps {
   onLoginSuccess: () => void;
@@ -46,7 +47,7 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
               <Logo size={65} className="mr-3" />
               <div className="flex flex-col justify-center">
                 <span className="text-3xl font-extrabold tracking-tight text-white leading-none">
-                  ROOS
+                  {BRAND.wordmark}
                 </span>
                 <span className="text-xs font-bold tracking-[0.25em] text-gray-300 uppercase leading-none mt-1">
                   propiedades
@@ -93,7 +94,7 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
                 <span>📢</span> Información Importante
               </p>
               <p className="leading-relaxed text-blue-950/90 text-xs">
-                Por el momento, el ingreso al portal está habilitado <strong>exclusivamente para el personal</strong> de Roos Propiedades. Estamos trabajando activamente en el desarrollo de nuevas funciones para brindarles mejoras de accesibilidad e interacción a todos nuestros clientes muy pronto.
+                Por el momento, el ingreso al portal está habilitado <strong>exclusivamente para el personal</strong> de {BRAND.name}. Estamos trabajando activamente en el desarrollo de nuevas funciones para brindarles mejoras de accesibilidad e interacción a todos nuestros clientes muy pronto.
               </p>
             </div>
           </div>

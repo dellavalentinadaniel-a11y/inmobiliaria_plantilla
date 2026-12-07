@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Send, X, MessageSquare, User, ExternalLink, CheckCheck, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { BRAND, storageKey } from '../config/brand';
 
 interface ChatMessage {
   id: string;
@@ -17,8 +18,8 @@ interface TelegramChatWidgetProps {
   whatsappHiddenOnMobile?: boolean;
 }
 
-const SESSION_STORAGE_KEY = 'roos-tg-chat-session';
-const VISITOR_META_KEY = 'roos-tg-visitor-meta';
+const SESSION_STORAGE_KEY = storageKey('tg-chat-session');
+const VISITOR_META_KEY = storageKey('tg-visitor-meta');
 
 const getOrCreateSessionId = (): string => {
   if (typeof window === 'undefined') return '';
@@ -421,7 +422,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
               {messages.length === 0 ? (
                 <div className="py-4 space-y-4">
                   <div className="bg-white dark:bg-gray-800/80 border border-gray-100 dark:border-gray-800 rounded-2xl p-3.5 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed shadow-xs">
-                    Escribinos tu consulta por acá. Llega directo al <strong className="text-gray-900 dark:text-white">Telegram</strong> de un asesor de Roos Propiedades y podés recibir su respuesta en vivo en esta misma ventana.
+                    Escribinos tu consulta por acá. Llega directo al <strong className="text-gray-900 dark:text-white">Telegram</strong> de un asesor de {BRAND.name} y podés recibir su respuesta en vivo en esta misma ventana.
                   </div>
 
                   <div className="space-y-1.5">

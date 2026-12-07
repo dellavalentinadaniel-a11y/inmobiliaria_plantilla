@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ShieldAlert, Key, Landmark, HelpCircle, FileText, ChevronRight, Clock, Scale } from 'lucide-react';
+import { BRAND } from '../config/brand';
 
 type LegalTab = 'aviso-legal' | 'privacidad' | 'cookies';
 
@@ -29,7 +30,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
             Políticas y Acuerdos Legales
           </h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm md:text-base">
-            Leé atentamente los términos de uso, de privacidad y de cookies de <strong>ROOS Propiedades</strong>. Garantizamos absoluta transparencia en nuestras operaciones de intermediación inmobiliaria.
+            Leé atentamente los términos de uso, de privacidad y de cookies de <strong>{BRAND.name}</strong>. Garantizamos absoluta transparencia en nuestras operaciones de intermediación inmobiliaria.
           </p>
         </div>
 
@@ -109,7 +110,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                 <section className="space-y-3">
                   <h3 className="text-base font-extrabold text-blue-900 dark:text-blue-400 border-l-2 border-blue-900 dark:border-blue-700 pl-3">1. Datos Identificatorios</h3>
                   <p>
-                    En cumplimiento con los marcos de transparencia, declaramos que el propietario del dominio y la marca comercial es <strong>ROOS Propiedades</strong>, operando bajo certificación legal inmobiliaria autorizada para la intermediación de bienes raíces en la región de Neuquén Capital y zonas de influencia, Patagonia Argentina.
+                    En cumplimiento con los marcos de transparencia, declaramos que el propietario del dominio y la marca comercial es <strong>{BRAND.name}</strong>, operando bajo certificación legal inmobiliaria autorizada para la intermediación de bienes raíces en la región de Neuquén Capital y zonas de influencia, Patagonia Argentina.
                   </p>
                 </section>
 
@@ -126,14 +127,14 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                 <section className="space-y-3">
                   <h3 className="text-base font-extrabold text-blue-900 dark:text-blue-400 border-l-2 border-blue-900 dark:border-blue-700 pl-3">3. Derechos de Propiedad Intelectual</h3>
                   <p>
-                    Todo el material fotográfico, videos descriptivos, logos comerciales, textos originales e interfaces presentes en este portal pertenecen con exclusividad a ROOS Propiedades o a sus licenciantes. Queda prohibida la reproducción parcial o total con fines lucrativos ajenos a la relación comercial pactada con esta inmobiliaria sin mediar expreso consentimiento por escrito.
+                    Todo el material fotográfico, videos descriptivos, logos comerciales, textos originales e interfaces presentes en este portal pertenecen con exclusividad a {BRAND.name} o a sus licenciantes. Queda prohibida la reproducción parcial o total con fines lucrativos ajenos a la relación comercial pactada con esta inmobiliaria sin mediar expreso consentimiento por escrito.
                   </p>
                 </section>
 
                 <section className="space-y-3">
                   <h3 className="text-base font-extrabold text-blue-900 dark:text-blue-400 border-l-2 border-blue-900 dark:border-blue-700 pl-3">4. Exención de Responsabilidad</h3>
                   <p>
-                    ROOS Propiedades realiza el máximo esfuerzo para mantener actualizadas las propiedades, dimensiones de construcción, precios, disponibilidad y condiciones de financiación (tasas informadas en calculadora hipotecaria). No obstante, los inmuebles publicados pueden retirarse del mercado o cambiar sus condiciones económicas sin previo aviso de acuerdo a la coyuntura del mercado y decisiones de los titulares registrales de cada inmueble.
+                    {BRAND.name} realiza el máximo esfuerzo para mantener actualizadas las propiedades, dimensiones de construcción, precios, disponibilidad y condiciones de financiación (tasas informadas en calculadora hipotecaria). No obstante, los inmuebles publicados pueden retirarse del mercado o cambiar sus condiciones económicas sin previo aviso de acuerdo a la coyuntura del mercado y decisiones de los titulares registrales de cada inmueble.
                   </p>
                 </section>
               </div>
@@ -156,7 +157,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                 <section className="space-y-3">
                   <h3 className="text-base font-extrabold text-blue-900 dark:text-blue-400 border-l-2 border-blue-900 dark:border-blue-700 pl-3">1. Compromiso de Privacidad</h3>
                   <p>
-                    En ROOS Propiedades valoramos tu confianza. Ninguno de los datos suministrados mediante nuestros formularios de contacto, tasación online o suscripción a boletines informativos será transferido, comercializado ni divulgado maliciosamente a terceros sin tu consentimiento lícito previo.
+                    En {BRAND.name} valoramos tu confianza. Ninguno de los datos suministrados mediante nuestros formularios de contacto, tasación online o suscripción a boletines informativos será transferido, comercializado ni divulgado maliciosamente a terceros sin tu consentimiento lícito previo.
                   </p>
                 </section>
 
@@ -178,7 +179,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                 <section className="space-y-3">
                   <h3 className="text-base font-extrabold text-blue-900 dark:text-blue-400 border-l-2 border-blue-900 dark:border-blue-700 pl-3">3. Derechos de Acceso, Rectificación y Cancelación (Derechos ARCO)</h3>
                   <p>
-                    Puedes ejercer en todo momento tus derechos de acceso, modificación o supresión de tus datos de contacto registrados. Para realizar esta solicitud, basta con dirigirte mediante correo electrónico certificado a <a href="mailto:privacidad@roospropiedades.com.ar" className="text-blue-900 dark:text-blue-400 hover:underline font-semibold">privacidad@roospropiedades.com.ar</a> detallando el requerimiento en el asunto del mensaje.
+                    Puedes ejercer en todo momento tus derechos de acceso, modificación o supresión de tus datos de contacto registrados. Para realizar esta solicitud, basta con dirigirte mediante correo electrónico certificado a <a href={`mailto:${BRAND.emails.privacy}`} className="text-blue-900 dark:text-blue-400 hover:underline font-semibold">{BRAND.emails.privacy}</a> detallando el requerimiento en el asunto del mensaje.
                   </p>
                 </section>
 
@@ -215,7 +216,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                 <section className="space-y-3">
                   <h3 className="text-base font-extrabold text-blue-900 dark:text-blue-400 border-l-2 border-blue-900 dark:border-blue-700 pl-3">2. Cookies Utilizadas</h3>
                   <p>
-                    En nuestro sitio de ROOS Propiedades, las cookies operan de manera exclusiva en las siguientes categorías:
+                    En nuestro sitio de {BRAND.name}, las cookies operan de manera exclusiva en las siguientes categorías:
                   </p>
                   <div className="overflow-x-auto mt-4 border border-gray-150 dark:border-gray-800 rounded-xl bg-gray-50/50 dark:bg-gray-850">
                     <table className="w-full text-left border-collapse text-xs">
@@ -230,7 +231,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                         <tr>
                           <td className="p-3 font-bold text-blue-950 dark:text-blue-400">Técnicas / Esenciales</td>
                           <td className="p-3">Guardar el consentimiento de cookies (ej. banner de cookies) y sesión del agente.</td>
-                          <td className="p-3">Propio de ROOS</td>
+                          <td className="p-3">Propio de {BRAND.name}</td>
                         </tr>
                         <tr>
                           <td className="p-3 font-bold text-emerald-750 dark:text-emerald-405">Análisis / Tráfico</td>

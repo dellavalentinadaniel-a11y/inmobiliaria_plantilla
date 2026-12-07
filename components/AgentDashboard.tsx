@@ -49,6 +49,7 @@ import {
 import { Property, Contract, Agent, VisibilitySettings, BlogPost } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
 import { DashboardAnalytics } from './DashboardAnalytics';
+import { BRAND } from '../config/brand';
 
 type Tab = 'sales' | 'availableRentals' | 'rentedProperties' | 'blogManager' | 'analytics';
 
@@ -378,7 +379,7 @@ export const AgentDashboard: React.FC = () => {
       title: newBlogPost.title,
       excerpt: newBlogPost.excerpt,
       content: newBlogPost.content || 'Sin contenido.',
-      author: newBlogPost.author || currentAgent?.name || 'Roos Propiedades',
+      author: newBlogPost.author || currentAgent?.name || BRAND.name,
       category: newBlogPost.category || 'Tendencias',
       imageUrl: newBlogPost.imageUrl || 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
       date: newBlogPost.date || new Date().toISOString().split('T')[0]
@@ -506,7 +507,7 @@ export const AgentDashboard: React.FC = () => {
           <div className="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-red-200">
             R
           </div>
-          <span className="font-bold text-xl text-gray-900 tracking-tight">Roos Panel</span>
+          <span className="font-bold text-xl text-gray-900 tracking-tight">{BRAND.name} Panel</span>
         </div>
 
         <nav className="flex-grow p-6 space-y-2 overflow-y-auto">
@@ -582,7 +583,7 @@ export const AgentDashboard: React.FC = () => {
                       title: '',
                       excerpt: '',
                       content: '',
-                      author: currentAgent?.name || 'Roos Propiedades',
+                      author: currentAgent?.name || BRAND.name,
                       category: 'Tendencias',
                       imageUrl: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
                       date: new Date().toISOString().split('T')[0]
@@ -1045,7 +1046,7 @@ export const AgentDashboard: React.FC = () => {
                               <h2 className="text-2xl font-black text-gray-900 tracking-tight">
                                 {editingBlogPost ? 'Editar Artículo' : 'Crear Nuevo Artículo'}
                               </h2>
-                              <p className="text-sm text-gray-500">Editor de texto profesional exclusivo para Roos Blog.</p>
+                              <p className="text-sm text-gray-500">Editor de texto profesional exclusivo para el blog de {BRAND.name}.</p>
                             </div>
                           </div>
                           <button 
@@ -1240,7 +1241,7 @@ export const AgentDashboard: React.FC = () => {
                               <div className="border border-gray-100 rounded-3xl p-8 bg-gray-50/30 min-h-[350px] max-h-[500px] overflow-y-auto font-sans text-left prose max-w-none">
                                 <h1 className="text-3xl font-black text-gray-900 mb-2 tracking-tight">{newBlogPost.title || 'Título provisorio'}</h1>
                                 <div className="flex items-center space-x-4 text-xs text-gray-400 mb-6 font-bold">
-                                  <span>Por {newBlogPost.author || 'Roos'}</span>
+                                  <span>Por {newBlogPost.author || BRAND.name}</span>
                                   <span>•</span>
                                   <span>{newBlogPost.date || 'Hoy'}</span>
                                   <span>•</span>
@@ -1299,7 +1300,7 @@ export const AgentDashboard: React.FC = () => {
                                   title: '',
                                   excerpt: '',
                                   content: '',
-                                  author: currentAgent?.name || 'Roos Propiedades',
+                                  author: currentAgent?.name || BRAND.name,
                                   category: 'Tendencias',
                                   imageUrl: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
                                   date: new Date().toISOString().split('T')[0]
@@ -1387,7 +1388,7 @@ export const AgentDashboard: React.FC = () => {
                                   title: '',
                                   excerpt: '',
                                   content: '',
-                                  author: currentAgent?.name || 'Roos Propiedades',
+                                  author: currentAgent?.name || BRAND.name,
                                   category: 'Tendencias',
                                   imageUrl: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
                                   date: new Date().toISOString().split('T')[0]

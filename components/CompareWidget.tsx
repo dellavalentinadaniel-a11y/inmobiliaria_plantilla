@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { openPropertyDetail } from '../types';
+import { BRAND } from '../config/brand';
 
 export const CompareWidget: React.FC = () => {
   const { comparedProperties, removePropertyFromCompare, clearCompared } = useCompare();
@@ -463,7 +464,7 @@ export const CompareWidget: React.FC = () => {
               {/* Footer notice */}
               <div className="bg-gray-50 dark:bg-gray-950 p-4 border-t border-gray-100 dark:border-gray-850 flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left select-none">
                 <p className="text-[10px] text-gray-400 dark:text-gray-500 font-medium">
-                  * Las especificaciones, superficies y precios comparados son provistos directamente por el agente de Roos Propiedades.
+                  * Las especificaciones, superficies y precios comparados son provistos directamente por el agente de {BRAND.name}.
                 </p>
                 <p className="text-[10px] text-gray-500 dark:text-gray-400 font-bold hidden md:block">
                   Soporta scroll horizontal en dispositivos móviles

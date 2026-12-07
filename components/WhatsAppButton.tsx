@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MessageCircle } from 'lucide-react';
+import { BRAND } from '../config/brand';
 
 interface WhatsAppButtonProps {
   hideOnMobile?: boolean;
@@ -7,7 +8,7 @@ interface WhatsAppButtonProps {
 
 export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ hideOnMobile = false }) => {
   const [mounted, setMounted] = useState(false);
-  const phoneNumber = '542994524603'; // Actual client number
+  const phoneNumber = BRAND.whatsapp;
   const message = 'Hola! Quisiera realizar una consulta sobre una propiedad.';
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

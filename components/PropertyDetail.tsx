@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { getProperties } from '../services/dataService';
 import { PropertyCard } from './PropertyCard';
+import { BRAND } from '../config/brand';
 
 interface PropertyDetailProps {
   property: Property;
@@ -87,7 +88,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
   };
 
   const shareUrl = `${window.location.origin}/?property=${property.id}`;
-  const shareText = `Mira esta propiedad en ROOS Propiedades: ${property.title}`;
+  const shareText = `Mira esta propiedad en ${BRAND.name}: ${property.title}`;
   
   const shareLinks = {
     whatsapp: `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`,
