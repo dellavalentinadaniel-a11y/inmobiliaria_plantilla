@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/propiedades/:path*", "destination": "/index.html" }]
+}

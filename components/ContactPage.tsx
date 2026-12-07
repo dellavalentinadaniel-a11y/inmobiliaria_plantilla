@@ -1,5 +1,7 @@
+import { crm } from '../services/crmStore';
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, ArrowRight, MessageSquare, ShieldCheck, Home, Key } from 'lucide-react';
+import { BRAND, mapsSearchUrl } from '../config/brand';
 
 export const ContactPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'buscar' | 'ofrecer'>('buscar');
@@ -41,6 +43,18 @@ export const ContactPage: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+
+    // Demo: el envío llega a "Formularios web" del panel de control.
+    if (activeTab === 'buscar') {
+      const f = formDataBusqueda;
+      crm.submitForm({ form: 'Búsqueda personalizada', nombre: f.nombre, email: f.email, tel: f.telefono, pagina: '/contacto',
+        op: f.interes === 'Alquilar' ? 'Alquiler' : 'Venta', zona: f.ciudad, presupuesto: f.presupuesto, mensaje: f.mensaje });
+    } else {
+      const f = formDataOfrecer;
+      crm.submitForm({ form: f.interes === 'Tasación' ? 'Tasación' : 'Publicá tu propiedad', nombre: f.nombre, email: f.email, tel: f.telefono, pagina: '/contacto',
+        op: f.interes === 'Alquilar' ? 'Alquiler' : f.interes === 'Vender' ? 'Venta' : undefined, tipo: f.tipoPropiedad, direccion: f.ciudad,
+        mensaje: f.interes === 'Otra Asesoría' ? `[Otra asesoría] ${f.mensaje}` : f.mensaje });
+    }
     
     // Simulate API response
     setTimeout(() => {
@@ -61,7 +75,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Nombre Completo <span className="text-red-500">*</span>
+            Nombre Completo <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="text"
@@ -75,7 +89,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Correo Electrónico <span className="text-red-500">*</span>
+            Correo Electrónico <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="email"
@@ -105,7 +119,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Me interesa <span className="text-red-500">*</span>
+            Me interesa <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="interes"
@@ -123,7 +137,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Ciudad de Deseo <span className="text-red-500">*</span>
+            Ciudad de Deseo <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="ciudad"
@@ -143,7 +157,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Presupuesto Estimado <span className="text-red-500">*</span>
+            Presupuesto Estimado <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="presupuesto"
@@ -155,10 +169,10 @@ export const ContactPage: React.FC = () => {
             <option value="" disabled className="dark:bg-gray-900">Seleccioná un presupuesto</option>
             {formDataBusqueda.interes === 'Comprar' ? (
               <>
-                <option value="Menos de 80M" className="dark:bg-gray-900">Menos de $80.000.000 ARS</option>
-                <option value="80M a 150M" className="dark:bg-gray-900">Entre $80M y $150.000.000 ARS</option>
-                <option value="150M a 300M" className="dark:bg-gray-900">Entre $150M y $300.000.000 ARS</option>
-                <option value="Más de 300M" className="dark:bg-gray-900">Más de $300.000.000 ARS</option>
+                <option value="Hasta US$ 80.000" className="dark:bg-gray-900">Hasta US$ 80.000</option>
+                <option value="US$ 80.000 a 150.000" className="dark:bg-gray-900">Entre US$ 80.000 y US$ 150.000</option>
+                <option value="US$ 150.000 a 300.000" className="dark:bg-gray-900">Entre US$ 150.000 y US$ 300.000</option>
+                <option value="Más de US$ 300.000" className="dark:bg-gray-900">Más de US$ 300.000</option>
               </>
             ) : (
               <>
@@ -174,7 +188,7 @@ export const ContactPage: React.FC = () => {
 
       <div>
         <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-          Mensaje o Detalle Adicional <span className="text-red-500">*</span>
+          Mensaje o Detalle Adicional <span className="text-blue-800 dark:text-accent-400">*</span>
         </label>
         <textarea 
           name="mensaje"
@@ -194,7 +208,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Nombre Completo <span className="text-red-500">*</span>
+            Nombre Completo <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="text"
@@ -208,7 +222,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Correo Electrónico <span className="text-red-500">*</span>
+            Correo Electrónico <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="email"
@@ -225,7 +239,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Teléfono / Celular <span className="text-red-500">*</span>
+            Teléfono / Celular <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="tel"
@@ -239,7 +253,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Tipo de Consulta <span className="text-red-500">*</span>
+            Tipo de Consulta <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="interes"
@@ -259,7 +273,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Ciudad de la Propiedad <span className="text-red-500">*</span>
+            Ciudad de la Propiedad <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="ciudad"
@@ -279,7 +293,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Tipo de Inmueble <span className="text-red-500">*</span>
+            Tipo de Inmueble <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="tipoPropiedad"
@@ -316,7 +330,7 @@ export const ContactPage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50/50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 animate-fade-in font-sans transition-colors duration-200">
+    <div className="min-h-screen text-gray-900 dark:text-gray-100 animate-fade-in font-sans transition-colors duration-200">
       {/* Premium Hero Banner Section */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
         {/* Background Image / Overlay pattern */}
@@ -368,11 +382,11 @@ export const ContactPage: React.FC = () => {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Línea Telefónica</h4>
-                    <a href="tel:+542994431206" className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
-                      +54 299 443-1206
+                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Línea Telefónica</h4>
+                    <a href={`tel:${BRAND.phone.href}`} className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
+                      {BRAND.phone.display}
                     </a>
-                    <span className="text-xs text-gray-450">Atención técnica y comercial</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">Atención técnica y comercial</span>
                   </div>
                 </div>
 
@@ -382,11 +396,11 @@ export const ContactPage: React.FC = () => {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Correo Electrónico</h4>
-                    <a href="mailto:info@roospropiedades.com.ar" className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
-                      info@roospropiedades.com.ar
+                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Correo Electrónico</h4>
+                    <a href={`mailto:${BRAND.emails.info}`} className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
+                      {BRAND.emails.info}
                     </a>
-                    <span className="text-xs text-gray-450 font-roboto">contacto@roospropiedades.com.ar</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 font-roboto">{BRAND.emails.contact}</span>
                   </div>
                 </div>
 
@@ -396,11 +410,11 @@ export const ContactPage: React.FC = () => {
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Horarios de Atención</h4>
+                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Horarios de Atención</h4>
                     <p className="text-base font-bold text-gray-800 dark:text-gray-200 mt-0.5">
                       Lunes a Viernes de 9:00 a 18:00 hs.
                     </p>
-                    <span className="text-xs text-gray-450">Sábados con cita previa programada</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">Sábados con cita previa programada</span>
                   </div>
                 </div>
               </div>
@@ -409,7 +423,7 @@ export const ContactPage: React.FC = () => {
             {/* Offices & Maps Card */}
             <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100/80 dark:border-gray-800">
               <h2 className="text-xl font-extrabold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                <span className="p-1.5 bg-red-50 dark:bg-red-950/50 rounded-lg text-red-650 dark:text-red-400">
+                <span className="p-1.5 bg-accent-50 dark:bg-accent-950/50 rounded-lg text-blue-800 dark:text-accent-400">
                   <MapPin className="w-5 h-5" />
                 </span>
                 Nuestras Oficinas
@@ -421,11 +435,11 @@ export const ContactPage: React.FC = () => {
                   <div className="flex items-start justify-between">
                     <div>
                       <span className="text-[10px] bg-blue-100/70 dark:bg-blue-900/35 text-blue-900 dark:text-blue-300 font-bold px-2 py-0.5 rounded uppercase">Casa Central</span>
-                      <h4 className="text-sm font-bold text-gray-900 dark:text-white mt-1.5">Mendoza 446</h4>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Q8300 Neuquén Capital, Argentina</p>
+                      <h4 className="text-sm font-bold text-gray-900 dark:text-white mt-1.5">{BRAND.address.street}</h4>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{BRAND.address.city}</p>
                     </div>
                     <a 
-                      href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
+                      href={mapsSearchUrl()} 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="text-xs font-bold text-blue-900 dark:text-blue-400 group-hover:underline flex items-center gap-1 shrink-0"
@@ -439,26 +453,26 @@ export const ContactPage: React.FC = () => {
                 <div className="rounded-xl border border-gray-150 dark:border-gray-800 overflow-hidden shadow-sm bg-gray-50/50 dark:bg-gray-850">
                   <div className="p-3 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
                     <span className="text-xs font-black text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-accent-600 animate-pulse" />
                       Ubicación en Tiempo Real
                     </span>
-                    <span className="text-[10px] font-bold text-gray-450 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">GPS</span>
+                    <span className="text-[10px] font-bold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">GPS</span>
                   </div>
                   <div className="relative w-full h-[280px]">
                     <iframe
-                      src="https://maps.google.com/maps?q=Roos%20Propiedades,%20Mendoza%20446,%20Neuqu%C3%A9n,%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                      src={`https://maps.google.com/maps?q=${encodeURIComponent(BRAND.address.mapQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
                       width="100%"
                       height="100%"
                       style={{ border: 0 }}
                       allowFullScreen={true}
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      title="Ubicación satelital de Roos Propiedades"
+                      title={`Ubicación de ${BRAND.name}`}
                     />
                   </div>
                   <div className="p-3 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 text-center">
                     <a 
-                      href="https://maps.app.goo.gl/nUFrRQKnVRMTmKqq9" 
+                      href={mapsSearchUrl()} 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="text-xs font-black text-blue-900 dark:text-blue-400 hover:text-blue-700 transition-colors uppercase tracking-widest inline-flex items-center gap-1"
@@ -528,7 +542,7 @@ export const ContactPage: React.FC = () => {
                     {activeTab === 'buscar' ? renderBusquedaForm() : renderOfrecerForm()}
 
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-100 dark:border-gray-800">
-                      <div className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500">
+                      <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                         <ShieldCheck className="w-4 h-4 text-emerald-500" />
                         <span>Tus datos personales están protegidos.</span>
                       </div>

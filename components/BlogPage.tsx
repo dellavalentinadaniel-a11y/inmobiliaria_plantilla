@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { getBlogPosts } from '../services/dataService';
 import { BlogPost } from '../types';
 import { Calendar, User, ArrowRight, Tag, BookOpen } from 'lucide-react';
+import { BRAND } from '../config/brand';
 
 export const BlogPage: React.FC = () => {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
@@ -20,7 +21,7 @@ export const BlogPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 animate-fade-in transition-colors duration-200">
+    <div className="min-h-screen text-gray-900 dark:text-gray-100 animate-fade-in transition-colors duration-200">
       {/* Premium Hero Banner Section */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
         {/* Background Image / Overlay pattern */}
@@ -37,7 +38,7 @@ export const BlogPage: React.FC = () => {
           <div className="max-w-4xl mx-auto">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-500/25 text-blue-100 border border-blue-400/30 uppercase tracking-widest mb-6">
               <BookOpen className="w-4 h-4 text-blue-300" />
-              Roos Propiedades Blog
+              Blog de {BRAND.name}
             </span>
             <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white mb-4">
               Novedades e Información
@@ -62,7 +63,7 @@ export const BlogPage: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
               
               <div className="absolute bottom-0 left-0 p-6 md:p-10 w-full md:w-2/3 text-white">
-                <span className="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase mb-4 inline-block">
+                <span className="bg-blue-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase mb-4 inline-block">
                   {blogPosts[0].category}
                 </span>
                 <h2 className="text-2xl md:text-4xl font-bold mb-4 leading-tight group-hover:text-blue-200 transition-colors">
@@ -109,7 +110,7 @@ export const BlogPage: React.FC = () => {
               </div>
               
               <div className="p-6 flex-grow flex flex-col">
-                <div className="flex items-center text-gray-400 dark:text-gray-500 text-xs mb-3 gap-4">
+                <div className="flex items-center text-gray-500 dark:text-gray-400 text-xs mb-3 gap-4">
                   <span className="flex items-center"><Calendar className="w-3 h-3 mr-1" /> {post.date}</span>
                   <span className="flex items-center"><User className="w-3 h-3 mr-1" /> {post.author}</span>
                 </div>

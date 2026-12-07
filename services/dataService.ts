@@ -3,8 +3,84 @@ import { db } from './firebase';
 import { MOCK_PROPERTIES, MOCK_DEVELOPMENTS, MOCK_AGENTS, MOCK_OFFICES, MOCK_BLOG_POSTS } from './mockData';
 import { Property, Development, Agent, Office, BlogPost } from '../types';
 
+import { storageKey } from '../config/brand';
+import { isPublished } from '../utils/propertySeo';
+
 // Toggle this to use real Firestore data
 const USE_FIRESTORE = false;
+
+// ---------------------------------------------------------------------------
+// Demo sin base de datos: los cambios que se hacen en el panel (altas, ediciones
+// y bajas de propiedades) se guardan en este navegador para que sobrevivan a una
+// recarga. Con Firestore activado esto no se usa.
+// ---------------------------------------------------------------------------
+interface PropertyOverlay {
+  updated: Record<string, Partial<Property>>;
+  added: Property[];
+  deleted: string[];
+}
+const OVERLAY_KEY = storageKey('property-edits');
+const emptyOverlay = (): PropertyOverlay => ({ updated: {}, added: [], deleted: [] });
+
+const readOverlay = (): PropertyOverlay => {
+  try {
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(OVERLAY_KEY) : null;
+    if (raw) return { ...emptyOverlay(), ...JSON.parse(raw) };
+  } catch { /* datos dañados: se ignoran */ }
+  return emptyOverlay();
+};
+
+let overlay = readOverlay();
+
+/** Quita las fotos subidas (data:) si no entran en el almacenamiento del navegador. */
+const withoutUploads = (o: PropertyOverlay): PropertyOverlay => {
+  const strip = (p: Partial<Property>): Partial<Property> => {
+    const c: Partial<Property> = { ...p };
+    if (c.imageUrl?.startsWith('data:')) delete c.imageUrl;
+    if (c.images) c.images = c.images.filter((i) => !i.startsWith('data:'));
+    if (c.seo?.thumbnail?.startsWith('data:')) c.seo = { ...c.seo, thumbnail: undefined };
+    return c;
+  };
+  return {
+    updated: Object.fromEntries(Object.entries(o.updated).map(([k, v]) => [k, strip(v)])),
+    added: o.added.map((p) => ({ ...p, ...strip(p) }) as Property),
+    deleted: o.deleted,
+  };
+};
+
+const persistOverlay = () => {
+  try {
+    localStorage.setItem(OVERLAY_KEY, JSON.stringify(overlay));
+  } catch {
+    try { localStorage.setItem(OVERLAY_KEY, JSON.stringify(withoutUploads(overlay))); } catch { /* sin espacio */ }
+  }
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('properties-changed'));
+};
+
+// Aplica los cambios guardados sobre los datos de ejemplo.
+(() => {
+  overlay.deleted.forEach((id) => {
+    const i = MOCK_PROPERTIES.findIndex((p) => p.id === id);
+    if (i !== -1) MOCK_PROPERTIES.splice(i, 1);
+  });
+  Object.entries(overlay.updated).forEach(([id, upd]) => {
+    const i = MOCK_PROPERTIES.findIndex((p) => p.id === id);
+    if (i !== -1) MOCK_PROPERTIES[i] = { ...MOCK_PROPERTIES[i], ...upd };
+  });
+  overlay.added.forEach((p) => {
+    if (!MOCK_PROPERTIES.some((x) => x.id === p.id)) MOCK_PROPERTIES.push(p);
+  });
+})();
+
+/** Vuelve las propiedades de la demo a su estado original. */
+export const resetDemoProperties = () => {
+  try { localStorage.removeItem(OVERLAY_KEY); } catch { /* nada */ }
+  window.location.reload();
+};
+
+/** Propiedades que se muestran en la web (sin las ocultas desde el panel). */
+export const getPublicProperties = async (): Promise<Property[]> =>
+  (await getProperties()).filter(isPublished);
 
 export const getProperties = async (): Promise<Property[]> => {
   if (!USE_FIRESTORE || !db) return MOCK_PROPERTIES;
@@ -74,8 +150,10 @@ export const addProperty = async (property: Omit<Property, 'id'>): Promise<Prope
     }
   } else {
     // For mock data
-    const newProperty = { id: Date.now().toString(), ...property, status: 'available' as const };
+    const newProperty: Property = { status: 'available', ...property, id: Date.now().toString() };
     MOCK_PROPERTIES.push(newProperty);
+    overlay = { ...overlay, added: [...overlay.added, newProperty] };
+    persistOverlay();
     return newProperty;
   }
 };
@@ -95,6 +173,15 @@ export const updateProperty = async (propertyId: string, updates: Partial<Proper
     const propertyIndex = MOCK_PROPERTIES.findIndex(p => p.id === propertyId);
     if (propertyIndex !== -1) {
       MOCK_PROPERTIES[propertyIndex] = { ...MOCK_PROPERTIES[propertyIndex], ...updates };
+      const added = overlay.added.findIndex((p) => p.id === propertyId);
+      if (added !== -1) {
+        const list = [...overlay.added];
+        list[added] = MOCK_PROPERTIES[propertyIndex];
+        overlay = { ...overlay, added: list };
+      } else {
+        overlay = { ...overlay, updated: { ...overlay.updated, [propertyId]: { ...overlay.updated[propertyId], ...updates } } };
+      }
+      persistOverlay();
       return true;
     }
     return false;
@@ -116,6 +203,13 @@ export const deleteProperty = async (propertyId: string): Promise<boolean> => {
     const propertyIndex = MOCK_PROPERTIES.findIndex(p => p.id === propertyId);
     if (propertyIndex !== -1) {
       MOCK_PROPERTIES.splice(propertyIndex, 1);
+      const wasAdded = overlay.added.some((p) => p.id === propertyId);
+      overlay = {
+        updated: Object.fromEntries(Object.entries(overlay.updated).filter(([k]) => k !== propertyId)),
+        added: overlay.added.filter((p) => p.id !== propertyId),
+        deleted: wasAdded ? overlay.deleted : [...overlay.deleted, propertyId],
+      };
+      persistOverlay();
       return true;
     }
     return false;

@@ -1,960 +1,1233 @@
+import { generateSlug } from '../utils/propertySeo';
 import { Property, Development, Agent, Office, BlogPost } from '../types';
+import { BRAND } from '../config/brand';
 
+// Catálogo de demostración: propiedades ficticias distribuidas en la provincia de Neuquén.
+// Las direcciones, precios y descripciones son inventados; las fotos son de Unsplash.
 export const MOCK_PROPERTIES: Property[] = [
   {
-    id: '1',
-    title: 'Moderno Apartamento en Palermo Hollywood',
-    price: 250000,
-    currency: 'USD',
-    type: 'Apartment',
-    operation: 'Sale',
-    location: 'Palermo, Buenos Aires',
-    coordinates: { lat: -34.586200, lng: -58.432600 },
-    beds: 2,
-    baths: 2,
-    sqft: 85,
-    imageUrl: 'https://picsum.photos/800/600?random=1',
-    images: [
-      'https://picsum.photos/800/600?random=1',
-      'https://picsum.photos/800/600?random=101',
-      'https://picsum.photos/800/600?random=102',
-      'https://picsum.photos/800/600?random=103',
-      'https://picsum.photos/800/600?random=104'
-    ],
-    description: 'Espectacular unidad con vista abierta, amenities de lujo y ubicación privilegiada cerca de los mejores restaurantes.',
-    features: ['Piscina', 'Gimnasio', 'Seguridad 24hs', 'Balcón Aterrazado'],
-    agent: {
-      name: 'Camila Rodriguez',
-      photo: 'https://picsum.photos/100/100?random=10',
-      phone: '+54 11 1234 5678'
+    "id": "casa-santa-genoveva-moderna",
+    "title": "Casa moderna con pileta en Santa Genoveva",
+    "price": 245000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Santa Genoveva, Neuquén Capital",
+    "address": "Leguizamón 1450",
+    "coordinates": {
+      "lat": -38.945909,
+      "lng": -68.081793
     },
-    status: 'available'
+    "beds": 3,
+    "baths": 2,
+    "sqft": 210,
+    "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Casa de una planta con living-comedor integrado, cocina con isla, galería con parrilla y pileta en un lote de 450 m². A pocas cuadras de colegios y del Parque Central.",
+    "features": [
+      "Pileta",
+      "Parrilla",
+      "Cochera doble",
+      "Jardín",
+      "Calefacción por losa radiante"
+    ],
+    "agent": {
+      "name": "Camila Rodríguez",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: '2',
-    title: 'Casa Minimalista en Barrio Cerrado',
-    price: 450000,
-    currency: 'USD',
-    type: 'House',
-    operation: 'Sale',
-    location: 'Nordelta, Tigre',
-    coordinates: { lat: -34.422300, lng: -58.628800 },
-    beds: 4,
-    baths: 3,
-    sqft: 280,
-    imageUrl: 'https://picsum.photos/800/600?random=2',
-    images: [
-      'https://picsum.photos/800/600?random=2',
-      'https://picsum.photos/800/600?random=201',
-      'https://picsum.photos/800/600?random=202',
-      'https://picsum.photos/800/600?random=203'
-    ],
-    description: 'Diseño de autor, amplios ventanales, jardín parquizado con riego automático y piscina climatizada.',
-    features: ['Jardín', 'Piscina', 'Cochera Doble', 'Parrilla'],
-    agent: {
-      name: 'Martin Perez',
-      photo: 'https://picsum.photos/100/100?random=11',
-      phone: '+54 11 8765 4321'
+    "id": "casa-alta-barda-vista",
+    "title": "Casa con vista a la barda en Alta Barda",
+    "price": 320000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Alta Barda, Neuquén Capital",
+    "address": "Los Paraísos 820",
+    "coordinates": {
+      "lat": -38.932293,
+      "lng": -68.068921
     },
-    status: 'available'
+    "beds": 4,
+    "baths": 3,
+    "sqft": 280,
+    "imageUrl": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Residencia de dos plantas con vista panorámica a la ciudad, suite principal con vestidor, quincho cerrado y jardín parquizado con riego automático.",
+    "features": [
+      "Vista panorámica",
+      "Quincho",
+      "Suite con vestidor",
+      "Riego automático",
+      "Alarma"
+    ],
+    "agent": {
+      "name": "Martín Pérez",
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: '3',
-    title: 'Oficina Luminosa Centro',
-    price: 1200,
-    currency: 'USD',
-    type: 'Condo',
-    operation: 'Rent',
-    location: 'Microcentro, Buenos Aires',
-    coordinates: { lat: -34.603700, lng: -58.381600 },
-    beds: 0,
-    baths: 1,
-    sqft: 45,
-    imageUrl: 'https://picsum.photos/800/600?random=3',
-    images: [
-      'https://picsum.photos/800/600?random=3',
-      'https://picsum.photos/800/600?random=301',
-      'https://picsum.photos/800/600?random=302'
-    ],
-    description: 'Oficina lista para entrar, aire acondicionado central, piso técnico y excelente acceso a transporte. Ideal para consultorio o estudio profesional.',
-    features: ['Seguridad', 'Aire Acondicionado', 'Ascensor', 'Cerca de subte', 'Recepción'],
-    agent: {
-      name: 'Sofia Martinez',
-      photo: 'https://picsum.photos/100/100?random=12',
-      phone: '+54 11 2222 3333'
+    "id": "dpto-centro-2amb",
+    "title": "Departamento de 2 ambientes en pleno centro",
+    "price": 78000,
+    "currency": "USD",
+    "type": "Apartment",
+    "operation": "Sale",
+    "location": "Centro, Neuquén Capital",
+    "address": "Av. Argentina 245, 6° B",
+    "coordinates": {
+      "lat": -38.951313,
+      "lng": -68.060174
     },
-    status: 'available'
+    "beds": 1,
+    "baths": 1,
+    "sqft": 48,
+    "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Departamento luminoso a metros del Monumento a San Martín, con balcón al frente, cocina separada y bajas expensas. Ideal primera vivienda o inversión para renta.",
+    "features": [
+      "Balcón",
+      "Ascensor",
+      "Apto crédito",
+      "Bajas expensas"
+    ],
+    "agent": {
+      "name": "Sofía Martínez",
+      "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: '4',
-    title: 'Duplex Renovado en Belgrano',
-    price: 320000,
-    currency: 'USD',
-    type: 'Apartment',
-    operation: 'Sale',
-    location: 'Belgrano, Buenos Aires',
-    coordinates: { lat: -34.561200, lng: -58.459000 },
-    beds: 3,
-    baths: 2,
-    sqft: 120,
-    imageUrl: 'https://picsum.photos/800/600?random=4',
-    images: [
-      'https://picsum.photos/800/600?random=4',
-      'https://picsum.photos/800/600?random=401',
-      'https://picsum.photos/800/600?random=402',
-      'https://picsum.photos/800/600?random=403'
-    ],
-    description: 'Excelente duplex con terraza propia, muy luminoso y silencioso. Cocina integrada y lavadero independiente.',
-    features: ['Terraza', 'Lavadero', 'Luminoso', 'Cerca de Subte'],
-    agent: {
-      name: 'Lucas Gomez',
-      photo: 'https://picsum.photos/100/100?random=13',
-      phone: '+54 11 4444 5555'
+    "id": "dpto-paseo-costa-3amb",
+    "title": "Departamento a estrenar en Paseo de la Costa",
+    "price": 135000,
+    "currency": "USD",
+    "type": "Apartment",
+    "operation": "Sale",
+    "location": "Paseo de la Costa, Neuquén Capital",
+    "address": "Av. Dr. Raúl Alfonsín 1100, 4° A",
+    "coordinates": {
+      "lat": -38.982036,
+      "lng": -68.060941
     },
-    status: 'available'
+    "beds": 2,
+    "baths": 2,
+    "sqft": 82,
+    "imageUrl": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Unidad a estrenar en edificio con amenities sobre la costanera del río Limay. Balcón terraza con parrilla, dos dormitorios en suite y cochera cubierta.",
+    "features": [
+      "Pileta en terraza",
+      "Gimnasio",
+      "SUM",
+      "Cochera cubierta",
+      "Balcón con parrilla"
+    ],
+    "agent": {
+      "name": "Lucas Gómez",
+      "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: '5',
-    title: 'Casona Antigua Reciclada',
-    price: 550000,
-    currency: 'USD',
-    type: 'House',
-    operation: 'Sale',
-    location: 'San Telmo, Buenos Aires',
-    coordinates: { lat: -34.621500, lng: -58.374000 },
-    beds: 5,
-    baths: 4,
-    sqft: 350,
-    imageUrl: 'https://picsum.photos/800/600?random=5',
-    images: [
-      'https://picsum.photos/800/600?random=5',
-      'https://picsum.photos/800/600?random=501',
-      'https://picsum.photos/800/600?random=502',
-      'https://picsum.photos/800/600?random=503',
-      'https://picsum.photos/800/600?random=504'
-    ],
-    description: 'Joya arquitectónica en el corazón de San Telmo. Pisos de pinotea, techos altos y patio central.',
-    features: ['Patio', 'Histórico', 'Techos Altos', 'Sótano'],
-    agent: {
-      name: 'Elena Quintero',
-      photo: 'https://picsum.photos/100/100?random=14',
-      phone: '+54 11 6666 7777'
+    "id": "casa-rincon-emilio-rio",
+    "title": "Casa en Rincón de Emilio a pasos del río",
+    "price": 189000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Rincón de Emilio, Neuquén Capital",
+    "address": "Los Álamos 340",
+    "coordinates": {
+      "lat": -38.9622,
+      "lng": -68.126531
     },
-    status: 'available'
+    "beds": 3,
+    "baths": 2,
+    "sqft": 165,
+    "imageUrl": "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Casa en barrio arbolado, a dos cuadras del balneario del río Limay. Living con hogar a leña, amplio parque y galería semicubierta.",
+    "features": [
+      "Hogar a leña",
+      "Parque",
+      "Galería",
+      "Cochera"
+    ],
+    "agent": {
+      "name": "Elena Quintero",
+      "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: '6',
-    title: 'Monoambiente Moderno',
-    price: 500,
-    currency: 'USD',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Villa Crespo, Buenos Aires',
-    coordinates: { lat: -34.599000, lng: -58.442000 },
-    beds: 1,
-    baths: 1,
-    sqft: 35,
-    imageUrl: 'https://picsum.photos/800/600?random=6',
-    images: [
-      'https://picsum.photos/800/600?random=6',
-      'https://picsum.photos/800/600?random=601'
-    ],
-    description: 'Ideal para estudiantes o primera vivienda. Edificio con laundry, SUM, seguridad y excelente ubicación en Villa Crespo.',
-    features: ['SUM', 'Laundry', 'Balcón', 'Bajas Expensas', 'Seguridad 24hs'],
-    agent: {
-      name: 'Javier Lopez',
-      photo: 'https://picsum.photos/100/100?random=15',
-      phone: '+54 11 8888 9999'
+    "id": "casa-rincon-club-campo",
+    "title": "Casa en Rincón Club de Campo con seguridad 24 h",
+    "price": 410000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Rincón Club de Campo, Neuquén Capital",
+    "address": "Lote 128, Rincón Club de Campo",
+    "coordinates": {
+      "lat": -38.950441,
+      "lng": -68.168274
     },
-    status: 'available'
+    "beds": 4,
+    "baths": 4,
+    "sqft": 340,
+    "imageUrl": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Residencia premium en barrio privado con golf, laguna y seguridad 24 h. Doble altura en el living, pileta climatizada y cochera para tres autos.",
+    "features": [
+      "Barrio privado",
+      "Pileta climatizada",
+      "Seguridad 24 h",
+      "Golf",
+      "Cochera triple"
+    ],
+    "agent": {
+      "name": "Camila Rodríguez",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: '7',
-    title: 'Piso Señorial en Recoleta',
-    price: 600000,
-    currency: 'USD',
-    type: 'Apartment',
-    operation: 'Sale',
-    location: 'Recoleta, Buenos Aires',
-    coordinates: { lat: -34.588800, lng: -58.390000 },
-    beds: 4,
-    baths: 3,
-    sqft: 200,
-    imageUrl: 'https://picsum.photos/800/600?random=7',
-    images: [
-      'https://picsum.photos/800/600?random=7',
-      'https://picsum.photos/800/600?random=701',
-      'https://picsum.photos/800/600?random=702'
-    ],
-    description: 'Departamento de categoría con gran recepción, pisos de roble y detalles de época.',
-    features: ['Cochera', 'Seguridad 24hs', 'Dependencia', 'Balcón'],
-    agent: {
-      name: 'Elena Quintero',
-      photo: 'https://picsum.photos/100/100?random=14',
-      phone: '+54 11 6666 7777'
+    "id": "duplex-villa-farrell",
+    "title": "Dúplex reciclado en Villa Farrell",
+    "price": 118000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Villa Farrell, Neuquén Capital",
+    "address": "Mitre 1350",
+    "coordinates": {
+      "lat": -38.943104,
+      "lng": -68.040385
     },
-    status: 'available'
+    "beds": 3,
+    "baths": 2,
+    "sqft": 120,
+    "imageUrl": "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Dúplex totalmente reciclado con aberturas de PVC, cocina nueva y patio con parrilla. Excelente ubicación cerca de la Universidad Nacional del Comahue.",
+    "features": [
+      "Patio con parrilla",
+      "Reciclado a nuevo",
+      "Cochera",
+      "Cerca de la UNCo"
+    ],
+    "agent": {
+      "name": "Martín Pérez",
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: '8',
-    title: 'Chalet Clásico en Olivos',
-    price: 380000,
-    currency: 'USD',
-    type: 'House',
-    operation: 'Sale',
-    location: 'Olivos, GBA Norte',
-    coordinates: { lat: -34.502000, lng: -58.485000 },
-    beds: 3,
-    baths: 2,
-    sqft: 180,
-    imageUrl: 'https://picsum.photos/800/600?random=8',
-    images: [
-      'https://picsum.photos/800/600?random=8',
-      'https://picsum.photos/800/600?random=801'
-    ],
-    description: 'Casa con jardín arbolado y mucha luz. Excelente ubicación residencial.',
-    features: ['Jardín', 'Parrilla', 'Cochera'],
-    agent: {
-      name: 'Martin Perez',
-      photo: 'https://picsum.photos/100/100?random=11',
-      phone: '+54 11 8765 4321'
+    "id": "terreno-bouquet-roldan",
+    "title": "Lote en Bouquet Roldán con todos los servicios",
+    "price": 62000,
+    "currency": "USD",
+    "type": "Land",
+    "operation": "Sale",
+    "location": "Bouquet Roldán, Neuquén Capital",
+    "address": "Godoy 2100",
+    "coordinates": {
+      "lat": -38.93401,
+      "lng": -68.089714
     },
-    status: 'available'
+    "beds": 0,
+    "baths": 0,
+    "sqft": 360,
+    "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Lote de 12 x 30 m en zona residencial consolidada, con gas, agua, cloacas y luz. Apto vivienda unifamiliar o dúplex.",
+    "features": [
+      "Todos los servicios",
+      "Escritura inmediata",
+      "Zona residencial"
+    ],
+    "agent": {
+      "name": "Sofía Martínez",
+      "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: '9',
-    title: 'Departamento ideal pareja',
-    price: 700,
-    currency: 'USD',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Caballito, Buenos Aires',
-    coordinates: { lat: -34.618600, lng: -58.441000 },
-    beds: 2,
-    baths: 1,
-    sqft: 55,
-    imageUrl: 'https://picsum.photos/800/600?random=9',
-    images: [
-      'https://picsum.photos/800/600?random=9',
-      'https://picsum.photos/800/600?random=901'
-    ],
-    description: 'Muy cómodo, cerca de subte Línea A y parque Rivadavia. Edificio con terraza y parrilla de uso común.',
-    features: ['Balcón', 'Cocina equipada', 'Luminoso', 'Terraza', 'Parrilla'],
-    agent: {
-      name: 'Lucas Gomez',
-      photo: 'https://picsum.photos/100/100?random=13',
-      phone: '+54 11 4444 5555'
+    "id": "oficina-area-centro-oeste",
+    "title": "Oficina profesional en Área Centro Oeste",
+    "price": 95000,
+    "currency": "USD",
+    "type": "Condo",
+    "operation": "Sale",
+    "location": "Área Centro Oeste, Neuquén Capital",
+    "address": "Juan B. Justo 380, 2° piso",
+    "coordinates": {
+      "lat": -38.949481,
+      "lng": -68.070918
     },
-    status: 'available'
+    "beds": 0,
+    "baths": 1,
+    "sqft": 64,
+    "imageUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Oficina en edificio corporativo con recepción, dos privados y sala de reuniones. Fibra óptica, aire acondicionado central y cochera.",
+    "features": [
+      "Aire acondicionado central",
+      "Fibra óptica",
+      "Recepción",
+      "Cochera"
+    ],
+    "agent": {
+      "name": "Lucas Gómez",
+      "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'duplex-roca-1300',
-    title: 'Duplex en alquiler – Calle Roca 1300, Neuquén',
-    price: 2200000,
-    currency: 'ARS',
-    type: 'House',
-    operation: 'Rent',
-    location: 'Centro Oeste, Neuquén',
-    coordinates: { lat: -38.951600, lng: -68.064100 },
-    beds: 2,
-    baths: 2,
-    sqft: 110,
-    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.53.jpeg',
-    images: [
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.53.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.52.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.51.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.50.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.49.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.48.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.47.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-20-at-13.25.46.jpeg'
-    ],
-    description: 'Excelente duplex en alquiler ubicado estratégicamente en calle Roca 1300, en el Área Centro Oeste de Neuquén Capital. Cuenta con dos amplios dormitorios y un espacio adicional de oficina que ofrece la posibilidad de acondicionarlo como un dormitorio pequeño. Dispone de un toilette de recepción y un baño completo en planta alta. Cocina independiente totalmente equipada, comedor diario, living luminoso, garage privado y un cómodo balcón al frente.',
-    features: ['Dos Dormitorios', 'Oficina / Estudio', 'Toilette', 'Baño completo', 'Cocina', 'Comedor', 'Living', 'Garage', 'Balcón', 'Excelente Ubicación'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "casa-plottier-familiar",
+    "title": "Casa familiar con parque en Plottier",
+    "price": 142000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Centro, Plottier",
+    "address": "Ruta 22 y Los Tilos",
+    "coordinates": {
+      "lat": -38.966083,
+      "lng": -68.234127
     },
-    status: 'available'
+    "beds": 3,
+    "baths": 2,
+    "sqft": 175,
+    "imageUrl": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Casa en barrio tranquilo de Plottier, con parque de 600 m², frutales, quincho y pileta. A 15 minutos del centro de Neuquén.",
+    "features": [
+      "Pileta",
+      "Quincho",
+      "Frutales",
+      "Parque de 600 m²"
+    ],
+    "agent": {
+      "name": "Elena Quintero",
+      "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'dpto-tucuman-71',
-    title: 'Departamento un dormitorio – Neuquen',
-    price: 1100000,
-    currency: 'ARS',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.951200, lng: -68.058500 },
-    beds: 1,
-    baths: 1,
-    sqft: 50,
-    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.38-2.jpeg',
-    images: [
-      'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.38-2.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.39-1.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.38-1.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2024/10/WhatsApp-Image-2018-10-01-at-17.06.39-2.jpeg'
-    ],
-    description: 'Departamento de un dormitorio en alquiler ubicado en Tucumán 71, en la Zona Centro de Neuquén Capital. Cuenta con un baño completo, living comedor luminoso, cocina integrada, balcón al contrafrente y calefacción por caldera individual. Sin cochera.',
-    features: ['Un Dormitorio', 'Un Baño Completo', 'Balcón', 'Calefacción por Caldera', 'Contrafrente', 'Zona Centro'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "casa-centenario-a-estrenar",
+    "title": "Casa a estrenar en Centenario",
+    "price": 98000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Centro, Centenario",
+    "address": "Calle 25 de Mayo 620",
+    "coordinates": {
+      "lat": -38.82589,
+      "lng": -68.135427
     },
-    status: 'available'
+    "beds": 2,
+    "baths": 1,
+    "sqft": 105,
+    "imageUrl": "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Casa nueva con terminaciones de primera, cocina integrada y patio. Apta crédito hipotecario.",
+    "features": [
+      "A estrenar",
+      "Apto crédito",
+      "Patio",
+      "Cochera"
+    ],
+    "agent": {
+      "name": "Camila Rodríguez",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'duplex-matheu-251',
-    title: 'Duplex Dos Dormitorios',
-    price: 1200000,
-    currency: 'ARS',
-    type: 'House',
-    operation: 'Rent',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.948000, lng: -68.056000 },
-    beds: 2,
-    baths: 2,
-    sqft: 85,
-    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.38-2.jpeg',
-    images: [
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.38-2.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.39-2.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.38-1.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-06-at-14.10.39-1.jpeg'
-    ],
-    description: 'Excelente duplex de dos dormitorios ubicado estratégicamente en calle Matheu Domingo N° 251, Neuquén Capital. En planta baja cuenta con cocina, living comedor, baño de servicio/toilette, patio pequeño y entrada para auto. El primer piso posee dos acogedores dormitorios y un baño completo. Ubicación inmejorable a solo una cuadra del hipermercado COTO y dos cuadras de la Avenida Argentina.',
-    features: ['Dos Dormitorios', 'Baño de servicio', 'Patio Pequeño', 'Entrada para auto', 'Cerca de Hipermercado COTO', 'Dos cuadras de Av. Argentina'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "lote-vista-alegre-chacra",
+    "title": "Chacra productiva en Vista Alegre",
+    "price": 155000,
+    "currency": "USD",
+    "type": "Land",
+    "operation": "Sale",
+    "location": "Vista Alegre Norte, Vista Alegre",
+    "address": "Ruta Provincial 7, km 12",
+    "coordinates": {
+      "lat": -38.727132,
+      "lng": -68.161683
     },
-    status: 'available'
+    "beds": 0,
+    "baths": 0,
+    "sqft": 40000,
+    "imageUrl": "https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Chacra de 4 hectáreas con derecho de riego, montes frutales en producción y galpón. Ideal emprendimiento productivo o turismo rural.",
+    "features": [
+      "Derecho de riego",
+      "Frutales en producción",
+      "Galpón",
+      "4 hectáreas"
+    ],
+    "agent": {
+      "name": "Martín Pérez",
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'duplex-pilar-3921',
-    title: 'Duplex – tres dormitorios',
-    price: 1400000,
-    currency: 'ARS',
-    type: 'House',
-    operation: 'Rent',
-    location: 'Canal V, Neuquén',
-    coordinates: { lat: -38.958000, lng: -68.125000 },
-    beds: 3,
-    baths: 2,
-    sqft: 115,
-    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.08.jpeg',
-    images: [
-      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.08.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.12.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.09.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.10.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2024/05/WhatsApp-Image-2024-05-27-at-15.19.11.jpeg'
-    ],
-    description: 'Hermoso y amplio duplex de tres dormitorios ubicado en la calle Pilar 3921, en el barrio Canal V, Neuquén Capital. Cuenta con dos baños completos, cocina equipada, living acogedor y cochera privada. Ideal para familias que busquen tranquilidad y comodidad en una zona residencial estupenda.',
-    features: ['Tres Dormitorios', 'Dos Baños', 'Cochera', 'Canal V', 'Ubicación Residencial', 'Amplitud y Luminosidad'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "casa-cutral-co",
+    "title": "Casa de tres dormitorios en Cutral Có",
+    "price": 72000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Centro, Cutral Có",
+    "address": "Av. del Trabajo 950",
+    "coordinates": {
+      "lat": -38.937046,
+      "lng": -69.233658
     },
-    status: 'available'
+    "beds": 3,
+    "baths": 1,
+    "sqft": 130,
+    "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Casa en zona céntrica de Cutral Có, con patio, cochera y local al frente con potencial comercial.",
+    "features": [
+      "Local al frente",
+      "Cochera",
+      "Patio"
+    ],
+    "agent": {
+      "name": "Sofía Martínez",
+      "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'dpto-carlos-h-rodriguez',
-    title: 'Dpto Carlos H Rodriguez',
-    price: 1150000,
-    currency: 'ARS',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.951500, lng: -68.062000 },
-    beds: 1,
-    baths: 1,
-    sqft: 48,
-    imageUrl: 'https://picsum.photos/800/600?random=88',
-    images: [
-      'https://picsum.photos/800/600?random=88',
-      'https://picsum.photos/800/600?random=89',
-      'https://picsum.photos/800/600?random=90'
-    ],
-    description: 'Departamento en alquiler ubicado sobre calle Carlos H Rodriguez 524, en el prestigioso microcentro de Neuquén Capital. Excelente unidad de un dormitorio con cocina comedor, baño de servicio completo y servicio de seguridad disponible. Ideal por su excelente conectividad a todos los centros comerciales y administrativos de la ciudad.',
-    features: ['Un Dormitorio', 'Cocina Comedor', 'Un Baño', 'Seguridad', 'Zona Centro', 'Ideal Estudiantes/Profesionales'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "dpto-zapala-centro",
+    "title": "Departamento céntrico en Zapala",
+    "price": 58000,
+    "currency": "USD",
+    "type": "Apartment",
+    "operation": "Sale",
+    "location": "Centro, Zapala",
+    "address": "Av. San Martín 410, 1° A",
+    "coordinates": {
+      "lat": -38.900732,
+      "lng": -70.051871
     },
-    status: 'available'
+    "beds": 2,
+    "baths": 1,
+    "sqft": 62,
+    "imageUrl": "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Departamento de dos dormitorios en el centro de Zapala, cerca de comercios y servicios. Calefacción central.",
+    "features": [
+      "Calefacción central",
+      "Céntrico",
+      "Balcón"
+    ],
+    "agent": {
+      "name": "Lucas Gómez",
+      "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'terreno-villa-maria',
-    title: 'Terreno listo para construir – Neuquén',
-    price: 80000,
-    currency: 'USD',
-    type: 'Land',
-    operation: 'Sale',
-    location: 'Villa María, Neuquén',
-    coordinates: { lat: -38.9620, lng: -68.0515 },
-    beds: 0,
-    baths: 0,
-    sqft: 271,
-    imageUrl: 'https://picsum.photos/800/600?random=111',
-    images: [
-      'https://picsum.photos/800/600?random=111',
-      'https://picsum.photos/800/600?random=112',
-      'https://picsum.photos/800/600?random=113'
-    ],
-    description: 'Se vende excelente terreno de 271,3 m², ubicado en el Barrio Villa María, una zona estratégica que combina entorno residencial y comercial. Ubicación en San Pedro 1348 – Neuquén – Listo para construir. Cuenta con VEP vigente, permisos aprobados, escritura al día, movimiento de suelo y compactación ya realizado.',
-    features: ['Listo para Construir', 'VEP Vigente', 'Permisos Aprobados', 'Escritura al día', 'Movimiento de Suelo Hecho', 'Compactación Realizada', 'Barrio Villa María'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "terreno-anelo-industrial",
+    "title": "Lote industrial en Añelo, Vaca Muerta",
+    "price": 230000,
+    "currency": "USD",
+    "type": "Land",
+    "operation": "Sale",
+    "location": "Añelo",
+    "address": "Parque Industrial Añelo, Lote 14",
+    "coordinates": {
+      "lat": -38.356954,
+      "lng": -68.787647
     },
-    status: 'available'
+    "beds": 0,
+    "baths": 0,
+    "sqft": 5000,
+    "imageUrl": "https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Lote de 5.000 m² en el parque industrial, sobre ruta 7, ideal para base operativa o logística de empresas de servicios petroleros.",
+    "features": [
+      "Zona industrial",
+      "Acceso por Ruta 7",
+      "5.000 m²"
+    ],
+    "agent": {
+      "name": "Elena Quintero",
+      "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'dpto-bouquet-roldan-537',
-    title: 'Dpto dos dormitorios – Bouquet Roldan 537, Neuquén',
-    price: 135000,
-    currency: 'USD',
-    type: 'Apartment',
-    operation: 'Sale',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.9502, lng: -68.0691 },
-    beds: 2,
-    baths: 2,
-    sqft: 78,
-    imageUrl: 'https://picsum.photos/800/600?random=114',
-    images: [
-      'https://picsum.photos/800/600?random=114',
-      'https://picsum.photos/800/600?random=115',
-      'https://picsum.photos/800/600?random=116'
-    ],
-    description: 'Departamento ubicado en Bouquet Roldán 537, Neuquén. Cuenta con dos dormitorios, dos baños, cocina integrada, un cómodo living comedor muy luminoso, calefacción por losa radiante y un balcón al frente. Incluye cochera privada. El edificio cuenta con ascensor moderno, servicio de limpieza y seguridad en una excelente zona de la ciudad.',
-    features: ['Dos Dormitorios', 'Dos Baños', 'Losa Radiante', 'Balcón al frente', 'Cochera privada', 'Ascensor', 'Cerca de Comercios'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "casa-rincon-sauces",
+    "title": "Casa con local en Rincón de los Sauces",
+    "price": 88000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Rincón de los Sauces",
+    "address": "Av. Petroleros 300",
+    "coordinates": {
+      "lat": -37.388889,
+      "lng": -68.931021
     },
-    status: 'available'
+    "beds": 3,
+    "baths": 2,
+    "sqft": 150,
+    "imageUrl": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Vivienda con salón comercial integrado, ideal para emprendimiento familiar en una de las ciudades de mayor crecimiento de la provincia.",
+    "features": [
+      "Salón comercial",
+      "Cochera",
+      "Patio"
+    ],
+    "agent": {
+      "name": "Camila Rodríguez",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'casa-alta-barda-657',
-    title: 'Casa: Las Caléndulas 657, Alta Barda',
-    price: 185000,
-    currency: 'USD',
-    type: 'House',
-    operation: 'Sale',
-    location: 'Alta Barda, Neuquén',
-    coordinates: { lat: -38.9312, lng: -68.0652 },
-    beds: 3,
-    baths: 1,
-    sqft: 150,
-    imageUrl: 'https://picsum.photos/800/600?random=117',
-    images: [
-      'https://picsum.photos/800/600?random=117',
-      'https://picsum.photos/800/600?random=118',
-      'https://picsum.photos/800/600?random=119'
-    ],
-    description: 'Espectacular casa de tres dormitorios ubicada en calle Las Caléndulas 657, emblemático Barrio Alta Barda de Neuquén Capital. Cuenta con living comedor amplio, cocina integrada de calidad, un baño completo, lavadero independiente, hermoso patio parquizado y parrilla. Posee entrada apta para cuatro o más vehículos. Propiedad muy sólida en una zona súper tranquila y residencial, con un lote de 627 m² y 150 m² cubiertos. Se acepta propiedad de menor valor.',
-    features: ['Tres Dormitorios', 'Baño Completo', 'Patio Amplio', 'Parrilla', 'Lote de 627 m2', 'Entrada p/ 4 Vehículos', 'Lavadero Independiente', 'Alta Barda'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "cabana-san-martin-andes",
+    "title": "Cabaña de montaña en San Martín de los Andes",
+    "price": 295000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Centro, San Martín de los Andes",
+    "address": "Perito Moreno 1250",
+    "coordinates": {
+      "lat": -40.156818,
+      "lng": -71.356898
     },
-    status: 'available'
+    "beds": 3,
+    "baths": 2,
+    "sqft": 160,
+    "imageUrl": "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Cabaña de madera y piedra con vista al lago Lácar, hogar a leña, deck y jardín con árboles nativos. Ideal vivienda o renta turística.",
+    "features": [
+      "Vista al lago",
+      "Hogar a leña",
+      "Deck",
+      "Renta turística"
+    ],
+    "agent": {
+      "name": "Martín Pérez",
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'terreno-santa-cruz-345',
-    title: 'Terreno en Centro de Neuquén',
-    price: 210000,
-    currency: 'USD',
-    type: 'Land',
-    operation: 'Sale',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.9556, lng: -68.0573 },
-    beds: 0,
-    baths: 0,
-    sqft: 400,
-    imageUrl: 'https://picsum.photos/800/600?random=120',
-    images: [
-      'https://picsum.photos/800/600?random=120',
-      'https://picsum.photos/800/600?random=121'
-    ],
-    description: 'Excelente terreno a la venta en calle Santa Cruz N° 345, en el corazón del Centro Sur de Neuquén Capital. Zona altamente comercial e ideal para desarrolladoras inmobiliarias. Cuenta con unas excelentes medidas de 10x40 metros (400 m² totales) con factibilidad constructiva.',
-    features: ['Terreno de 10x40', 'Zona Comercial', 'Ideal Desarrolladores', 'Centro Sur Neuquén', 'Servicios Completos', 'Lote Comercial'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "casa-chapelco-golf",
+    "title": "Casa en Chapelco Golf & Resort",
+    "price": 520000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Loma Atravesada, San Martín de los Andes",
+    "address": "Chapelco Golf & Resort, Lote 52",
+    "coordinates": {
+      "lat": -40.172523,
+      "lng": -71.331352
     },
-    status: 'available'
+    "beds": 4,
+    "baths": 4,
+    "sqft": 310,
+    "imageUrl": "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Casa de diseño en barrio cerrado con cancha de golf, a minutos del cerro Chapelco. Grandes ventanales, calefacción por losa y garage doble.",
+    "features": [
+      "Barrio cerrado",
+      "Golf",
+      "Losa radiante",
+      "Vista a la montaña"
+    ],
+    "agent": {
+      "name": "Sofía Martínez",
+      "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'duplex-hilario-cuadros',
-    title: 'Duplex: Hilario Cuadros 2121, Cumelén',
-    price: 128000,
-    currency: 'USD',
-    type: 'House',
-    operation: 'Sale',
-    location: 'Cumelén, Neuquén',
-    coordinates: { lat: -38.9482, lng: -68.0850 },
-    beds: 2,
-    baths: 2,
-    sqft: 92,
-    imageUrl: 'https://picsum.photos/800/600?random=122',
-    images: [
-      'https://picsum.photos/800/600?random=122',
-      'https://picsum.photos/800/600?random=123',
-      'https://picsum.photos/800/600?random=124'
-    ],
-    description: 'Dúplex de diseño y categoría en calle Hilario Cuadros 2121, Neuquén Capital. Ubicación estratégica en el tranquilo barrio de Cumelén, con excelente conectividad, rodeado de servicios y comercios, y frente a escuelas de primer nivel. Distribuido en dos plantas: cuenta con dos dormitorios muy cómodos en planta alta, uno de ellos con baño en suite, cocina equipada, living luminoso, patio privado y entrada para vehículo.',
-    features: ['Dos Dormitorios', 'Baño en Suite', 'Barrio Cumelén', 'Frente a Escuelas', 'Acceso Rápido', 'Patio Privado', 'Cochera'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "terreno-villa-la-angostura",
+    "title": "Lote con bosque en Villa La Angostura",
+    "price": 125000,
+    "currency": "USD",
+    "type": "Land",
+    "operation": "Sale",
+    "location": "El Cruce, Villa La Angostura",
+    "address": "Barrio Puerto Manzano",
+    "coordinates": {
+      "lat": -40.760157,
+      "lng": -71.646979
     },
-    status: 'available'
+    "beds": 0,
+    "baths": 0,
+    "sqft": 1200,
+    "imageUrl": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Lote de 1.200 m² con bosque nativo y vista parcial al lago Nahuel Huapi. Servicios de luz y agua en el frente.",
+    "features": [
+      "Bosque nativo",
+      "Vista al lago",
+      "Luz y agua"
+    ],
+    "agent": {
+      "name": "Lucas Gómez",
+      "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'predio-perticone-2000',
-    title: 'Predio de 8000 m² – Excelente Ubicación',
-    price: 2450000,
-    currency: 'USD',
-    type: 'Land',
-    operation: 'Sale',
-    location: 'Eugenio Perticone, Neuquén',
-    coordinates: { lat: -38.9568, lng: -68.0380 },
-    beds: 0,
-    baths: 0,
-    sqft: 8000,
-    imageUrl: 'https://picsum.photos/800/600?random=125',
-    images: [
-      'https://picsum.photos/800/600?random=125',
-      'https://picsum.photos/800/600?random=126',
-      'https://picsum.photos/800/600?random=127'
-    ],
-    description: 'Oportunidad única para emprendedores, pymes o grandes empresas de la región. Venta de predio industrial/comercial ubicado sobre el principal corredor de Neuquén: calle Eugenio Perticone al 2000 (Ruta 22). Con una superficie total aproximada de 8.000 m², incluye amplios depósitos industriales, oficinas funcionales totalmente listas para operar y una generosa playa de maniobras para camiones de gran porte. Ubicación privilegiada de accesos ultrarrápidos.',
-    features: ['Lote de 8000 m2', 'Eugenio Perticone', 'Ruta 22', 'Depósitos Cubiertos', 'Oficinas Listas', 'Playa de Maniobras', 'Acceso Industrial'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "cabana-villa-pehuenia",
+    "title": "Cabaña frente al lago en Villa Pehuenia",
+    "price": 175000,
+    "currency": "USD",
+    "type": "House",
+    "operation": "Sale",
+    "location": "Villa Pehuenia",
+    "address": "Península Los Coihues",
+    "coordinates": {
+      "lat": -38.885487,
+      "lng": -71.171316
     },
-    status: 'available'
+    "beds": 2,
+    "baths": 1,
+    "sqft": 95,
+    "imageUrl": "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Cabaña con acceso al lago Aluminé, rodeada de pehuenes. Excelente opción de inversión turística con alta demanda en temporada.",
+    "features": [
+      "Frente al lago",
+      "Bosque de pehuenes",
+      "Inversión turística"
+    ],
+    "agent": {
+      "name": "Elena Quintero",
+      "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'dpto-mendoza-450',
-    title: 'Departamento de Categoría – Mendoza 450',
-    price: 1300000,
-    currency: 'ARS',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Santa Genoveva, Neuquén',
-    coordinates: { lat: -38.951000, lng: -68.049000 },
-    beds: 2,
-    baths: 1,
-    sqft: 70,
-    imageUrl: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Hermosa unidad en Alquiler en el selecto barrio Santa Genoveva de Neuquén Capital. Edificio de categoría sobre calle Mendoza, seguridad digital, cochera propia techada, amplio balcón al frente, calefacción por radiadores, dos dormitorios con placares empotrados completos, cocina comedor y un baño de diseño moderno.',
-    features: ['Dos dormitorios', 'Santa Genoveva', 'Cochera techada', 'Seguridad digital', 'Balcón al frente', 'Calefacción central'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-dpto-centro-1dorm",
+    "title": "Departamento de 1 dormitorio en el centro",
+    "price": 650000,
+    "currency": "ARS",
+    "type": "Apartment",
+    "operation": "Rent",
+    "location": "Centro, Neuquén Capital",
+    "address": "Rivadavia 180, 3° C",
+    "coordinates": {
+      "lat": -38.951975,
+      "lng": -68.060702
     },
-    status: 'available'
+    "beds": 1,
+    "baths": 1,
+    "sqft": 45,
+    "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Departamento amoblado a una cuadra de la avenida Argentina, ideal para profesionales. Expensas incluidas.",
+    "features": [
+      "Amoblado",
+      "Expensas incluidas",
+      "Ascensor"
+    ],
+    "agent": {
+      "name": "Camila Rodríguez",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'local-av-argentina-800',
-    title: 'Local Comercial Premium – Av. Argentina 800',
-    price: 3500000,
-    currency: 'ARS',
-    type: 'Condo',
-    operation: 'Rent',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.946500, lng: -68.058000 },
-    beds: 0,
-    baths: 2,
-    sqft: 180,
-    imageUrl: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Importante local comercial en alquiler ubicado sobre el eje comercial de Avenida Argentina. Gran vidriera de doble altura con excelente exposición de marca, recepción espaciosa, dos baños aptos para el público, kitchenette y oficinas de administración en entrepiso. Totalmente acondicionado para banca, showroom o franquicias gastronómicas.',
-    features: ['Ubicación AAA', 'Vidriera doble altura', 'Kitchenette', 'Oficina en entrepiso', 'Apto Franquicias', 'Suministro trifásico'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-dpto-santa-genoveva",
+    "title": "Departamento de 2 dormitorios en Santa Genoveva",
+    "price": 820000,
+    "currency": "ARS",
+    "type": "Apartment",
+    "operation": "Rent",
+    "location": "Santa Genoveva, Neuquén Capital",
+    "address": "Perticone 950, 2° B",
+    "coordinates": {
+      "lat": -38.942145,
+      "lng": -68.077408
     },
-    status: 'available'
+    "beds": 2,
+    "baths": 1,
+    "sqft": 68,
+    "imageUrl": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Departamento luminoso con balcón, en zona residencial con fácil acceso al centro y a la Ruta 7.",
+    "features": [
+      "Balcón",
+      "Cochera",
+      "Lavadero"
+    ],
+    "agent": {
+      "name": "Martín Pérez",
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'dpto-leloir-plaza-700',
-    title: 'Semipiso Premium Leloir - Edificio Leloir Plaza',
-    price: 1800000,
-    currency: 'ARS',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Área de Alta Gama, Neuquén',
-    coordinates: { lat: -38.942200, lng: -68.053500 },
-    beds: 1,
-    baths: 1,
-    sqft: 65,
-    imageUrl: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Exclusivo semipiso de 1 dormitorio en Alquiler ubicado en el Corredor Leloir (Edificio Leloir Plaza). Posee living con vista panorámica inigualable de la barda y río, pisos de porcelanato y madera pre-polished, cocina con amoblamientos de diseño marca Reno, vestidor completo, cochera subterránea, terraza con piscina, salón de usos múltiples y gimnasio con sauna.',
-    features: ['Leloir Plaza', 'Piscina y Gym', 'Cochera subterránea', 'Vista Panorámica', 'SUM', 'Vigilancia 24hs'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-casa-alta-barda",
+    "title": "Casa de 3 dormitorios en Alta Barda",
+    "price": 1450000,
+    "currency": "ARS",
+    "type": "House",
+    "operation": "Rent",
+    "location": "Alta Barda, Neuquén Capital",
+    "address": "Los Cipreses 455",
+    "coordinates": {
+      "lat": -38.935547,
+      "lng": -68.064905
     },
-    status: 'available'
+    "beds": 3,
+    "baths": 2,
+    "sqft": 190,
+    "imageUrl": "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Casa con jardín, parrilla y cochera doble, en barrio tranquilo con vista a la ciudad.",
+    "features": [
+      "Jardín",
+      "Parrilla",
+      "Cochera doble",
+      "Apto mascotas"
+    ],
+    "agent": {
+      "name": "Sofía Martínez",
+      "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'dpto-santiago-320',
-    title: 'Depto un dormitorio - Santiago del Estero 320',
-    price: 950000,
-    currency: 'ARS',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.953100, lng: -68.067000 },
-    beds: 1,
-    baths: 1,
-    sqft: 45,
-    imageUrl: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Moderno departamento de 1 dormitorio en el centro de la ciudad de Neuquén. Dispone de cocina semi-integrada con barra desayunadora, dormitorio con moderno placard corredizo, baño completo con bañera, y luminoso balcón con vista al contrafrente urbano. Bajos costos de expensas, ideal para profesionales independientes.',
-    features: ['Un Dormitorio', 'Bajas Expensas', 'Cocina semi-integrada', 'Balcón', 'A metros de Sanatorio'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-dpto-paseo-costa",
+    "title": "Departamento con amenities en Paseo de la Costa",
+    "price": 1100000,
+    "currency": "ARS",
+    "type": "Apartment",
+    "operation": "Rent",
+    "location": "Paseo de la Costa, Neuquén Capital",
+    "address": "Av. Dr. Raúl Alfonsín 1350, 7° A",
+    "coordinates": {
+      "lat": -38.978298,
+      "lng": -68.057999
     },
-    status: 'available'
+    "beds": 2,
+    "baths": 2,
+    "sqft": 80,
+    "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Unidad con vista al río Limay en edificio con pileta, gimnasio y seguridad.",
+    "features": [
+      "Pileta",
+      "Gimnasio",
+      "Seguridad",
+      "Vista al río"
+    ],
+    "agent": {
+      "name": "Lucas Gómez",
+      "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'casa-rincon-emilio',
-    title: 'Fabulosa Casa de Categoría – Rincón de Emilio',
-    price: 3200000,
-    currency: 'ARS',
-    type: 'House',
-    operation: 'Rent',
-    location: 'Rincón de Emilio, Neuquén',
-    coordinates: { lat: -38.932000, lng: -68.042000 },
-    beds: 3,
-    baths: 3,
-    sqft: 220,
-    imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Importante propiedad de categoría en Alquiler en el residencial barrio Rincón de Emilio, Neuquén. Desarrollada en dos plantas, cuenta con 3 dormitorios súper amplios (principal master suite con enorme vestidor), gran living estar con hogar a leña, cocina de estilo gastronómico independiente con isla de mármol, inmenso jardín parquizado con riego automatizado, piscina climatizada con solarium y quincho cerrado con gran parrilla y asador.',
-    features: ['Master Suite', 'Piscina Climatizada', 'Hogar a leña', 'Quincho cerrado', 'Gran jardín', 'Residencial y Seguro', 'Asador'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-local-avenida-argentina",
+    "title": "Local comercial sobre avenida Argentina",
+    "price": 1900000,
+    "currency": "ARS",
+    "type": "Condo",
+    "operation": "Rent",
+    "location": "Centro, Neuquén Capital",
+    "address": "Av. Argentina 520",
+    "coordinates": {
+      "lat": -38.949764,
+      "lng": -68.060796
     },
-    status: 'available'
+    "beds": 0,
+    "baths": 1,
+    "sqft": 90,
+    "imageUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Local a la calle con vidriera de 8 m en el corredor comercial más transitado de la ciudad.",
+    "features": [
+      "Vidriera de 8 m",
+      "Alto tránsito",
+      "Depósito"
+    ],
+    "agent": {
+      "name": "Elena Quintero",
+      "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'dpto-alderete-800',
-    title: 'Monoambiente Premium Amoblado – Calle Alderete',
-    price: 850000,
-    currency: 'ARS',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Centro Este, Neuquén',
-    coordinates: { lat: -38.952200, lng: -68.051000 },
-    beds: 1,
-    baths: 1,
-    sqft: 38,
-    imageUrl: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Amplio monoambiente divisible y completamente amoblado en Alquiler. Excelente ubicación sobre calle Alderete en el Centro Este. Se encuentra equipado de primer nivel con sommier de dos plazas, TV Smart de 50\'\', juego de comedor, heladera con freezer, aire acondicionado frío/calor, vajilla completa. Edificio con laundry común y terraza.',
-    features: ['Totalmente amoblado', 'Smart TV', 'Aire Frío/Calor', 'Lavadero común', 'Apto Alquiler Temporal', 'Excelente Estado'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-oficina-confluencia",
+    "title": "Oficina en Confluencia",
+    "price": 780000,
+    "currency": "ARS",
+    "type": "Condo",
+    "operation": "Rent",
+    "location": "Confluencia, Neuquén Capital",
+    "address": "Sarmiento 2400, 1° piso",
+    "coordinates": {
+      "lat": -38.970159,
+      "lng": -68.033055
     },
-    status: 'available'
+    "beds": 0,
+    "baths": 1,
+    "sqft": 55,
+    "imageUrl": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Oficina equipada con dos ambientes, kitchenette y estacionamiento para clientes.",
+    "features": [
+      "Equipada",
+      "Estacionamiento",
+      "Kitchenette"
+    ],
+    "agent": {
+      "name": "Camila Rodríguez",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'local-olascoaga-1200',
-    title: 'Local Comercial – Avenida Olascoaga al 1200',
-    price: 2600000,
-    currency: 'ARS',
-    type: 'Condo',
-    operation: 'Rent',
-    location: 'Paseo de la Costa, Neuquén',
-    coordinates: { lat: -38.968000, lng: -68.059000 },
-    beds: 0,
-    baths: 1,
-    sqft: 90,
-    imageUrl: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Local sobre el principal corredor gastronómico de Av. Olascoaga, a pocas cuadras de las costaneras del Paseo de la Costa. Cuenta con planta libre con excelente iluminación, cielorraso suspendido, pisos de cemento micro-alisado, baño completo y kitchenette en la parte posterior. Aprobado para diversos ramos comerciales, incluidas cafetería y retail.',
-    features: ['Olascoaga Sur', 'Zona Comercial/Deportiva', 'Kitchenette', 'Micro-alisado', 'Paseo Costero'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-casa-plottier",
+    "title": "Casa con pileta en Plottier",
+    "price": 1200000,
+    "currency": "ARS",
+    "type": "House",
+    "operation": "Rent",
+    "location": "Centro, Plottier",
+    "address": "Los Ceibos 210",
+    "coordinates": {
+      "lat": -38.967355,
+      "lng": -68.231243
     },
-    status: 'available'
+    "beds": 3,
+    "baths": 2,
+    "sqft": 160,
+    "imageUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Casa con parque y pileta en barrio residencial de Plottier, ideal para familias.",
+    "features": [
+      "Pileta",
+      "Parque",
+      "Cochera"
+    ],
+    "agent": {
+      "name": "Martín Pérez",
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'oficina-belgrano-350',
-    title: 'Oficina Corporativa en Planta Alta – Belgrano 350',
-    price: 1500000,
-    currency: 'ARS',
-    type: 'Condo',
-    operation: 'Rent',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.950700, lng: -68.061000 },
-    beds: 0,
-    baths: 2,
-    sqft: 110,
-    imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Oficina corporativa en alquiler ubicada en el centro de Neuquén Capital sobre calle Belgrano. Se compone de un gran salón central que permite divisiones modulares para 8 a 10 puestos de trabajo, despacho principal privado de gerencia con baño privado, sala de reuniones vidriada, segundo baño común, y kichenette equipada para Break. Aire acondicionado central frío/calor.',
-    features: ['Centro de Neuquén', 'Sala de reuniones', 'Despacho Privado', 'Climatización Central', 'Kitchenette Break', 'Estudios/Consultoras'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-dpto-anelo",
+    "title": "Departamento para personal petrolero en Añelo",
+    "price": 1350000,
+    "currency": "ARS",
+    "type": "Apartment",
+    "operation": "Rent",
+    "location": "Añelo",
+    "address": "Calle Los Pozos 80",
+    "coordinates": {
+      "lat": -38.357184,
+      "lng": -68.788388
     },
-    status: 'available'
+    "beds": 2,
+    "baths": 1,
+    "sqft": 60,
+    "imageUrl": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Departamento amoblado y equipado, ideal para equipos de trabajo de Vaca Muerta. Contrato corporativo disponible.",
+    "features": [
+      "Amoblado",
+      "Contrato corporativo",
+      "Wifi"
+    ],
+    "agent": {
+      "name": "Sofía Martínez",
+      "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'dpto-rioja-600',
-    title: 'Duplex Luminoso Centro – Calle Rioja 600',
-    price: 1450000,
-    currency: 'ARS',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.949500, lng: -68.063500 },
-    beds: 2,
-    baths: 2,
-    sqft: 85,
-    imageUrl: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Unidad tipo duplex en los últimos pisos del edificio céntrico sobre calle Rioja. En planta baja, amplio living luminoso con gran vista, baño de servicio, cocina semi-integrada y balcón cubierto. En planta alta se encuentran dos hermosos dormitorios con pisos de madera flotante e iluminación Velux cenital y baño principal con hidromasaje. Cochera opcional.',
-    features: ['Dos niveles', 'Hidromasaje', 'Iluminación cenital', 'Vistas al Centro', 'Losa Radiante', 'Ascensores modernos'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-cabana-san-martin",
+    "title": "Cabaña anual en San Martín de los Andes",
+    "price": 1250000,
+    "currency": "ARS",
+    "type": "House",
+    "operation": "Rent",
+    "location": "Centro, San Martín de los Andes",
+    "address": "Barrio El Arenal",
+    "coordinates": {
+      "lat": -40.160886,
+      "lng": -71.352054
     },
-    status: 'available'
+    "beds": 2,
+    "baths": 1,
+    "sqft": 85,
+    "imageUrl": "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=75"
+    ],
+    "description": "Cabaña de madera con calefacción a leña y deck con vista a la montaña, para alquiler anual.",
+    "features": [
+      "Vista a la montaña",
+      "Hogar a leña",
+      "Deck"
+    ],
+    "agent": {
+      "name": "Lucas Gómez",
+      "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
+    },
+    "status": "available"
   },
   {
-    id: 'casa-bocas-limay',
-    title: 'Moderna Propiedad – Barrio Rincón del Limay',
-    price: 2900000,
-    currency: 'ARS',
-    type: 'House',
-    operation: 'Rent',
-    location: 'Rincón del Limay, Neuquén',
-    coordinates: { lat: -38.975000, lng: -68.058000 },
-    beds: 3,
-    baths: 3,
-    sqft: 195,
-    imageUrl: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1602941525421-8f8b81d3edbb?auto=format&fit=crop&w=800&q=80'
-    ],
-    description: 'Elegante y moderna propiedad residencial en Alquiler en el barrio cerrado Bocas del Limay. Cuenta con tres confortables dormitorios (uno en suite en planta baja), cocina totalmente equipada ultra moderna comunicada con el living por una barra minimalista, amplia galería techada con deck y parrilla empotrada, piscina climatizada con vista al bosque perimetral, calefacción central e internet por fibra óptica.',
-    features: ['Barrio Cerrado', 'Piscina Climatizada', 'Parrilla en Galería', 'Suite en Planta Baja', 'Deck de madera', 'Calefacción Central'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "id": "alquiler-casa-junin",
+    "title": "Casa en Junín de los Andes",
+    "price": 850000,
+    "currency": "ARS",
+    "type": "House",
+    "operation": "Rent",
+    "location": "Junín de los Andes",
+    "address": "Coronel Suárez 340",
+    "coordinates": {
+      "lat": -39.948283,
+      "lng": -71.068816
     },
-    status: 'available'
-  },
-  {
-    id: 'dpto-entre-rios-935',
-    title: 'Departamento dos dormitorios – Entre Ríos 935, Neuquén',
-    price: 1700000,
-    currency: 'ARS',
-    type: 'Apartment',
-    operation: 'Rent',
-    location: 'Centro, Neuquén',
-    coordinates: { lat: -38.940872, lng: -68.050624 },
-    beds: 2,
-    baths: 1,
-    sqft: 75,
-    imageUrl: 'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.13.jpeg',
-    images: [
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.13.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.13-1.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.14.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.14-1.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.14-2.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.15.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.15-1.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.15-2.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.15-3.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.16.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.16-1.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.16-2.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.17.jpeg',
-      'https://roospropiedades.com.ar/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-27-at-14.38.17-1.jpeg'
+    "beds": 3,
+    "baths": 1,
+    "sqft": 110,
+    "imageUrl": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=75",
+    "images": [
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=75",
+      "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&q=75"
     ],
-    description: 'Excelente departamento de dos dormitorios en alquiler ubicado sobre calle Entre Ríos 935, en Planta Baja, Neuquén Capital. Esta unidad ofrece un diseño cómodo y funcional que incluye dos amplios dormitorios con placares empotrados, un baño completo con grifería de calidad, cocina moderna equipada, living comedor espacioso y muy luminoso, cochera cubierta privada y un hermoso patio propio. Ubicación inmejorable en la zona centro, a pocos metros de comercios de cercanía, centros de salud y avenidas principales.',
-    features: ['Dos Dormitorios', 'Planta Baja', 'Cocina equipada', 'Living comedor', 'Baño completo', 'Cochera cubierta', 'Patio propio', 'Zona Centro', 'Excelente Ubicación'],
-    agent: {
-      name: 'Roos Propiedades',
-      photo: 'https://picsum.photos/100/100?random=99',
-      phone: '+54 299 443-1206'
+    "description": "Casa céntrica a pocas cuadras del río Chimehuín, con patio y cochera.",
+    "features": [
+      "Patio",
+      "Cochera",
+      "Cerca del río"
+    ],
+    "agent": {
+      "name": "Elena Quintero",
+      "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=70",
+      "phone": BRAND.phone.display
     },
-    status: 'available'
+    "status": "available"
   }
-];
-
+]
+;
 
 export const MOCK_DEVELOPMENTS: Development[] = [
   {
     id: 'dev-1',
-    title: 'Torre Madero Harbor',
-    priceFrom: 350000,
+    title: 'Torre Costa Limay',
+    priceFrom: 98000,
     currency: 'USD',
-    location: 'Puerto Madero, Buenos Aires',
-    coordinates: { lat: -34.6145, lng: -58.3620 },
+    location: 'Paseo de la Costa, Neuquén Capital',
+    coordinates: { lat: -38.9790, lng: -68.0640 },
     status: 'In Construction',
-    deliveryDate: 'Diciembre 2025',
-    unitsAvailable: 15,
-    imageUrl: 'https://picsum.photos/800/600?random=20',
-    images: ['https://picsum.photos/800/600?random=20'],
-    description: 'La torre más exclusiva del dique 1.',
-    features: ['Spa', 'Helipuerto', 'Cava de Vinos', 'Concierge']
+    deliveryDate: 'Diciembre 2027',
+    unitsAvailable: 24,
+    imageUrl: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75',
+    images: ['https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75'],
+    description: 'Edificio de 14 pisos frente al río Limay, con unidades de 1 a 3 dormitorios.',
+    features: ['Pileta en terraza', 'Gimnasio', 'Cocheras', 'Seguridad 24 h']
   },
   {
     id: 'dev-2',
-    title: 'Barrio Náutico El Encuentro',
-    priceFrom: 180000,
+    title: 'Barrio Los Pehuenes',
+    priceFrom: 45000,
     currency: 'USD',
-    location: 'Tigre, Buenos Aires',
-    coordinates: { lat: -34.4089, lng: -58.6498 },
+    location: 'Plottier',
+    coordinates: { lat: -38.9600, lng: -68.2450 },
     status: 'Pre-sale',
-    deliveryDate: 'Marzo 2026',
-    unitsAvailable: 40,
-    imageUrl: 'https://picsum.photos/800/600?random=30',
-    images: ['https://picsum.photos/800/600?random=30'],
-    description: 'Lotes con salida al río en preventa exclusiva.',
-    features: ['Laguna', 'Seguridad Triple', 'Club House', 'Tenis']
+    deliveryDate: 'Junio 2027',
+    unitsAvailable: 60,
+    imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75',
+    images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=75'],
+    description: 'Lotes en preventa en barrio abierto con todos los servicios, a 15 minutos de Neuquén Capital.',
+    features: ['Todos los servicios', 'Financiación en cuotas', 'Espacios verdes']
   },
   {
     id: 'dev-3',
-    title: 'Edificio Link Nuñez',
-    priceFrom: 120000,
+    title: 'Lácar Lodge',
+    priceFrom: 140000,
     currency: 'USD',
-    location: 'Nuñez, Buenos Aires',
-    coordinates: { lat: -34.5458, lng: -58.4639 },
+    location: 'San Martín de los Andes',
+    coordinates: { lat: -40.1600, lng: -71.3480 },
     status: 'Ready',
-    deliveryDate: 'Entrega Inmediata',
-    unitsAvailable: 5,
-    imageUrl: 'https://picsum.photos/800/600?random=40',
-    images: ['https://picsum.photos/800/600?random=40'],
-    description: 'Unidades apto profesional a metros de Av. Libertador.',
-    features: ['Rooftop', 'Coworking', 'Bike Parking', 'Smart Building']
+    deliveryDate: 'Entrega inmediata',
+    unitsAvailable: 6,
+    imageUrl: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=75',
+    images: ['https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=75'],
+    description: 'Cabañas de montaña listas para habitar o para renta turística, a metros del lago Lácar.',
+    features: ['Vista al lago', 'Renta turística', 'Hogar a leña']
   }
 ];
 
 export const MOCK_AGENTS: Agent[] = [
   {
     id: 'a1',
-    name: 'Camila Rodriguez',
+    name: 'Camila Rodríguez',
     role: 'Agente Senior',
-    email: 'crodriguez@roos.com.ar',
-    phone: '+54 11 1234 5678',
-    whatsapp: '5491112345678',
-    photo: 'https://picsum.photos/200/200?random=10',
-    location: 'Palermo, CABA',
+    email: 'crodriguez@seogrowthers.com',
+    phone: BRAND.phone.display,
+    whatsapp: BRAND.whatsapp,
+    photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=70',
+    location: 'Centro, Neuquén Capital',
     listingsCount: 12,
-    description: 'Especialista en propiedades de lujo con más de 10 años de experiencia en el mercado de Palermo.',
-    office: 'Roos Palermo',
+    description: 'Especialista en propiedades de lujo con más de 10 años de experiencia en el mercado de Neuquén Capital.',
+    office: 'SEO Growthers Casa Central',
     position: 'Broker Senior',
     profession: 'Abogada',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
   },
   {
     id: 'a2',
-    name: 'Martin Perez',
+    name: 'Martín Pérez',
     role: 'Líder de Equipo',
-    email: 'mperez@roos.com.ar',
-    phone: '+54 11 8765 4321',
-    whatsapp: '5491187654321',
-    photo: 'https://picsum.photos/200/200?random=11',
-    location: 'Tigre, Buenos Aires',
+    email: 'mperez@seogrowthers.com',
+    phone: BRAND.phone.display,
+    whatsapp: BRAND.whatsapp,
+    photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=70',
+    location: 'Plottier',
     listingsCount: 24,
-    description: 'Liderando el equipo de zona norte con un enfoque en barrios cerrados y emprendimientos náuticos.',
-    office: 'Roos Norte',
+    description: 'Lidera el equipo del oeste neuquino, con foco en barrios privados y chacras.',
+    office: 'SEO Growthers Plottier',
     position: 'Team Leader',
     profession: 'Arquitecto',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
   },
   {
     id: 'a3',
-    name: 'Sofia Martinez',
+    name: 'Sofía Martínez',
     role: 'Agente Inmobiliario',
-    email: 'smartinez@roos.com.ar',
-    phone: '+54 11 2222 3333',
-    whatsapp: '5491122223333',
-    photo: 'https://picsum.photos/200/200?random=12',
-    location: 'Centro, CABA',
+    email: 'smartinez@seogrowthers.com',
+    phone: BRAND.phone.display,
+    whatsapp: BRAND.whatsapp,
+    photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=70',
+    location: 'Área Centro Oeste, Neuquén Capital',
     listingsCount: 8,
-    description: 'Experta en el área comercial y oficinas corporativas en el centro de la ciudad.',
-    office: 'Roos Puerto Madero',
+    description: 'Experta en el área comercial y oficinas corporativas en el centro de Neuquén.',
+    office: 'SEO Growthers Casa Central',
     position: 'Consultora Comercial',
     profession: 'Contadora',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
   },
   {
     id: 'a4',
-    name: 'Lucas Gomez',
+    name: 'Lucas Gómez',
     role: 'Especialista Residencial',
-    email: 'lgomez@roos.com.ar',
-    phone: '+54 11 4444 5555',
-    whatsapp: '5491144445555',
-    photo: 'https://picsum.photos/200/200?random=13',
-    location: 'Belgrano, CABA',
+    email: 'lgomez@seogrowthers.com',
+    phone: BRAND.phone.display,
+    whatsapp: BRAND.whatsapp,
+    photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=70',
+    location: 'Santa Genoveva, Neuquén Capital',
     listingsCount: 15,
-    description: 'Dedicado a encontrar el hogar ideal para familias en las mejores zones residenciales.',
-    office: 'Roos Palermo',
+    description: 'Dedicado a encontrar el hogar ideal para familias en las mejores zonas residenciales.',
+    office: 'SEO Growthers Casa Central',
     position: 'Asesor Residencial',
     profession: 'Martillero Público',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
@@ -963,29 +1236,29 @@ export const MOCK_AGENTS: Agent[] = [
     id: 'a5',
     name: 'Elena Quintero',
     role: 'Agente de Lujo',
-    email: 'equintero@roos.com.ar',
-    phone: '+54 11 6666 7777',
-    whatsapp: '5491166667777',
-    photo: 'https://picsum.photos/200/200?random=14',
-    location: 'San Isidro, Buenos Aires',
+    email: 'equintero@seogrowthers.com',
+    phone: BRAND.phone.display,
+    whatsapp: BRAND.whatsapp,
+    photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=70',
+    location: 'San Martín de los Andes',
     listingsCount: 18,
-    description: 'Representando las propiedades más exclusivas de la zona norte con discreción y profesionalismo.',
-    office: 'Roos Norte',
+    description: 'Representando las propiedades más exclusivas de la cordillera neuquina con discreción y profesionalismo.',
+    office: 'SEO Growthers Plottier',
     position: 'Luxury Specialist',
     profession: 'Lic. en Relaciones Públicas',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
   },
   {
     id: 'a6',
-    name: 'Javier Lopez',
+    name: 'Javier López',
     role: 'Agente Inmobiliario',
-    email: 'jlopez@roos.com.ar',
-    phone: '+54 11 8888 9999',
-    photo: 'https://picsum.photos/200/200?random=15',
-    location: 'Villa Crespo, CABA',
+    email: 'jlopez@seogrowthers.com',
+    phone: BRAND.phone.display,
+    photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&h=200&q=70',
+    location: 'Alta Barda, Neuquén Capital',
     listingsCount: 6,
     description: 'Joven profesional con gran dinamismo y conocimiento en tasaciones urbanas.',
-    office: 'Roos Palermo',
+    office: 'SEO Growthers Casa Central',
     position: 'Asesor Junior',
     profession: 'Estudiante de Arquitectura',
     visibilitySettings: { name: true, photo: true, position: true, profession: true, description: true, email: true, phone: true, whatsapp: true, website: true }
@@ -995,39 +1268,30 @@ export const MOCK_AGENTS: Agent[] = [
 export const MOCK_OFFICES: Office[] = [
   {
     id: 'off-1',
-    name: 'Roos Palermo',
-    address: 'Av. Santa Fe 3400, Palermo',
-    phone: '+54 11 4000 1000',
-    email: 'palermo@roos.com.ar',
-    imageUrl: 'https://picsum.photos/600/400?random=50',
-    location: 'Palermo, CABA'
+    name: 'SEO Growthers Casa Central',
+    address: 'Av. Argentina 300, Neuquén Capital',
+    phone: BRAND.phone.display,
+    email: BRAND.emails.info,
+    imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=75',
+    location: 'Centro, Neuquén Capital'
   },
   {
     id: 'off-2',
-    name: 'Roos Norte',
-    address: 'Av. Libertador 14500, San Isidro',
-    phone: '+54 11 4000 2000',
-    email: 'norte@roos.com.ar',
-    imageUrl: 'https://picsum.photos/600/400?random=51',
-    location: 'San Isidro, GBA Norte'
+    name: 'SEO Growthers Plottier',
+    address: 'Av. San Martín 600, Plottier',
+    phone: BRAND.phone.display,
+    email: BRAND.emails.contact,
+    imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=75',
+    location: 'Plottier'
   },
   {
     id: 'off-3',
-    name: 'Roos Puerto Madero',
-    address: 'Juana Manso 1200, Puerto Madero',
-    phone: '+54 11 4000 3000',
-    email: 'madero@roos.com.ar',
-    imageUrl: 'https://picsum.photos/600/400?random=52',
-    location: 'Puerto Madero, CABA'
-  },
-  {
-    id: 'off-4',
-    name: 'Roos Nordelta',
-    address: 'Av. De los Lagos 200, Tigre',
-    phone: '+54 11 4000 4000',
-    email: 'nordelta@roos.com.ar',
-    imageUrl: 'https://picsum.photos/600/400?random=53',
-    location: 'Nordelta, Tigre'
+    name: 'SEO Growthers Cordillera',
+    address: 'Gral. Roca 900, San Martín de los Andes',
+    phone: BRAND.phone.display,
+    email: BRAND.emails.contact,
+    imageUrl: 'https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=600&q=75',
+    location: 'San Martín de los Andes'
   }
 ];
 
@@ -1035,11 +1299,11 @@ export const MOCK_BLOG_POSTS: BlogPost[] = [
   {
     id: 'blog-1',
     title: 'Tendencias del Mercado Inmobiliario 2024',
-    excerpt: 'Analizamos cómo evolucionarán los precios y la demanda en los principales barrios de Buenos Aires durante este año.',
+    excerpt: 'Analizamos cómo evolucionarán los precios y la demanda en los principales barrios de Neuquén Capital durante este año.',
     content: 'Lorem ipsum...',
     author: 'Martina Silva',
     date: '15 Oct, 2024',
-    imageUrl: 'https://picsum.photos/800/400?random=60',
+    imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=75',
     category: 'Mercado'
   },
   {
@@ -1049,7 +1313,7 @@ export const MOCK_BLOG_POSTS: BlogPost[] = [
     content: 'Lorem ipsum...',
     author: 'Juan Perez',
     date: '10 Oct, 2024',
-    imageUrl: 'https://picsum.photos/800/400?random=61',
+    imageUrl: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=75',
     category: 'Consejos'
   },
   {
@@ -1059,7 +1323,7 @@ export const MOCK_BLOG_POSTS: BlogPost[] = [
     content: 'Lorem ipsum...',
     author: 'Lucia Mendez',
     date: '05 Oct, 2024',
-    imageUrl: 'https://picsum.photos/800/400?random=62',
+    imageUrl: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=75',
     category: 'Decoración'
   },
   {
@@ -1069,12 +1333,12 @@ export const MOCK_BLOG_POSTS: BlogPost[] = [
     content: 'Lorem ipsum...',
     author: 'Carlos Ruiz',
     date: '28 Sep, 2024',
-    imageUrl: 'https://picsum.photos/800/400?random=63',
+    imageUrl: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=75',
     category: 'Inversión'
   }
 ];
 
-// Dynamically convert all USD prices to ARS in-place (at a 1 USD = 1000 ARS exchange rate)
+// Las ventas se publican en dólares y los alquileres en pesos, como en el mercado de Neuquén.
 // Replace ?random= with /seed/ to make them stable
 const stableUrl = (url: string) => {
   // Converts https://picsum.photos/800/600?random=1 to https://picsum.photos/seed/1/800/600
@@ -1082,28 +1346,20 @@ const stableUrl = (url: string) => {
 };
 
 MOCK_PROPERTIES.forEach(p => {
-  if (p.currency === 'USD') {
-    p.price = p.price * 1000;
-    p.currency = 'ARS';
-  }
-  
   if (p.imageUrl) p.imageUrl = stableUrl(p.imageUrl);
   if (p.images) p.images = p.images.map(img => stableUrl(img));
   if (p.agent && p.agent.photo) p.agent.photo = stableUrl(p.agent.photo);
 });
 
 MOCK_DEVELOPMENTS.forEach(d => {
-  if (d.currency === 'USD') {
-    d.priceFrom = d.priceFrom * 1000;
-    d.currency = 'ARS';
-  }
-  
   if (d.imageUrl) d.imageUrl = stableUrl(d.imageUrl);
   if (d.images) d.images = d.images.map(img => stableUrl(img));
 });
 
 MOCK_AGENTS.forEach(a => {
   if (a.photo) a.photo = stableUrl(a.photo);
+  // Redes de ejemplo: las cuentas de la marca, cada agente las cambia desde "Mi perfil".
+  a.social = a.social || { instagram: BRAND.social.instagram, facebook: BRAND.social.facebook };
 });
 
 MOCK_OFFICES.forEach(o => {
@@ -1112,4 +1368,27 @@ MOCK_OFFICES.forEach(o => {
 
 MOCK_BLOG_POSTS.forEach(b => {
   if (b.imageUrl) b.imageUrl = stableUrl(b.imageUrl);
+});
+// Datos de publicación de ejemplo: etiquetas, requisitos y dirección SEO (slug).
+const TYPE_TAG: Record<Property['type'], string> = { House: 'Casa', Apartment: 'Departamento', Condo: 'Oficina', Land: 'Terreno' };
+const usedSlugs: string[] = [];
+MOCK_PROPERTIES.forEach(p => {
+  if (!p.tags) {
+    const tags = [TYPE_TAG[p.type]];
+    if (p.type === 'Apartment' && p.beds <= 1 && p.sqft <= 40) tags.push('Monoambiente');
+    if (p.type === 'Condo' && /local/i.test(p.title)) tags.splice(0, 1, 'Local comercial');
+    p.tags = tags;
+  }
+  if (!p.requirements) {
+    p.requirements = p.operation === 'Rent'
+      ? [
+          { name: 'Recibo de sueldo', detail: 'Últimos 3 recibos' },
+          { name: 'Garante propietario', detail: 'Con inmueble en Neuquén' },
+          { name: 'Anticipo', detail: '1 mes de alquiler' },
+        ]
+      : [{ name: 'Seña', detail: '10% del valor' }];
+  }
+  const slug = generateSlug(p, usedSlugs);
+  usedSlugs.push(slug);
+  p.seo = { slug, ...p.seo };
 });

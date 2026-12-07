@@ -12,6 +12,8 @@ export interface Property {
   type: 'House' | 'Apartment' | 'Condo' | 'Land';
   operation: 'Sale' | 'Rent';
   location: string;
+  /** Dirección de la propiedad (calle y número o referencia). */
+  address?: string;
   coordinates: {
     lat: number;
     lng: number;
@@ -30,6 +32,36 @@ export interface Property {
   };
   status: 'available' | 'sold' | 'rented';
   contract?: Contract;
+  /** false = oculta de la web (sigue visible en el panel). Por defecto se muestra. */
+  published?: boolean;
+  /** false = la publicación no tiene agente asignado y se contacta a la inmobiliaria. */
+  hasAgent?: boolean;
+  /** Etiquetas de la publicación (Departamento, Monoambiente, Casa…). */
+  tags?: string[];
+  /** Requisitos para alquilar o comprar (recibo de sueldo, garante, anticipo…). */
+  requirements?: PropertyRequirement[];
+  seo?: PropertySeo;
+}
+
+export interface PropertyRequirement {
+  name: string;
+  /** Detalle opcional, p. ej. "2 meses" para un anticipo. */
+  detail?: string;
+}
+
+export interface PropertySeo {
+  /** Dirección amigable: /propiedades/<slug> */
+  slug?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  /** Miniatura que se usa en Google y al compartir. Si no hay, se usa la portada. */
+  thumbnail?: string;
+  /** Texto alternativo de la portada y de cada foto de la galería. */
+  imageAlt?: string;
+  imageTitle?: string;
+  galleryAlts?: string[];
+  /** Nombre de archivo sugerido para las fotos (sin número ni extensión). */
+  imageFileName?: string;
 }
 
 export interface Development {
@@ -78,7 +110,17 @@ export interface Agent {
   position?: string;
   profession?: string;
   website?: string;
+  /** Redes sociales del agente (usuario o enlace). */
+  social?: AgentSocial;
   visibilitySettings?: VisibilitySettings;
+}
+
+export interface AgentSocial {
+  instagram?: string;
+  facebook?: string;
+  linkedin?: string;
+  tiktok?: string;
+  x?: string;
 }
 
 export interface Office {

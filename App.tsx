@@ -11,11 +11,15 @@ import { Newsletter } from './components/Newsletter';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Logo } from './components/Logo';
-import { getProperties, getBlogPosts } from './services/dataService';
+import { getPublicProperties as getProperties, getBlogPosts } from './services/dataService';
+import { findByPath, propertyPath } from './utils/propertySeo';
 import { Property, FilterState, BlogPost } from './types';
-import { MapPin, ArrowRight, Instagram, Facebook, Calendar, User as UserIcon } from 'lucide-react';
+import { filterProperties, fromFilterState } from './utils/search';
+import { MapPin, ArrowRight, Instagram, Facebook, Globe, Calendar, User as UserIcon } from 'lucide-react';
 import { initFirebase, auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
+import { BRAND } from './config/brand';
+import InteractiveBackground from './components/InteractiveBackground';
 
 const PropertyDetail = lazy(() => import('./components/PropertyDetail').then(m => ({ default: m.PropertyDetail })));
 const Login = lazy(() => import('./components/Login').then(m => ({ default: m.Login })));
@@ -43,23 +47,11 @@ interface HistoryEntry {
 const PageLoader: React.FC = () => (
   <div className="min-h-[55vh] flex flex-col items-center justify-center px-4 py-16">
     <div className="w-10 h-10 rounded-full border-4 border-gray-200 dark:border-gray-800 border-t-blue-900 dark:border-t-blue-400 animate-spin mb-3" />
-    <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+    <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
       Cargando...
     </p>
   </div>
 );
-
-const getDistanceInKm = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
-  const R = 6371; // Radius of the Earth in km
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = 
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-    Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c; // Distance in km
-};
 
 const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<ViewName>('home');
@@ -162,6 +154,8 @@ const App: React.FC = () => {
   }, []);
   const [allProperties, setAllProperties] = useState<Property[]>([]);
   const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
+  // Filtros del buscador de la portada, que se aplican en Comprar o Alquilar.
+  const [searchFilters, setSearchFilters] = useState<Partial<FilterState> | null>(null);
   const [activeQuickFilter, setActiveQuickFilter] = useState<'all' | 'Sale' | 'Rent'>('all');
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
@@ -172,8 +166,9 @@ const App: React.FC = () => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setIsLoggedIn(!!user);
       if (!user) {
-        // If user logged out forcefully, return to home
-        setCurrentView('home'); 
+        // Si se cierra la sesión estando en el panel, vuelve al inicio
+        // (sin tocar otras vistas, como una ficha abierta desde un enlace directo).
+        setCurrentView((v) => (v === 'agent-dashboard' ? 'home' : v));
       }
     });
 
@@ -187,24 +182,42 @@ const App: React.FC = () => {
         setFilteredProperties(props);
         setBlogPosts(posts);
         
-        // Soporte de enlaces directos para propiedades compartidas
+        // Enlaces directos: /propiedades/<slug> (y el formato viejo ?property=<id>).
         const params = new URLSearchParams(window.location.search);
         const propertyId = params.get('property');
-        if (propertyId) {
-          const prop = props.find(p => p.id === propertyId);
-          if (prop) {
-            setSelectedProperty(prop);
-            setCurrentView('property');
-          }
+        const prop = findByPath(props, window.location.pathname) || (propertyId ? props.find(p => p.id === propertyId) : undefined);
+        if (prop) {
+          setSelectedProperty(prop);
+          setCurrentView('property');
         }
       } finally {
         setLoading(false);
       }
     };
     fetchInitialData();
-    
-    return () => unsubscribe();
+
+    // Cuando el panel cambia una publicación (o la oculta), la web se actualiza.
+    const refresh = async () => {
+      const props = await getProperties();
+      setAllProperties(props);
+      setFilteredProperties(props);
+    };
+    window.addEventListener('properties-changed', refresh);
+
+    return () => {
+      unsubscribe();
+      window.removeEventListener('properties-changed', refresh);
+    };
   }, []);
+
+  // La barra de direcciones muestra la dirección SEO de la publicación abierta.
+  useEffect(() => {
+    if (loading) return;
+    const target = currentView === 'property' && selectedProperty ? propertyPath(selectedProperty) : '/';
+    if (window.location.pathname !== target || window.location.search) {
+      window.history.replaceState(window.history.state, '', target + window.location.hash);
+    }
+  }, [currentView, selectedProperty, loading]);
 
   const handlePropertyClick = (property: Property) => {
     navigateTo('property', { property });
@@ -219,10 +232,12 @@ const App: React.FC = () => {
   };
 
   const handleNavigateBuy = () => {
+    setSearchFilters(null);
     navigateTo('buy');
   };
 
   const handleNavigateRent = () => {
+    setSearchFilters(null);
     navigateTo('rent');
   };
 
@@ -254,40 +269,14 @@ const App: React.FC = () => {
     navigateTo('agent-dashboard');
   };
 
+  // Buscador de la portada: abre el catálogo completo de venta o alquiler con los filtros aplicados.
+  const handleHeroSearch = (filters: Partial<FilterState>) => {
+    setSearchFilters({ ...filters });
+    navigateTo(filters.operation === 'Rent' ? 'rent' : 'buy');
+  };
+
   const handleSearch = (filters: Partial<FilterState>) => {
-    let result = allProperties;
-
-    if (filters.operation) {
-      result = result.filter(p => p.operation === filters.operation);
-    }
-    
-    if (filters.useGeolocation && filters.geoLat !== undefined && filters.geoLng !== undefined && filters.geoRadius !== undefined) {
-      const { geoLat, geoLng, geoRadius } = filters;
-      result = result.filter(p => {
-        if (!p.coordinates) return false;
-        const distance = getDistanceInKm(geoLat, geoLng, p.coordinates.lat, p.coordinates.lng);
-        return distance <= geoRadius;
-      });
-    } else if (filters.location && filters.location.trim() !== '') {
-      const loc = filters.location.toLowerCase();
-      result = result.filter(p => p.location.toLowerCase().includes(loc) || p.title.toLowerCase().includes(loc));
-    }
-
-    if (filters.type && filters.type !== '') {
-      result = result.filter(p => p.type === filters.type);
-    }
-
-    if (filters.minPrice !== undefined && filters.minPrice > 0) {
-      result = result.filter(p => p.price >= filters.minPrice!);
-    }
-
-    if (filters.maxPrice !== undefined && filters.maxPrice < 9999999999) {
-      result = result.filter(p => p.price <= filters.maxPrice!);
-    }
-
-    if (filters.minBeds !== undefined && filters.minBeds > 0) {
-      result = result.filter(p => p.beds >= filters.minBeds!);
-    }
+    const result = filterProperties(allProperties, fromFilterState(filters));
 
     if (filters.operation === 'Sale' || filters.operation === 'Rent') {
       setActiveQuickFilter(filters.operation);
@@ -314,7 +303,8 @@ const App: React.FC = () => {
   const canGoBack = currentView !== 'home' || historyStack.length > 0;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col font-sans text-gray-900 dark:text-gray-100 transition-colors duration-200">
+    <div className="relative isolate min-h-screen flex flex-col font-sans text-gray-900 dark:text-gray-100 transition-colors duration-200">
+      <InteractiveBackground />
       <Header 
         currentView={currentView}
         canGoBack={canGoBack}
@@ -332,7 +322,7 @@ const App: React.FC = () => {
       <main className="flex-grow">
         {currentView === 'home' && (
           <>
-            <Hero onSearch={handleSearch} />
+            <Hero onSearch={handleHeroSearch} />
             
             <Services />
 
@@ -342,7 +332,7 @@ const App: React.FC = () => {
             <div id="listings" className="container mx-auto px-4 py-12 md:py-16">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 gap-5 md:gap-8">
                 <div>
-                  <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-2 md:mb-3 block">Selección Exclusiva</span>
+                  <span className="text-blue-800 dark:text-accent-400 font-black uppercase tracking-[0.2em] text-xs mb-2 md:mb-3 block">Selección Exclusiva</span>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight mb-2 md:mb-3">Propiedades Destacadas</h2>
                   <p className="text-gray-500 dark:text-gray-400 text-sm md:text-base max-w-md">Nuestra selección curada de las mejores propiedades del mercado.</p>
                 </div>
@@ -366,7 +356,7 @@ const App: React.FC = () => {
                     className={`min-h-[44px] px-3 md:px-6 py-2.5 rounded-xl md:rounded-2xl text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
                       activeQuickFilter === 'Sale'
                         ? 'bg-blue-900 text-white shadow-sm'
-                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400'
+                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-accent-400 dark:hover:text-accent-400'
                     }`}
                   >
                     Venta
@@ -377,7 +367,7 @@ const App: React.FC = () => {
                     className={`min-h-[44px] px-3 md:px-6 py-2.5 rounded-xl md:rounded-2xl text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
                       activeQuickFilter === 'Rent'
                         ? 'bg-blue-900 text-white shadow-sm'
-                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400'
+                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-accent-400 dark:hover:text-accent-400'
                     }`}
                   >
                     Alquiler
@@ -470,7 +460,7 @@ const App: React.FC = () => {
             <Testimonials />
 
             {/* Novedades Section */}
-            <section className="py-12 md:py-20 bg-gray-50 dark:bg-gray-950/60 border-t border-gray-100 dark:border-gray-900 transition-colors duration-200">
+            <section className="py-12 md:py-20 border-t border-gray-100 dark:border-gray-900 transition-colors duration-200">
               <div className="container mx-auto px-4">
                 <div className="flex justify-between items-end mb-8 md:mb-12">
                   <div>
@@ -498,12 +488,12 @@ const App: React.FC = () => {
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute top-3 left-3 md:top-4 md:left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                        <div className="absolute top-3 left-3 md:top-4 md:left-4 bg-accent-600 text-blue-950 text-xs font-bold px-3 py-1 rounded-full">
                           {post.category}
                         </div>
                       </div>
                       <div className="p-5 md:p-6 flex flex-col flex-grow">
-                        <div className="flex items-center text-xs text-gray-400 dark:text-gray-500 mb-2.5 md:mb-3 space-x-4">
+                        <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-2.5 md:mb-3 space-x-4">
                           <span className="flex items-center"><Calendar className="w-3 h-3 mr-1" /> {post.date}</span>
                           <span className="flex items-center"><UserIcon className="w-3 h-3 mr-1" /> {post.author}</span>
                         </div>
@@ -565,11 +555,11 @@ const App: React.FC = () => {
             )}
 
             {currentView === 'buy' && (
-              <BuyPage onPropertyClick={handlePropertyClick} />
+              <BuyPage key={JSON.stringify(searchFilters)} onPropertyClick={handlePropertyClick} initialFilters={searchFilters} />
             )}
 
             {currentView === 'rent' && (
-              <RentPage onPropertyClick={handlePropertyClick} />
+              <RentPage key={JSON.stringify(searchFilters)} onPropertyClick={handlePropertyClick} initialFilters={searchFilters} />
             )}
 
             {currentView === 'about' && (
@@ -605,10 +595,10 @@ const App: React.FC = () => {
                 <Logo size={45} className="mr-3" />
                 <div className="flex flex-col justify-center">
                   <span className="text-xl font-extrabold tracking-tight text-white leading-none font-sans">
-                    ROOS
+                    {BRAND.wordmark}
                   </span>
                   <span className="text-[10px] font-bold tracking-[0.25em] text-gray-400 uppercase leading-none mt-1 font-sans">
-                    propiedades
+                    {BRAND.wordmarkTagline}
                   </span>
                 </div>
               </div>
@@ -638,30 +628,43 @@ const App: React.FC = () => {
             <div>
               <h4 className="font-bold text-lg mb-4 md:mb-6">Seguinos</h4>
               <div className="flex space-x-3">
+                {BRAND.social.facebook && (
                 <a 
-                  href="https://www.facebook.com/RoosPropiedades/?ref=NONE_xav_ig_profile_page_web#" 
+                  href={BRAND.social.facebook} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  aria-label="Facebook de Roos Propiedades"
+                  aria-label={`Facebook de ${BRAND.name}`}
                   className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-blue-600 transition-colors"
                 >
                   <Facebook className="w-5 h-5"/>
                 </a>
+                )}
+                {BRAND.social.instagram && (
                 <a 
-                  href="https://www.instagram.com/roospropiedades/" 
+                  href={BRAND.social.instagram} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  aria-label="Instagram de Roos Propiedades"
-                  className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gradient-to-tr hover:from-amber-500 hover:via-red-500 hover:to-purple-600 transition-all"
+                  aria-label={`Instagram de ${BRAND.name}`}
+                  className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gradient-to-tr hover:from-amber-500 hover:via-accent-500 hover:to-purple-600 transition-all"
                 >
                   <Instagram className="w-5 h-5"/>
+                </a>
+                )}
+                <a
+                  href={`https://${BRAND.domain}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Sitio web de ${BRAND.name}`}
+                  className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-blue-600 transition-colors"
+                >
+                  <Globe className="w-5 h-5"/>
                 </a>
               </div>
             </div>
           </div>
           
-          <div className="border-t border-gray-800 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-            <p>&copy; 2026 Roos propiedades. Todos los derechos reservados.</p>
+          <div className="border-t border-gray-800 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p>&copy; 2026 {BRAND.name}. Todos los derechos reservados.</p>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 md:mt-0">
               <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('aviso-legal'); }} className="py-1 hover:text-white transition-colors">Términos y Aviso Legal</a>
               <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('privacidad'); }} className="py-1 hover:text-white transition-colors">Política de Privacidad</a>

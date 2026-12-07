@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { formatPrice } from '../utils/format';
 import { useCompare } from './CompareContext';
 import { 
   X, ArrowRight, Bed, Bath, Expand, Grid, MapPin, 
@@ -6,6 +7,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { openPropertyDetail } from '../types';
+import { BRAND } from '../config/brand';
 
 export const CompareWidget: React.FC = () => {
   const { comparedProperties, removePropertyFromCompare, clearCompared } = useCompare();
@@ -39,7 +41,7 @@ export const CompareWidget: React.FC = () => {
               onClick={() => setIsOpen(true)}
               className="min-h-[46px] bg-blue-900 text-white font-extrabold py-3 px-5 rounded-full shadow-2xl flex items-center gap-2.5 hover:bg-blue-800 dark:bg-blue-800 dark:hover:bg-blue-700 transition-all active:scale-95 border border-blue-800/50 text-sm"
             >
-              <span className="inline-flex rounded-full h-5 w-5 bg-red-500 text-white text-[11px] font-bold items-center justify-center tabular-nums">
+              <span className="inline-flex rounded-full h-5 w-5 bg-accent-500 text-blue-950 text-[11px] font-bold items-center justify-center tabular-nums">
                 {comparedProperties.length}
               </span>
               Comparar ({comparedProperties.length})
@@ -86,13 +88,13 @@ export const CompareWidget: React.FC = () => {
                 <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
                   <button 
                     onClick={clearCompared} 
-                    className="text-xs font-bold text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 px-3 py-2 rounded-lg transition-colors"
+                    className="text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-blue-800 dark:hover:text-accent-400 px-3 py-2 rounded-lg transition-colors"
                   >
                     Limpiar lista
                   </button>
                   <button 
                     onClick={() => setIsOpen(false)} 
-                    className="bg-white dark:bg-gray-900 hover:bg-red-50 dark:hover:bg-red-950 text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 rounded-full p-2 transition-all border border-gray-150 dark:border-gray-800 shadow-sm flex items-center justify-center"
+                    className="bg-white dark:bg-gray-900 hover:bg-accent-50 dark:hover:bg-accent-950 text-gray-500 dark:text-gray-400 hover:text-blue-800 dark:hover:text-accent-400 rounded-full p-2 transition-all border border-gray-150 dark:border-gray-800 shadow-sm flex items-center justify-center"
                     title="Cerrar comparador"
                   >
                     <X className="w-5 h-5" />
@@ -154,7 +156,7 @@ export const CompareWidget: React.FC = () => {
                                   />
                                   <button 
                                     onClick={() => removePropertyFromCompare(prop.id)}
-                                    className="absolute top-1.5 right-1.5 bg-black/70 hover:bg-red-600 text-white p-1 rounded-full shadow-md z-10 transition-colors"
+                                    className="absolute top-1.5 right-1.5 bg-black/70 hover:text-blue-950 hover:bg-accent-600 text-white p-1 rounded-full shadow-md z-10 transition-colors"
                                     title="Quitar de la lista"
                                   >
                                     <X className="w-3.5 h-3.5" />
@@ -178,7 +180,7 @@ export const CompareWidget: React.FC = () => {
                           {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
                             <th key={`empty-th-${i}`} className="p-4 w-1/4 border-l border-gray-100 dark:border-gray-800 bg-gray-50/20 dark:bg-gray-950/10 text-center select-none font-normal text-xs text-gray-400 dark:text-gray-550">
                               <div className="flex flex-col items-center justify-center py-6">
-                                <div className="w-10 h-10 rounded-full border border-dashed border-gray-300 dark:border-gray-750 flex items-center justify-center text-gray-300 dark:text-gray-600 mb-1.5">
+                                <div className="w-10 h-10 rounded-full border border-dashed border-gray-300 dark:border-gray-750 flex items-center justify-center text-gray-300 dark:text-gray-400 mb-1.5">
                                   +
                                 </div>
                                 <span>Espacio Libre</span>
@@ -195,7 +197,7 @@ export const CompareWidget: React.FC = () => {
                           </td>
                           {comparedProperties.map((prop) => (
                             <td key={prop.id} className="p-4 border-l border-gray-100 dark:border-gray-800 text-lg font-black text-blue-900 dark:text-blue-400">
-                              {prop.currency} $ {prop.price.toLocaleString('es-AR')}
+                              {formatPrice(prop.price, prop.currency)}
                             </td>
                           ))}
                           {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
@@ -206,7 +208,7 @@ export const CompareWidget: React.FC = () => {
                         {/* Row: Superficie */}
                         <tr className="border-b border-gray-100 dark:border-gray-800 hover:bg-slate-50/40 dark:hover:bg-slate-900/30 transition-colors">
                           <td className="p-4 font-bold text-gray-600 dark:text-gray-400 text-sm flex items-center gap-2">
-                            <Expand className="w-4 h-4 text-gray-400 dark:text-gray-500" /> Superficie (m²)
+                            <Expand className="w-4 h-4 text-gray-500 dark:text-gray-400" /> Superficie (m²)
                           </td>
                           {comparedProperties.map((prop) => (
                             <td key={prop.id} className="p-4 border-l border-gray-100 dark:border-gray-800 text-sm font-bold text-gray-900 dark:text-gray-100">
@@ -221,7 +223,7 @@ export const CompareWidget: React.FC = () => {
                         {/* Row: Habitaciones */}
                         <tr className="border-b border-gray-100 dark:border-gray-800 hover:bg-slate-50/40 dark:hover:bg-slate-900/30 transition-colors">
                           <td className="p-4 font-bold text-gray-600 dark:text-gray-400 text-sm flex items-center gap-2">
-                            <Bed className="w-4 h-4 text-gray-400 dark:text-gray-500" /> Dormitorios
+                            <Bed className="w-4 h-4 text-gray-500 dark:text-gray-400" /> Dormitorios
                           </td>
                           {comparedProperties.map((prop) => (
                             <td key={prop.id} className="p-4 border-l border-gray-100 dark:border-gray-800 text-sm font-bold text-gray-900 dark:text-gray-100">
@@ -236,7 +238,7 @@ export const CompareWidget: React.FC = () => {
                         {/* Row: Baños */}
                         <tr className="border-b border-gray-100 dark:border-gray-800 hover:bg-slate-50/40 dark:hover:bg-slate-900/30 transition-colors">
                           <td className="p-4 font-bold text-gray-600 dark:text-gray-400 text-sm flex items-center gap-2">
-                            <Bath className="w-4 h-4 text-gray-400 dark:text-gray-500" /> Baños
+                            <Bath className="w-4 h-4 text-gray-500 dark:text-gray-400" /> Baños
                           </td>
                           {comparedProperties.map((prop) => (
                             <td key={prop.id} className="p-4 border-l border-gray-100 dark:border-gray-800 text-sm font-bold text-gray-900 dark:text-gray-100">
@@ -273,7 +275,7 @@ export const CompareWidget: React.FC = () => {
                         {/* Row: Ubicación */}
                         <tr className="border-b border-gray-100 dark:border-gray-800 hover:bg-slate-50/40 dark:hover:bg-slate-900/30 transition-colors">
                           <td className="p-4 font-bold text-gray-600 dark:text-gray-400 text-sm flex items-center gap-2">
-                            <MapPin className="w-4 h-4 text-gray-400 dark:text-gray-500" /> Ubicación
+                            <MapPin className="w-4 h-4 text-gray-500 dark:text-gray-400" /> Ubicación
                           </td>
                           {comparedProperties.map((prop) => (
                             <td key={prop.id} className="p-4 border-l border-gray-100 dark:border-gray-800 text-xs font-semibold text-gray-700 dark:text-gray-300 leading-normal" title={prop.location}>
@@ -296,7 +298,7 @@ export const CompareWidget: React.FC = () => {
                         {allUniqueFeatures.length > 0 ? (
                           allUniqueFeatures.map((feature) => (
                             <tr key={feature} className="border-b border-gray-100 dark:border-gray-800 hover:bg-slate-50/40 dark:hover:bg-slate-900/30 transition-colors">
-                              <td className="p-3 px-4 font-medium text-gray-500 dark:text-gray-450 text-xs truncate max-w-[190px]" title={feature}>
+                              <td className="p-3 px-4 font-medium text-gray-500 dark:text-gray-500 dark:text-gray-400 text-xs truncate max-w-[190px]" title={feature}>
                                 {feature}
                               </td>
                               {comparedProperties.map((prop) => {
@@ -322,7 +324,7 @@ export const CompareWidget: React.FC = () => {
                           ))
                         ) : (
                           <tr className="border-b border-gray-100 dark:border-gray-800">
-                            <td colSpan={4} className="p-4 text-center text-xs text-gray-400 dark:text-gray-500 italic">
+                            <td colSpan={4} className="p-4 text-center text-xs text-gray-500 dark:text-gray-400 italic">
                               No hay características particulares definidas para comparar.
                             </td>
                           </tr>
@@ -348,7 +350,7 @@ export const CompareWidget: React.FC = () => {
                                 </button>
                                 <button
                                   onClick={() => removePropertyFromCompare(prop.id)}
-                                  className="text-[10px] text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 font-bold hover:underline transition-colors block text-center"
+                                  className="text-[10px] text-gray-500 dark:text-gray-400 hover:text-blue-800 dark:hover:text-accent-400 font-bold hover:underline transition-colors block text-center"
                                 >
                                   Quitar de la lista
                                 </button>
@@ -374,7 +376,7 @@ export const CompareWidget: React.FC = () => {
                       >
                         <button 
                           onClick={() => removePropertyFromCompare(prop.id)}
-                          className="absolute top-3 right-3 bg-white/90 dark:bg-gray-850/95 hover:bg-white text-gray-500 dark:text-gray-400 hover:text-red-500 p-1.5 rounded-full shadow-md z-10 transition-all border border-gray-200 dark:border-gray-700"
+                          className="absolute top-3 right-3 bg-white/90 dark:bg-gray-850/95 hover:bg-white text-gray-500 dark:text-gray-400 hover:text-blue-800 p-1.5 rounded-full shadow-md z-10 transition-all border border-gray-200 dark:border-gray-700"
                           title="Eliminar de comparación"
                         >
                           <X className="w-4 h-4" />
@@ -396,7 +398,7 @@ export const CompareWidget: React.FC = () => {
                             {prop.title}
                           </h3>
                           <p className="text-xl font-black text-blue-900 dark:text-blue-400 leading-none">
-                            {prop.currency} $ {prop.price.toLocaleString('es-AR')}
+                            {formatPrice(prop.price, prop.currency)}
                           </p>
                         </div>
 
@@ -447,11 +449,11 @@ export const CompareWidget: React.FC = () => {
                         key={`empty-slot-${i}`} 
                         className="hidden md:flex flex-col items-center justify-center w-full md:flex-1 bg-gray-50/50 dark:bg-gray-950/20 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-2xl p-6 text-center select-none"
                       >
-                        <div className="w-12 h-12 bg-white dark:bg-gray-900 rounded-full flex items-center justify-center shadow-sm border border-gray-100 dark:border-gray-800 mb-3 text-gray-300 dark:text-gray-600">
+                        <div className="w-12 h-12 bg-white dark:bg-gray-900 rounded-full flex items-center justify-center shadow-sm border border-gray-100 dark:border-gray-800 mb-3 text-gray-300 dark:text-gray-400">
                           +
                         </div>
-                        <p className="text-xs font-bold text-gray-400 dark:text-gray-500">Espacio Disponible</p>
-                        <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-1 max-w-[160px]">
+                        <p className="text-xs font-bold text-gray-500 dark:text-gray-400">Espacio Disponible</p>
+                        <p className="text-[10px] text-gray-500 dark:text-gray-400 mt-1 max-w-[160px]">
                           Podés agregar hasta {3 - comparedProperties.length} propiedades más desde la grilla de búsqueda.
                         </p>
                       </div>
@@ -462,8 +464,8 @@ export const CompareWidget: React.FC = () => {
               
               {/* Footer notice */}
               <div className="bg-gray-50 dark:bg-gray-950 p-4 border-t border-gray-100 dark:border-gray-850 flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left select-none">
-                <p className="text-[10px] text-gray-400 dark:text-gray-500 font-medium">
-                  * Las especificaciones, superficies y precios comparados son provistos directamente por el agente de Roos Propiedades.
+                <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium">
+                  * Las especificaciones, superficies y precios comparados son provistos directamente por el agente de {BRAND.name}.
                 </p>
                 <p className="text-[10px] text-gray-500 dark:text-gray-400 font-bold hidden md:block">
                   Soporta scroll horizontal en dispositivos móviles

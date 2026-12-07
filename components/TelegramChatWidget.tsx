@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Send, X, MessageSquare, User, ExternalLink, CheckCheck, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { BRAND, storageKey } from '../config/brand';
 
 interface ChatMessage {
   id: string;
@@ -17,8 +18,8 @@ interface TelegramChatWidgetProps {
   whatsappHiddenOnMobile?: boolean;
 }
 
-const SESSION_STORAGE_KEY = 'roos-tg-chat-session';
-const VISITOR_META_KEY = 'roos-tg-visitor-meta';
+const SESSION_STORAGE_KEY = storageKey('tg-chat-session');
+const VISITOR_META_KEY = storageKey('tg-visitor-meta');
 
 const getOrCreateSessionId = (): string => {
   if (typeof window === 'undefined') return '';
@@ -296,7 +297,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
           <MessageSquare className="w-5 h-5 shrink-0" />
           <span>Chat</span>
           {unreadCount > 0 && (
-            <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-red-600 text-white text-[11px] font-extrabold tabular-nums">
+            <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent-600 text-blue-950 text-[11px] font-extrabold tabular-nums">
               {unreadCount}
             </span>
           )}
@@ -318,7 +319,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
             {/* Header */}
             <div className="bg-blue-900 dark:bg-blue-950 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0 border-b border-white/10">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0 dark:bg-gray-900/15">
                   <Send className="w-4 h-4 text-white" />
                 </div>
                 <div className="min-w-0">
@@ -421,11 +422,11 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
               {messages.length === 0 ? (
                 <div className="py-4 space-y-4">
                   <div className="bg-white dark:bg-gray-800/80 border border-gray-100 dark:border-gray-800 rounded-2xl p-3.5 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed shadow-xs">
-                    Escribinos tu consulta por acá. Llega directo al <strong className="text-gray-900 dark:text-white">Telegram</strong> de un asesor de Roos Propiedades y podés recibir su respuesta en vivo en esta misma ventana.
+                    Escribinos tu consulta por acá. Llega directo al <strong className="text-gray-900 dark:text-white">Telegram</strong> de un asesor de {BRAND.name} y podés recibir su respuesta en vivo en esta misma ventana.
                   </div>
 
                   <div className="space-y-1.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 px-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 px-1">
                       Consultas rápidas
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -476,7 +477,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
                         <p>{msg.text}</p>
                         <div
                           className={`mt-1 flex items-center justify-end gap-1 text-[10px] tabular-nums ${
-                            isVisitor ? 'text-white/75' : 'text-gray-400 dark:text-gray-500'
+                            isVisitor ? 'text-white/75' : 'text-gray-500 dark:text-gray-400'
                           }`}
                         >
                           <span>{formatTime(msg.timestamp)}</span>
@@ -497,7 +498,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
             </div>
 
             {errorMsg && (
-              <div className="px-3.5 py-1.5 bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-300 text-xs font-medium border-t border-red-100 dark:border-red-900/40 shrink-0">
+              <div className="px-3.5 py-1.5 bg-accent-50 dark:bg-accent-950/50 text-blue-800 dark:text-accent-400 text-xs font-medium border-t border-accent-100 dark:border-accent-900/40 shrink-0">
                 {errorMsg}
               </div>
             )}

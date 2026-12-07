@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MessageCircle } from 'lucide-react';
+import { BRAND } from '../config/brand';
 
 interface WhatsAppButtonProps {
   hideOnMobile?: boolean;
@@ -7,7 +8,7 @@ interface WhatsAppButtonProps {
 
 export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ hideOnMobile = false }) => {
   const [mounted, setMounted] = useState(false);
-  const phoneNumber = '542994524603'; // Actual client number
+  const phoneNumber = BRAND.whatsapp;
   const message = 'Hola! Quisiera realizar una consulta sobre una propiedad.';
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
@@ -34,7 +35,7 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ hideOnMobile = f
       </div>
 
       {/* Preview bubble - desktop hover */}
-      <span className="hidden md:block absolute right-full mr-4 bg-white/95 backdrop-blur-sm text-gray-800 px-3.5 py-2 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none border border-gray-100">
+      <span className="hidden md:block absolute right-full mr-4 bg-white/95 backdrop-blur-sm text-gray-800 px-3.5 py-2 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none border border-gray-100 dark:bg-gray-900/95 dark:text-gray-100 dark:border-gray-800">
         ¿Te asesoramos por WhatsApp?
       </span>
     </a>

@@ -210,7 +210,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/10 hover:bg-red-600 rounded-full transition-colors border border-white/15 shrink-0"
+              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/10 hover:bg-accent-600 rounded-full transition-colors border border-white/15 shrink-0 dark:bg-gray-900/10"
               title="Cerrar visor"
               aria-label="Cerrar visor"
             >
@@ -245,7 +245,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
               className={`min-w-[40px] min-h-[40px] p-2 rounded-lg flex items-center justify-center transition-all duration-200 backdrop-blur-sm border shrink-0 ${
                 autoEnhance 
                   ? 'bg-blue-600 border-blue-500 text-white' 
-                  : 'bg-white/10 hover:bg-white/20 border-white/10 text-gray-300 hover:text-white'
+                  : 'bg-white/10 hover:bg-white/20 border-white/10 text-gray-300 hover:text-white dark:bg-gray-900/10'
               }`}
               title="Auto-Mejorar calidad (iluminación y nitidez)"
               aria-label="Mejorar calidad de imagen"
@@ -257,7 +257,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             <button
               type="button"
               onClick={handleRotate}
-              className="min-w-[40px] min-h-[40px] p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0"
+              className="min-w-[40px] min-h-[40px] p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0 dark:bg-gray-900/10"
               title="Rotar imagen 90°"
               aria-label="Rotar imagen"
             >
@@ -265,7 +265,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             </button>
 
             {/* Zoom Suite */}
-            <div className="bg-white/10 rounded-lg p-1 flex items-center gap-1 backdrop-blur-sm border border-white/5 shrink-0">
+            <div className="bg-white/10 rounded-lg p-1 flex items-center gap-1 backdrop-blur-sm border border-white/5 shrink-0 dark:bg-gray-900/10">
               <button
                 type="button"
                 onClick={handleZoomOut}
@@ -302,7 +302,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             <button
               type="button"
               onClick={handleDownload}
-              className="min-w-[40px] min-h-[40px] p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0"
+              className="min-w-[40px] min-h-[40px] p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0 dark:bg-gray-900/10"
               title="Descargar imagen en alta definición"
               aria-label="Descargar imagen"
             >
@@ -313,7 +313,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             <button
               type="button"
               onClick={handleToggleFullscreen}
-              className="hidden sm:flex min-w-[40px] min-h-[40px] p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10 items-center justify-center shrink-0"
+              className="hidden sm:flex min-w-[40px] min-h-[40px] p-2 bg-white/10 hover:bg-white/20 rounded-lg text-gray-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-white/10 items-center justify-center shrink-0 dark:bg-gray-900/10"
               title={isFullscreen ? "Salir de pantalla completa" : "Pantalla completa"}
               aria-label="Pantalla completa"
             >
@@ -324,7 +324,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="hidden md:flex min-w-[44px] min-h-[44px] p-2 bg-white/10 hover:bg-red-600 rounded-full transition-all duration-200 backdrop-blur-sm shadow-md border border-white/15 items-center justify-center shrink-0"
+              className="hidden md:flex min-w-[44px] min-h-[44px] p-2 bg-white/10 hover:bg-accent-600 rounded-full transition-all duration-200 backdrop-blur-sm shadow-md border border-white/15 items-center justify-center shrink-0 dark:bg-gray-900/10"
               title="Cerrar visor (Esc)"
               aria-label="Cerrar visor"
             >
@@ -341,7 +341,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             <button
               type="button"
               onClick={handlePrev}
-              className="absolute left-2 sm:left-4 md:left-8 z-20 min-w-[44px] min-h-[44px] p-2.5 md:p-3.5 bg-black/60 hover:bg-white text-white hover:text-black rounded-full transition-all duration-200 border border-white/15 shadow-xl active:scale-95 flex items-center justify-center"
+              className="absolute left-2 sm:left-4 md:left-8 z-20 min-w-[44px] min-h-[44px] p-2.5 md:p-3.5 bg-black/60 hover:bg-white text-white hover:text-black rounded-full transition-all duration-200 border border-white/15 shadow-xl active:scale-95 flex items-center justify-center dark:hover:text-white"
               title="Anterior"
               aria-label="Imagen anterior"
             >
@@ -425,7 +425,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             <button
               type="button"
               onClick={handleNext}
-              className="absolute right-2 sm:right-4 md:right-8 z-20 min-w-[44px] min-h-[44px] p-2.5 md:p-3.5 bg-black/60 hover:bg-white text-white hover:text-black rounded-full transition-all duration-200 border border-white/15 shadow-xl active:scale-95 flex items-center justify-center"
+              className="absolute right-2 sm:right-4 md:right-8 z-20 min-w-[44px] min-h-[44px] p-2.5 md:p-3.5 bg-black/60 hover:bg-white text-white hover:text-black rounded-full transition-all duration-200 border border-white/15 shadow-xl active:scale-95 flex items-center justify-center dark:hover:text-white"
               title="Siguiente"
               aria-label="Siguiente imagen"
             >

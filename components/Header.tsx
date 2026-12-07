@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Menu, X, User, ChevronRight, Mail, Sun, Moon, ArrowLeft } from 'lucide-react';
 import { Logo } from './Logo';
 import { useDarkMode } from './DarkModeContext';
+import { BRAND } from '../config/brand';
 
 interface HeaderProps {
   currentView?: string;
@@ -69,15 +70,15 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               className="flex items-center cursor-pointer font-sans text-left min-h-[44px] pr-1 min-w-0"
               onClick={onNavigateHome}
-              aria-label="Ir al inicio de Roos Propiedades"
+              aria-label={`Ir al inicio de ${BRAND.name}`}
             >
               <Logo size={34} className="mr-1.5 sm:mr-2 md:scale-110 transition-transform hover:scale-105 shrink-0" />
               <div className="flex flex-col justify-center min-w-0">
                 <span className="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-none">
-                  ROOS
+                  {BRAND.wordmark}
                 </span>
                 <span className="text-[8px] md:text-[9px] font-bold tracking-[0.22em] text-gray-500 dark:text-gray-400 uppercase leading-none mt-0.5">
-                  propiedades
+                  {BRAND.wordmarkTagline}
                 </span>
               </div>
             </button>
@@ -142,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onNavigateContact}
               className={`flex items-center px-4 h-10 rounded-full text-xs xl:text-sm font-semibold transition-all shadow-sm active:scale-[0.98] gap-1.5 whitespace-nowrap ${
                 currentView === 'contacto'
-                  ? 'bg-red-600 text-white'
+                  ? 'bg-accent-600 text-blue-950'
                   : 'text-white bg-blue-900 hover:bg-blue-800 dark:bg-blue-800 dark:hover:bg-blue-700'
               }`}
             >
@@ -212,14 +213,14 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="flex items-center">
                   <Logo size={34} className="mr-2" />
                   <div className="flex flex-col">
-                    <span className="text-lg font-black tracking-tight text-gray-900 dark:text-white leading-none">ROOS</span>
-                    <span className="text-[8px] font-bold tracking-[0.2em] text-gray-500 dark:text-gray-400 uppercase leading-none mt-0.5">propiedades</span>
+                    <span className="text-lg font-black tracking-tight text-gray-900 dark:text-white leading-none">{BRAND.wordmark}</span>
+                    <span className="text-[8px] font-bold tracking-[0.2em] text-gray-500 dark:text-gray-400 uppercase leading-none mt-0.5">{BRAND.wordmarkTagline}</span>
                   </div>
                 </div>
                 <button 
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors dark:text-gray-400"
                   aria-label="Cerrar menú"
                 >
                   <X className="w-5 h-5" />
@@ -278,8 +279,8 @@ export const Header: React.FC<HeaderProps> = ({
                 <User className="w-5 h-5" />
                 <span>Ingresar a mi cuenta</span>
               </button>
-              <p className="text-center text-[10px] text-gray-400 dark:text-gray-500 mt-3">
-                &copy; 2026 Roos Propiedades
+              <p className="text-center text-[10px] text-gray-500 dark:text-gray-400 mt-3">
+                &copy; 2026 {BRAND.name}
               </p>
             </div>
           </div>

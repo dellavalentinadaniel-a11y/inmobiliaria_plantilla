@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { formatPrice } from '../utils/format';
 import { Property, openLightbox } from '../types';
 import { Bed, Bath, Move, Heart, Maximize2, GitCompare } from 'lucide-react';
 import { useCompare } from './CompareContext';
+import { agentForPropertyName, useAgentProfiles } from '../services/agentProfiles';
+import { BRAND } from '../config/brand';
 
 interface PropertyCardProps {
   property: Property;
@@ -13,6 +16,12 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
   const { comparedProperties, addPropertyToCompare, removePropertyFromCompare } = useCompare();
 
   const isCompared = comparedProperties.some(p => p.id === property.id);
+  // Agente actualizado desde "Mi perfil"; sin agente asignado se muestra la inmobiliaria.
+  useAgentProfiles();
+  const hasAgent = property.hasAgent !== false && !!property.agent?.name;
+  const profile = hasAgent ? agentForPropertyName(property.agent.name) : undefined;
+  const agentName = hasAgent ? profile?.name || property.agent.name : BRAND.name;
+  const agentPhoto = hasAgent ? profile?.photo || property.agent.photo : BRAND.logoUrl;
 
   useEffect(() => {
     // Check localStorage for favorite status on mount
@@ -93,7 +102,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
       <div className="relative h-52 sm:h-64 overflow-hidden bg-gray-100 dark:bg-gray-800" onClick={handleImageClick}>
         <img 
           src={property.imageUrl} 
-          alt={property.title} 
+          alt={property.seo?.imageAlt || property.title}
+          title={property.seo?.imageTitle}
           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
           decoding="async"
@@ -102,7 +112,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
         
         {/* Hover zoom center overlay */}
         <div className="hidden md:flex absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-center justify-center pointer-events-none">
-          <div className="bg-white/95 text-blue-900 font-bold px-4 py-2 rounded-full shadow-lg transform scale-90 group-hover:scale-100 transition-transform duration-300 flex items-center gap-1.5 text-xs uppercase tracking-wider">
+          <div className="bg-white/95 text-blue-900 font-bold px-4 py-2 rounded-full shadow-lg transform scale-90 group-hover:scale-100 transition-transform duration-300 flex items-center gap-1.5 text-xs uppercase tracking-wider dark:bg-gray-900/95">
             <Maximize2 className="w-4 h-4" />
             <span>Ver Fotos</span>
           </div>
@@ -114,8 +124,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
           onClick={toggleFavorite}
           className={`absolute top-2 right-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-all duration-200 shadow-sm z-10 active:scale-90 ${
             isFavorite 
-              ? 'bg-white text-red-600 scale-105' 
-              : 'bg-white/90 dark:bg-gray-900/85 text-gray-600 dark:text-gray-300 hover:bg-white hover:text-red-500'
+              ? 'bg-white text-blue-800 dark:text-accent-400 scale-105' 
+              : 'bg-white/90 dark:bg-gray-900/85 text-gray-600 dark:text-gray-300 hover:bg-white hover:text-blue-800'
           }`}
           title={isFavorite ? "Quitar de favoritos" : "Agregar a favoritos"}
           aria-label={isFavorite ? "Quitar de favoritos" : "Agregar a favoritos"}
@@ -125,7 +135,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
 
         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3.5 sm:p-4 flex justify-between items-end">
           <p className="text-white font-bold text-xl sm:text-2xl drop-shadow-md tabular-nums">
-            $ {property.price.toLocaleString('es-AR')}
+            {formatPrice(property.price, property.currency)}
           </p>
         </div>
       </div>
@@ -156,22 +166,22 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
         {/* Agent Info */}
         <div className="flex items-center mt-auto">
           <img 
-            src={property.agent.photo} 
-            alt={property.agent.name} 
+            src={agentPhoto} 
+            alt={agentName} 
             className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-white dark:border-gray-800 shadow-sm mr-3"
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
           />
           <div className="min-w-0">
-            <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">Agente</p>
-            <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">{property.agent.name}</p>
+            <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{hasAgent ? 'Agente' : 'Inmobiliaria'}</p>
+            <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">{agentName}</p>
           </div>
         </div>
       </div>
       
       {/* Footer accent bar */}
-      <div className="h-1 w-full bg-gradient-to-r from-blue-900 via-red-600 to-blue-900"></div>
+      <div className="h-1 w-full bg-gradient-to-r from-blue-900 via-accent-600 to-blue-900"></div>
     </div>
   );
 };

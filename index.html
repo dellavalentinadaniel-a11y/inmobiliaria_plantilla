@@ -3,9 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#588f37" />
+    <meta name="theme-color" content="#0e7490" />
+    <meta name="description" content="Casas, departamentos, terrenos y locales en venta y alquiler en Neuquén Capital, Plottier y la provincia. Asesoramiento inmobiliario de SEO Growthers." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SEO Growthers Propiedades" />
+    <meta property="og:title" content="SEO Growthers Propiedades - Tu Inmobiliaria de Confianza" />
+    <meta property="og:description" content="Propiedades en venta y alquiler en Neuquén. Buscá por zona, precio y tipo, y coordiná tu visita." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>Roos propiedades - Tu Inmobiliaria de Confianza</title>
+    <title>SEO Growthers Propiedades - Tu Inmobiliaria de Confianza</title>
+    <link rel="icon" type="image/png" href="/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
@@ -20,20 +27,58 @@
         theme: {
           extend: {
             colors: {
+              // Tonos intermedios que usan los componentes y que Tailwind no trae por defecto.
+              // Sin estas definiciones esas clases no generan estilos (por ejemplo,
+              // tarjetas que quedaban claras en modo oscuro con texto blanco encima).
+              gray: {
+                105: '#f1f2f4', 150: '#eceef1', 250: '#dcdfe4', 350: '#b8bec7', 405: '#99a1ad',
+                450: '#848c99', 550: '#5b6473', 555: '#596271', 650: '#465061', 750: '#2c3645',
+                805: '#1e2735', 850: '#18212f',
+              },
+              slate: { 150: '#e9eef4', 350: '#afbccc', 850: '#172033' },
+              emerald: { 52: '#effdf6', 150: '#bbf5d9', 250: '#86ebc0', 405: '#30c98e', 750: '#05664b' },
+              green: { 150: '#c8f5d6', 650: '#178a43' },
+              amber: { 405: '#f9b52b' },
+              red: { 52: '#fff0f0', 650: '#d42020' },
               blue: {
-                50: '#f4f9f1',
-                100: '#e6f2e0',
-                200: '#cbe4c0',
-                300: '#a6d194',
-                400: '#7cb762',
-                500: '#5c9c42',
-                650: '#4e8238',
-                600: '#487c33',
-                705: '#44752f',
-                700: '#3e6b2b',
-                800: '#47742c', // slightly darker green for hover effects
-                900: '#588f37', // official ROOS green
-                950: '#1d3311',
+                50: '#ecfeff',
+                52: '#f0fdff',
+                100: '#cffafe',
+                105: '#d9fbff',
+                150: '#b9f6fd',
+                200: '#a5f3fc',
+                300: '#67e8f9',
+                400: '#22d3ee',
+                500: '#06b6d4',
+                600: '#0891b2',
+                650: '#0b88a8',
+                450: '#16c4e1',
+                700: '#0c7c99',
+                705: '#0c7792',
+                800: '#155e75', // tono más oscuro para hover
+                900: '#0e7490', // color principal de la marca (cyan SEO Growthers)
+                950: '#083344',
+                955: '#062a38',
+              },
+              // Acento de la marca: el cyan brillante de la flecha del logo.
+              // Los tonos 300-800 son fondos brillantes: llevan texto oscuro (blue-950).
+              accent: {
+                50: '#ecfeff',
+                52: '#f0fdff',
+                100: '#cffafe',
+                105: '#d9fbff',
+                150: '#b9f6fd',
+                200: '#a5f3fc',
+                300: '#67e8f9',
+                400: '#33ddf5',
+                405: '#2bdaf3',
+                500: '#00d8f2',
+                600: '#00c8e3',
+                650: '#00bcd6',
+                700: '#00acc5',
+                800: '#0095ab',
+                900: '#0e5a6e',
+                950: '#082f3a',
               }
             }
           }
@@ -46,6 +91,74 @@
         overflow-x: hidden;
         -webkit-tap-highlight-color: transparent;
         touch-action: manipulation;
+      }
+
+      /* ===== Fondo decorativo global (components/InteractiveBackground.tsx) ===== */
+      body { background-color: #f6f9fb; }
+      html.dark body { background-color: #030712; }
+      .site-bg {
+        position: fixed; inset: 0; z-index: -10; pointer-events: none; overflow: hidden;
+        --mx: 50vw; --my: 30vh; --px: 0; --py: 0;
+        background:
+          radial-gradient(120% 80% at 0% 0%, #e6fbff 0%, transparent 55%),
+          radial-gradient(100% 70% at 100% 100%, #e9f6fb 0%, transparent 60%),
+          linear-gradient(180deg, #f8fbfc 0%, #f3f8fa 100%);
+        transition: background 0.3s ease;
+      }
+      html.dark .site-bg {
+        background:
+          radial-gradient(120% 80% at 0% 0%, #06202a 0%, transparent 55%),
+          radial-gradient(100% 70% at 100% 100%, #071a24 0%, transparent 60%),
+          linear-gradient(180deg, #030712 0%, #050c16 100%);
+      }
+      .site-bg__blob {
+        position: absolute; border-radius: 9999px; filter: blur(80px); will-change: transform;
+        opacity: 0.55;
+      }
+      .site-bg__blob--1 {
+        width: 46vw; height: 46vw; left: -10vw; top: -8vw; background: #a5f3fc;
+        transform: translate3d(calc(var(--px) * -40px), calc(var(--py) * -40px), 0);
+        animation: siteBgFloat1 26s ease-in-out infinite alternate;
+      }
+      .site-bg__blob--2 {
+        width: 38vw; height: 38vw; right: -8vw; top: 30vh; background: #bae6fd; opacity: 0.5;
+        transform: translate3d(calc(var(--px) * 30px), calc(var(--py) * 30px), 0);
+        animation: siteBgFloat2 32s ease-in-out infinite alternate;
+      }
+      .site-bg__blob--3 {
+        width: 34vw; height: 34vw; left: 25vw; bottom: -14vw; background: #99f6e4; opacity: 0.35;
+        transform: translate3d(calc(var(--px) * -20px), calc(var(--py) * 20px), 0);
+        animation: siteBgFloat3 38s ease-in-out infinite alternate;
+      }
+      html.dark .site-bg__blob { opacity: 0.22; }
+      html.dark .site-bg__blob--1 { background: #0e7490; }
+      html.dark .site-bg__blob--2 { background: #0891b2; opacity: 0.16; }
+      html.dark .site-bg__blob--3 { background: #00d8f2; opacity: 0.08; }
+      .site-bg__grid {
+        position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(14, 116, 144, 0.16) 1px, transparent 1px);
+        background-size: 26px 26px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+        mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+      }
+      html.dark .site-bg__grid { background-image: radial-gradient(rgba(103, 232, 249, 0.10) 1px, transparent 1px); }
+      .site-bg__spot {
+        position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease;
+        background: radial-gradient(520px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.13), transparent 70%);
+      }
+      html.dark .site-bg__spot { background: radial-gradient(520px circle at var(--mx) var(--my), rgba(0, 216, 242, 0.08), transparent 70%); }
+      .site-bg.is-active .site-bg__spot { opacity: 1; }
+      @keyframes siteBgFloat1 { from { translate: 0 0; } to { translate: 8vw 10vh; } }
+      @keyframes siteBgFloat2 { from { translate: 0 0; } to { translate: -10vw -8vh; } }
+      @keyframes siteBgFloat3 { from { translate: 0 0; } to { translate: 6vw -12vh; } }
+      @media (prefers-reduced-motion: reduce) {
+        .site-bg__blob { animation: none; }
+      }
+      @media (max-width: 768px) {
+        .site-bg__blob { filter: blur(60px); }
+        .site-bg__blob--1 { width: 80vw; height: 80vw; }
+        .site-bg__blob--2 { width: 70vw; height: 70vw; }
+        .site-bg__blob--3 { width: 60vw; height: 60vw; }
       }
 
       .pb-safe {

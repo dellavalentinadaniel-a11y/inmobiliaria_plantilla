@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { formatPrice } from '../utils/format';
 import { Property } from '../types';
 import { 
   Flame, MapPin, Sliders, Layers, TrendingUp, BarChart3, 
@@ -154,7 +155,7 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
       // STANDARD MARKERS VIEW
       properties.forEach((property) => {
         const opTag = property.operation === 'Sale' ? 'Venta' : 'Alquiler';
-        const priceLabel = `$ ${property.price.toLocaleString('es-AR')}`;
+        const priceLabel = formatPrice(property.price, property.currency);
         
         const popupContent = `
           <div class="cursor-pointer font-sans" style="width: 240px;">
@@ -287,7 +288,7 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
   };
 
   return (
-    <div className="w-full bg-white rounded-xl overflow-hidden border border-gray-150 shadow-md flex flex-col lg:flex-row h-auto lg:h-[600px] font-sans">
+    <div className="w-full bg-white rounded-xl overflow-hidden border border-gray-150 shadow-md flex flex-col lg:flex-row h-auto lg:h-[600px] font-sans dark:bg-gray-900 dark:border-gray-800">
       
       {/* Left Content Map Screen */}
       <div className="flex-grow relative h-[360px] sm:h-[420px] lg:h-full">
@@ -296,14 +297,14 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
         <div ref={mapContainerRef} className="w-full h-full z-10" />
 
         {!leafletReady && !leafletError && (
-          <div className="absolute inset-0 z-30 bg-slate-50 flex flex-col items-center justify-center gap-2 text-slate-500">
+          <div className="absolute inset-0 z-30 bg-slate-50 flex flex-col items-center justify-center gap-2 text-slate-500 dark:bg-gray-950 dark:text-gray-400">
             <div className="w-8 h-8 border-2 border-blue-900 border-t-transparent rounded-full animate-spin" />
             <span className="text-xs font-semibold">Cargando mapa interactivo...</span>
           </div>
         )}
 
         {leafletError && (
-          <div className="absolute inset-0 z-30 bg-slate-50 flex flex-col items-center justify-center p-4 text-center text-slate-600">
+          <div className="absolute inset-0 z-30 bg-slate-50 flex flex-col items-center justify-center p-4 text-center text-slate-600 dark:bg-gray-950 dark:text-gray-300">
             <p className="text-sm font-bold">No pudimos cargar el mapa</p>
             <p className="text-xs mt-1">Verificá tu conexión e intentá nuevamente.</p>
           </div>
@@ -312,24 +313,24 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
         {/* Dynamic Map HUD Overlays */}
         
         {/* Top-Left: Mode Toggle Switch Card */}
-        <div className="absolute top-3 left-3 right-3 sm:right-auto z-20 bg-white/95 backdrop-blur-md p-2.5 sm:p-3 rounded-xl border border-gray-150 shadow-xl sm:max-w-[280px]">
+        <div className="absolute top-3 left-3 right-3 sm:right-auto z-20 bg-white/95 backdrop-blur-md p-2.5 sm:p-3 rounded-xl border border-gray-150 shadow-xl sm:max-w-[280px] dark:bg-gray-900/95 dark:border-gray-800">
           <div className="hidden sm:flex items-center gap-2 mb-2">
             <div className="p-1.5 rounded-lg bg-orange-100 text-orange-600">
               <Flame className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-xs font-black text-slate-800 tracking-tight uppercase">Visualización de Actividad</h3>
-              <p className="text-[9px] text-slate-500 font-medium">Zonas con mayor demanda inmobiliaria</p>
+              <h3 className="text-xs font-black text-slate-800 tracking-tight uppercase dark:text-gray-100">Visualización de Actividad</h3>
+              <p className="text-[9px] text-slate-500 font-medium dark:text-gray-400">Zonas con mayor demanda inmobiliaria</p>
             </div>
           </div>
 
-          <div className="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+          <div className="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 dark:bg-gray-800">
             <button
               onClick={() => setMapMode('heatmap')}
               className={`flex-1 py-1.5 rounded-md text-[10px] font-bold flex items-center justify-center gap-1.5 transition-all ${
                 mapMode === 'heatmap'
-                  ? 'bg-blue-600 text-white shadow'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  ? 'bg-blue-700 text-white shadow'
+                  : 'text-slate-600 hover:bg-slate-50 dark:text-gray-300'
               }`}
             >
               <Flame className="w-3.5 h-3.5" />
@@ -339,8 +340,8 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
               onClick={() => setMapMode('markers')}
               className={`flex-1 py-1.5 rounded-md text-[10px] font-bold flex items-center justify-center gap-1.5 transition-all ${
                 mapMode === 'markers'
-                  ? 'bg-blue-600 text-white shadow'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  ? 'bg-blue-700 text-white shadow'
+                  : 'text-slate-600 hover:bg-slate-50 dark:text-gray-300'
               }`}
             >
               <MapPin className="w-3.5 h-3.5" />
@@ -351,8 +352,8 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
 
         {/* Bottom-Left: Heatmap Sliders Controls panel (rendered only in heatmap mode) */}
         {mapMode === 'heatmap' && (
-          <div className="absolute bottom-4 left-4 z-20 bg-white/95 backdrop-blur-md p-3.5 rounded-xl border border-gray-150 shadow-xl w-[260px] hidden sm:block">
-            <h4 className="text-[10px] font-black text-slate-700 tracking-wider uppercase mb-2.5 flex items-center gap-1.5">
+          <div className="absolute bottom-4 left-4 z-20 bg-white/95 backdrop-blur-md p-3.5 rounded-xl border border-gray-150 shadow-xl w-[260px] hidden sm:block dark:bg-gray-900/95 dark:border-gray-800">
+            <h4 className="text-[10px] font-black text-slate-700 tracking-wider uppercase mb-2.5 flex items-center gap-1.5 dark:text-gray-200">
               <Sliders className="w-3.5 h-3.5 text-blue-600" />
               Parámetros de Calor
             </h4>
@@ -360,7 +361,7 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
             <div className="space-y-2.5">
               {/* Radius slider */}
               <div className="space-y-1">
-                <div className="flex justify-between text-[9px] font-bold text-slate-500">
+                <div className="flex justify-between text-[9px] font-bold text-slate-500 dark:text-gray-400">
                   <span>Radio de Sensibilidad</span>
                   <span className="text-blue-600">{heatRadius}m</span>
                 </div>
@@ -377,7 +378,7 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
 
               {/* Intensity slider */}
               <div className="space-y-1">
-                <div className="flex justify-between text-[9px] font-bold text-slate-500">
+                <div className="flex justify-between text-[9px] font-bold text-slate-500 dark:text-gray-400">
                   <span>Intensidad de Color</span>
                   <span className="text-blue-600">{Math.round(heatIntensity * 100)}%</span>
                 </div>
@@ -404,7 +405,7 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
                 <div className="h-1.5 flex-1 rounded bg-orange-500" title="Media Actividad" />
                 <div className="h-1.5 flex-1 rounded bg-yellow-400" title="Baja Actividad" />
               </div>
-              <div className="flex justify-between text-[8px] font-bold text-slate-500 mt-1">
+              <div className="flex justify-between text-[8px] font-bold text-slate-500 mt-1 dark:text-gray-400">
                 <span className="flex items-center gap-0.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" /> Alta</span>
                 <span className="flex items-center gap-0.5"><span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block" /> Media</span>
                 <span className="flex items-center gap-0.5"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" /> Baja</span>
@@ -416,10 +417,10 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
         {/* Empty state alert inside map if no data found */}
         {properties.length === 0 && (
           <div className="absolute inset-0 z-20 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center">
-            <div className="bg-white p-5 rounded-2xl shadow-2xl border border-slate-100 max-w-xs text-center">
+            <div className="bg-white p-5 rounded-2xl shadow-2xl border border-slate-100 max-w-xs text-center dark:bg-gray-900">
               <HelpCircle className="w-12 h-12 text-slate-350 mx-auto mb-3" />
-              <h4 className="font-bold text-slate-800 text-sm mb-1">Sin datos de actividad</h4>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <h4 className="font-bold text-slate-800 text-sm mb-1 dark:text-gray-100">Sin datos de actividad</h4>
+              <p className="text-xs text-slate-500 leading-relaxed dark:text-gray-400">
                 Ajustá o limpiá los filtros de búsqueda para poder mapear la actividad inmobiliaria.
               </p>
             </div>
@@ -527,7 +528,7 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
                   );
                 })
               ) : (
-                <div className="text-center py-8 text-slate-500 text-[11px]">
+                <div className="text-center py-8 text-slate-500 text-[11px] dark:text-gray-400">
                   Filtre propiedades para cargar estadísticas.
                 </div>
               )}

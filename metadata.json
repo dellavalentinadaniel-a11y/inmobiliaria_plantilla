@@ -1,5 +1,5 @@
 {
-  "name": "Roos propiedades",
+  "name": "SEO Growthers Propiedades",
   "description": "Una plataforma inmobiliaria moderna y profesional inspirada en los líderes del mercado, con integración de IA para asistencia al cliente.",
   "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

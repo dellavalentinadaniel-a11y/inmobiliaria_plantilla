@@ -17,6 +17,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { motion } from 'motion/react';
+import { BRAND } from '../config/brand';
 
 interface ApplicationForm {
   fullName: string;
@@ -174,7 +175,7 @@ export const WorkWithUs: React.FC = () => {
       setIsSubmitted(true);
       // Generate a unique reference id for tracking
       const randomId = Math.random().toString(36).substring(2, 8).toUpperCase();
-      setApplicationId(`ROOS-TALENT-${randomId}`);
+      setApplicationId(`${BRAND.slug.toUpperCase()}-TALENT-${randomId}`);
       window.scrollTo({ top: 300, behavior: 'smooth' });
     }, 1800);
   };
@@ -195,7 +196,7 @@ export const WorkWithUs: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 animate-fade-in font-sans">
+    <div className="min-h-screen animate-fade-in font-sans">
       {/* Premium Hero Banner */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-24 md:py-32">
         <div className="absolute inset-0 opacity-15 mix-blend-overlay">
@@ -209,9 +210,9 @@ export const WorkWithUs: React.FC = () => {
         
         <div className="container mx-auto px-4 relative z-10 text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-500/25 text-red-100 border border-red-500/30 uppercase tracking-widest mb-6 leading-none">
-              <Sparkles className="w-4 h-4 text-red-405 fill-current" />
-              Sumate al Equipo Roos
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-accent-500/25 text-blue-100 border border-accent-500/30 uppercase tracking-widest mb-6 leading-none">
+              <Sparkles className="w-4 h-4 text-blue-800 dark:text-accent-400 fill-current" />
+              Sumate al Equipo {BRAND.name}
             </span>
             <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
               Desarrollá tu potencial profesional
@@ -226,14 +227,14 @@ export const WorkWithUs: React.FC = () => {
       <div className="container mx-auto px-4 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
           
-          {/* Left Column: Why Join Roos */}
+          {/* Left Column: Why Join */}
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <span className="text-red-650 text-xs font-black uppercase tracking-widest block mb-1">Tu oportunidad es hoy</span>
+              <span className="text-blue-800 dark:text-accent-400 text-xs font-black uppercase tracking-widest block mb-1">Tu oportunidad es hoy</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-blue-950 tracking-tight leading-tight">
-                ¿Por qué unirte a Roos Propiedades?
+                ¿Por qué unirte a {BRAND.name}?
               </h2>
-              <p className="text-gray-500 mt-4 text-base">
+              <p className="text-gray-500 mt-4 text-base dark:text-gray-400">
                 Formá parte de un proyecto sólido en pleno crecimiento, donde tu talento se valora y se potencia día tras día con el mejor soporte logístico y tecnológico.
               </p>
             </div>
@@ -243,7 +244,7 @@ export const WorkWithUs: React.FC = () => {
               {[
                 {
                   icon: Users,
-                  color: 'bg-red-50 text-red-700',
+                  color: 'bg-accent-50 text-blue-800 dark:text-accent-400',
                   title: 'Cultura Colaborativa',
                   desc: 'Trabajá en un ambiente de apoyo mutuo con un excelente clima laboral, donde fomentamos el liderazgo y el compañerismo.'
                 },
@@ -266,13 +267,13 @@ export const WorkWithUs: React.FC = () => {
                   desc: 'Accedé a la mejor tecnología CRM inmobiliaria, cartelería de primer nivel e importantes pautas en portales líderes.'
                 }
               ].map((b, idx) => (
-                <div key={idx} className="flex gap-4 p-5 bg-white rounded-2xl border border-gray-150/80 shadow-xs hover:shadow-md transition-shadow">
+                <div key={idx} className="flex gap-4 p-5 bg-white rounded-2xl border border-gray-150/80 shadow-xs hover:shadow-md transition-shadow dark:bg-gray-900 dark:border-gray-800/80">
                   <div className={`p-3 rounded-xl ${b.color} h-fit shrink-0`}>
                     <b.icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-gray-900 text-base mb-1">{b.title}</h4>
-                    <p className="text-gray-500 text-sm leading-relaxed">{b.desc}</p>
+                    <h4 className="font-extrabold text-gray-900 text-base mb-1 dark:text-white">{b.title}</h4>
+                    <p className="text-gray-500 text-sm leading-relaxed dark:text-gray-400">{b.desc}</p>
                   </div>
                 </div>
               ))}
@@ -289,16 +290,16 @@ export const WorkWithUs: React.FC = () => {
               </p>
               <div className="space-y-2.5 pt-2 text-sm text-blue-100 z-15 relative">
                 <div className="flex items-center gap-2.5">
-                  <MapPin className="w-4 h-4 text-red-500" />
-                  <span>Mendoza 446, Q8300 Neuquén, Argentina</span>
+                  <MapPin className="w-4 h-4 text-blue-800 dark:text-accent-400" />
+                  <span>{BRAND.address.street}, {BRAND.address.city}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-red-500" />
-                  <span>+54 299 443-1206</span>
+                  <Phone className="w-4 h-4 text-blue-800 dark:text-accent-400" />
+                  <span>{BRAND.phone.display}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-red-500" />
-                  <span>rrhh@roospropiedades.com.ar</span>
+                  <Mail className="w-4 h-4 text-blue-800 dark:text-accent-400" />
+                  <span>{BRAND.emails.jobs}</span>
                 </div>
               </div>
             </div>
@@ -306,20 +307,20 @@ export const WorkWithUs: React.FC = () => {
 
           {/* Right Column: Application Form Container */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-[2.5rem] border border-gray-150 p-6 md:p-10 shadow-lg relative">
+            <div className="bg-white rounded-[2.5rem] border border-gray-150 p-6 md:p-10 shadow-lg relative dark:bg-gray-900 dark:border-gray-800">
               
               {/* Form Content / Success state toggle */}
               {!isSubmitted ? (
                 <>
                   <div className="mb-8">
-                    <h3 className="text-2xl font-black text-gray-900 tracking-tight">Postulate Aquí</h3>
-                    <p className="text-gray-500 text-sm mt-1">Completa los campos requeridos para que nuestro equipo de recursos humanos evalúe tu perfil.</p>
+                    <h3 className="text-2xl font-black text-gray-900 tracking-tight dark:text-white">Postulate Aquí</h3>
+                    <p className="text-gray-500 text-sm mt-1 dark:text-gray-400">Completa los campos requeridos para que nuestro equipo de recursos humanos evalúe tu perfil.</p>
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Full Name */}
                     <div>
-                      <label htmlFor="fullName" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5">
+                      <label htmlFor="fullName" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5 dark:text-gray-200">
                         <User className="w-3.5 h-3.5 text-gray-400" />
                         Nombre Completo *
                       </label>
@@ -329,7 +330,7 @@ export const WorkWithUs: React.FC = () => {
                         name="fullName"
                         value={form.fullName}
                         onChange={handleChange}
-                        className={`w-full px-4 py-3 rounded-xl border ${errors.fullName ? 'border-red-500 bg-red-52/20 focus:border-red-500 focus:ring-red-400' : 'border-gray-250 focus:border-blue-900 focus:ring-blue-800'} text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all`}
+                        className={`w-full px-4 py-3 rounded-xl border ${errors.fullName ? 'border-red-500 bg-red-52/20 focus:border-red-500 focus:ring-red-400' : 'border-gray-250 focus:border-blue-900 focus:ring-blue-800'} text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all dark:text-white`}
                         placeholder="Ej: Juan Pérez"
                       />
                       {errors.fullName && (
@@ -341,7 +342,7 @@ export const WorkWithUs: React.FC = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Email */}
                       <div>
-                        <label htmlFor="email" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5">
+                        <label htmlFor="email" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5 dark:text-gray-200">
                           <Mail className="w-3.5 h-3.5 text-gray-400" />
                           Email *
                         </label>
@@ -351,7 +352,7 @@ export const WorkWithUs: React.FC = () => {
                           name="email"
                           value={form.email}
                           onChange={handleChange}
-                          className={`w-full px-4 py-3 rounded-xl border ${errors.email ? 'border-red-500 bg-red-52/20 focus:border-red-500 focus:ring-red-400' : 'border-gray-250 focus:border-blue-900 focus:ring-blue-800'} text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all`}
+                          className={`w-full px-4 py-3 rounded-xl border ${errors.email ? 'border-red-500 bg-red-52/20 focus:border-red-500 focus:ring-red-400' : 'border-gray-250 focus:border-blue-900 focus:ring-blue-800'} text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all dark:text-white`}
                           placeholder="ejemplo@email.com"
                         />
                         {errors.email && (
@@ -361,7 +362,7 @@ export const WorkWithUs: React.FC = () => {
 
                       {/* Phone */}
                       <div>
-                        <label htmlFor="phone" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5">
+                        <label htmlFor="phone" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5 dark:text-gray-200">
                           <Phone className="w-3.5 h-3.5 text-gray-400" />
                           Teléfono de Contacto *
                         </label>
@@ -371,7 +372,7 @@ export const WorkWithUs: React.FC = () => {
                           name="phone"
                           value={form.phone}
                           onChange={handleChange}
-                          className={`w-full px-4 py-3 rounded-xl border ${errors.phone ? 'border-red-500 bg-red-52/20 focus:border-red-500 focus:ring-red-400' : 'border-gray-250 focus:border-blue-900 focus:ring-blue-800'} text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all`}
+                          className={`w-full px-4 py-3 rounded-xl border ${errors.phone ? 'border-red-500 bg-red-52/20 focus:border-red-500 focus:ring-red-400' : 'border-gray-250 focus:border-blue-900 focus:ring-blue-800'} text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all dark:text-white`}
                           placeholder="Ej: +54 299 123456"
                         />
                         {errors.phone && (
@@ -382,7 +383,7 @@ export const WorkWithUs: React.FC = () => {
 
                     {/* City / Location */}
                     <div>
-                      <label htmlFor="city" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5">
+                      <label htmlFor="city" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5 dark:text-gray-200">
                         <MapPin className="w-3.5 h-3.5 text-gray-400" />
                         Lugar de residencia
                       </label>
@@ -392,7 +393,7 @@ export const WorkWithUs: React.FC = () => {
                         name="city"
                         value={form.city}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-250 focus:border-blue-900 focus:ring-blue-800 text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-gray-250 focus:border-blue-900 focus:ring-blue-800 text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all dark:text-white dark:border-gray-700"
                         placeholder="Ej: Neuquén, Plottier, Cipolletti"
                       />
                     </div>
@@ -401,7 +402,7 @@ export const WorkWithUs: React.FC = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Position */}
                       <div>
-                        <label htmlFor="position" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest">
+                        <label htmlFor="position" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest dark:text-gray-200">
                           Puesto de Interés
                         </label>
                         <select
@@ -409,7 +410,7 @@ export const WorkWithUs: React.FC = () => {
                           name="position"
                           value={form.position}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 rounded-xl border border-gray-250 bg-white focus:border-blue-900 focus:ring-blue-800 text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-gray-250 bg-white focus:border-blue-900 focus:ring-blue-800 text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all dark:bg-gray-900 dark:text-white dark:border-gray-700"
                         >
                           {positions.map((p, i) => (
                             <option key={i} value={p}>{p}</option>
@@ -419,7 +420,7 @@ export const WorkWithUs: React.FC = () => {
 
                       {/* Experience */}
                       <div>
-                        <label htmlFor="experience" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest">
+                        <label htmlFor="experience" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest dark:text-gray-200">
                           Experiencia en el Sector
                         </label>
                         <select
@@ -427,7 +428,7 @@ export const WorkWithUs: React.FC = () => {
                           name="experience"
                           value={form.experience}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 rounded-xl border border-gray-250 bg-white focus:border-blue-900 focus:ring-blue-800 text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-gray-250 bg-white focus:border-blue-900 focus:ring-blue-800 text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all dark:bg-gray-900 dark:text-white dark:border-gray-700"
                         >
                           {experienceOptions.map((eo, i) => (
                             <option key={i} value={eo}>{eo}</option>
@@ -438,7 +439,7 @@ export const WorkWithUs: React.FC = () => {
 
                     {/* About me */}
                     <div>
-                      <label htmlFor="aboutMe" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5">
+                      <label htmlFor="aboutMe" className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5 dark:text-gray-200">
                         <FileText className="w-3.5 h-3.5 text-gray-400" />
                         Contanos sobre vos, tus motivaciones y tu perfil *
                       </label>
@@ -448,7 +449,7 @@ export const WorkWithUs: React.FC = () => {
                         rows={4}
                         value={form.aboutMe}
                         onChange={handleChange}
-                        className={`w-full px-4 py-3 rounded-xl border ${errors.aboutMe ? 'border-red-500 bg-red-52/20 focus:border-red-500 focus:ring-red-400' : 'border-gray-250 focus:border-blue-900 focus:ring-blue-800'} text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all resize-none`}
+                        className={`w-full px-4 py-3 rounded-xl border ${errors.aboutMe ? 'border-red-500 bg-red-52/20 focus:border-red-500 focus:ring-red-400' : 'border-gray-250 focus:border-blue-900 focus:ring-blue-800'} text-gray-900 text-sm focus:outline-none focus:ring-1 transition-all resize-none dark:text-white`}
                         placeholder="Podés detallar de dónde nos conocés, cuáles son tus fortalezas, tus objetivos laborales o tu experiencia previa relevante..."
                       />
                       {errors.aboutMe && (
@@ -458,7 +459,7 @@ export const WorkWithUs: React.FC = () => {
 
                     {/* File Upload drag and drop */}
                     <div>
-                      <label className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5">
+                      <label className="block text-xs font-black uppercase text-gray-700 mb-2 tracking-widest flex items-center gap-1.5 dark:text-gray-200">
                         <Upload className="w-3.5 h-3.5 text-gray-400" />
                         Adjuntar Currículum Vitae (CV) *
                       </label>
@@ -472,7 +473,7 @@ export const WorkWithUs: React.FC = () => {
                           className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center min-h-[140px]
                             ${isDragging 
                               ? 'border-blue-900 bg-blue-50/50' 
-                              : 'border-gray-250 hover:border-blue-900 hover:bg-slate-50/70'}`}
+                              : 'border-gray-250 hover:border-blue-900 hover:bg-slate-50/70 dark:border-gray-700'}`}
                         >
                           <input
                             type="file"
@@ -484,7 +485,7 @@ export const WorkWithUs: React.FC = () => {
                           <div className="bg-blue-50 p-3 rounded-full text-blue-900 mb-3 group-hover:bg-blue-100 transition-colors">
                             <Upload className="w-6 h-6" />
                           </div>
-                          <p className="text-sm font-extrabold text-gray-800">
+                          <p className="text-sm font-extrabold text-gray-800 dark:text-gray-100">
                             Arrastrá tu currículum aquí o hacé clic para buscarlo
                           </p>
                           <p className="text-xs text-gray-400 font-bold mt-1.5 uppercase tracking-wide">
@@ -498,14 +499,14 @@ export const WorkWithUs: React.FC = () => {
                               <FileText className="w-5 h-5" />
                             </div>
                             <div className="text-left">
-                              <p className="text-sm font-extrabold text-gray-900 max-w-[220px] md:max-w-xs truncate">{cvFile.name}</p>
-                              <p className="text-xs text-gray-500 font-medium mt-0.5">{(cvFile.size / (1024 * 1024)).toFixed(2)} MB</p>
+                              <p className="text-sm font-extrabold text-gray-900 max-w-[220px] md:max-w-xs truncate dark:text-white">{cvFile.name}</p>
+                              <p className="text-xs text-gray-500 font-medium mt-0.5 dark:text-gray-400">{(cvFile.size / (1024 * 1024)).toFixed(2)} MB</p>
                             </div>
                           </div>
                           <button
                             type="button"
                             onClick={removeCv}
-                            className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                            className="p-2 text-gray-400 hover:text-blue-800 hover:bg-accent-50 rounded-lg transition-colors"
                             title="Eliminar CV"
                           >
                             <Trash2 className="w-5 h-5" />
@@ -548,15 +549,15 @@ export const WorkWithUs: React.FC = () => {
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
                   
-                  <h3 className="text-2xl font-black text-gray-900 tracking-tight mb-3">
+                  <h3 className="text-2xl font-black text-gray-900 tracking-tight mb-3 dark:text-white">
                     ¡Postulación Recibida con éxito!
                   </h3>
                   
-                  <p className="text-gray-500 text-sm md:text-base max-w-md leading-relaxed mb-6">
-                    Muchas gracias, <strong className="text-gray-800 font-bold">{form.fullName}</strong>. Hemos registrado correctamente tus datos de postulación para el puesto de <strong className="text-gray-850">{form.position}</strong>. 
+                  <p className="text-gray-500 text-sm md:text-base max-w-md leading-relaxed mb-6 dark:text-gray-400">
+                    Muchas gracias, <strong className="text-gray-800 font-bold dark:text-gray-100">{form.fullName}</strong>. Hemos registrado correctamente tus datos de postulación para el puesto de <strong className="text-gray-850">{form.position}</strong>. 
                   </p>
 
-                  <div className="bg-slate-50 border border-gray-150 rounded-2xl p-4 w-full max-w-sm mb-8 space-y-3">
+                  <div className="bg-slate-50 border border-gray-150 rounded-2xl p-4 w-full max-w-sm mb-8 space-y-3 dark:bg-gray-950 dark:border-gray-800">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-gray-400 font-bold uppercase tracking-wide flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-gray-400" />
@@ -566,8 +567,8 @@ export const WorkWithUs: React.FC = () => {
                         {applicationId}
                       </span>
                     </div>
-                    <div className="h-px bg-gray-200" />
-                    <div className="text-left text-xs text-gray-500 leading-relaxed font-medium">
+                    <div className="h-px bg-gray-200 dark:bg-gray-700" />
+                    <div className="text-left text-xs text-gray-500 leading-relaxed font-medium dark:text-gray-400">
                       Nuestro personal de Recursos Humanos analizará tu currículum detalladamente. Nos comunicaremos directamente vía correo electrónico o por teléfono a la brevedad si tu perfil coincide con nuestras vacantes.
                     </div>
                   </div>
