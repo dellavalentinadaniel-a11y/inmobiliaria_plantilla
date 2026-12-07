@@ -392,11 +392,16 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
             <div className="mb-10">
               <h2 className="text-2xl font-bold text-gray-900 mb-4 dark:text-white">Características</h2>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
                 {property.features.map((feature, idx) => (
-                  <div key={idx} className="flex items-center text-gray-700 bg-gray-50 p-3 rounded-lg dark:bg-gray-950 dark:text-gray-200">
-                    <CheckCircle className="w-5 h-5 mr-2 text-green-500" />
-                    {feature}
+                  <div
+                    key={idx}
+                    className="group flex items-center gap-3 p-4 rounded-xl border transition-all duration-200 bg-white border-blue-200 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 dark:bg-gray-900 dark:border-gray-700 dark:shadow-none dark:hover:border-accent-600 dark:hover:bg-gray-800"
+                  >
+                    <span className="flex items-center justify-center w-10 h-10 rounded-lg shrink-0 bg-blue-50 text-blue-800 ring-1 ring-blue-100 group-hover:bg-blue-900 group-hover:text-white transition-colors dark:bg-blue-950 dark:text-accent-400 dark:ring-blue-900 dark:group-hover:bg-accent-500 dark:group-hover:text-blue-950">
+                      <CheckCircle className="w-5 h-5" />
+                    </span>
+                    <span className="font-semibold leading-snug text-gray-800 dark:text-gray-100">{feature}</span>
                   </div>
                 ))}
               </div>
