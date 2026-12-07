@@ -184,8 +184,8 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
 
                     {/* Content */}
                     <div className="absolute inset-0 p-10 flex flex-col justify-end text-white backdrop-blur-[2px] group-hover/card:backdrop-blur-none transition-all duration-300">
-                      <div className={`w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center mb-6 border border-white/20 transition-transform duration-500 group-hover/card:scale-110 group-hover/card:bg-white group-hover/card:border-white shadow-lg ${selectedServiceIndex === index ? 'bg-white border-white scale-110' : ''}`}>
-                        <service.icon className={`w-8 h-8 ${service.color} group-hover/card:text-gray-900 transition-colors duration-300 ${selectedServiceIndex === index ? 'text-gray-900' : ''}`} />
+                      <div className={`w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center mb-6 border border-white/20 transition-transform duration-500 group-hover/card:scale-110 group-hover/card:bg-white group-hover/card:border-white shadow-lg dark:bg-gray-900/10${selectedServiceIndex === index ? 'bg-white border-white scale-110 dark:bg-gray-900' : ''}`}>
+                        <service.icon className={`w-8 h-8 ${service.color} group-hover/card:text-gray-900 transition-colors duration-300 ${selectedServiceIndex === index ? 'text-gray-900 dark:text-white' : ''}`} />
                       </div>
                       <h3 className="text-2xl font-bold mb-4 tracking-tight group-hover/card:text-white transition-colors">
                         {service.title}

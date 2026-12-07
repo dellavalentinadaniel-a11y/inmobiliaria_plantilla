@@ -102,7 +102,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
         
         {/* Hover zoom center overlay */}
         <div className="hidden md:flex absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-center justify-center pointer-events-none">
-          <div className="bg-white/95 text-blue-900 font-bold px-4 py-2 rounded-full shadow-lg transform scale-90 group-hover:scale-100 transition-transform duration-300 flex items-center gap-1.5 text-xs uppercase tracking-wider">
+          <div className="bg-white/95 text-blue-900 font-bold px-4 py-2 rounded-full shadow-lg transform scale-90 group-hover:scale-100 transition-transform duration-300 flex items-center gap-1.5 text-xs uppercase tracking-wider dark:bg-gray-900/95">
             <Maximize2 className="w-4 h-4" />
             <span>Ver Fotos</span>
           </div>

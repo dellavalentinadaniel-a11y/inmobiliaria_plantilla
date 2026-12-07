@@ -245,7 +245,7 @@ export const AboutUs: React.FC = () => {
                       <Star key={i} className="w-4 h-4 fill-current text-amber-400" />
                     ))}
                   </div>
-                  <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">{rev.date}</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">{rev.date}</span>
                 </div>
 
                 {/* Review Text */}

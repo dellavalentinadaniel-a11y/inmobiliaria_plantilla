@@ -157,7 +157,7 @@ export const DashboardAnalytics: React.FC = () => {
             className="bg-white dark:bg-gray-900 rounded-3xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm dark:shadow-none flex items-start justify-between relative overflow-hidden group hover:shadow-md dark:hover:bg-gray-850 transition-all duration-350"
           >
             <div className="space-y-4">
-              <span className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest block">{kpi.title}</span>
+              <span className="text-[10px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest block">{kpi.title}</span>
               <p className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">{kpi.value}</p>
               <div className="flex items-center text-xs text-gray-500 dark:text-gray-405 font-bold gap-1 mt-2">
                 <span className="text-emerald-600 dark:text-emerald-400 flex items-center"><ArrowUpRight className="w-3.5 h-3.5" /></span>
@@ -182,7 +182,7 @@ export const DashboardAnalytics: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
               <h3 className="text-lg font-black text-gray-900 dark:text-white tracking-tight">Tendencia de Consultas Mensuales</h3>
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Segmentado por tipo de propiedad de Enero a Junio</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Segmentado por tipo de propiedad de Enero a Junio</p>
             </div>
             
             {/* Visual legend items inline */}
@@ -230,7 +230,7 @@ export const DashboardAnalytics: React.FC = () => {
         >
           <div>
             <h3 className="text-lg font-black text-gray-900 dark:text-white tracking-tight">Interés por Tipo de Inmueble</h3>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Distribución de consultas acumuladas totales</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Distribución de consultas acumuladas totales</p>
           </div>
 
           <div className="flex-1 min-h-0 w-full flex items-center justify-center relative my-4">
@@ -267,7 +267,7 @@ export const DashboardAnalytics: React.FC = () => {
             
             {/* Inside Donut total label */}
             <div className="absolute text-center">
-              <span className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">Inmuebles</span>
+              <span className="text-[10px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest">Inmuebles</span>
               <p className="text-3xl font-black text-gray-900 dark:text-white tracking-tight mt-0.5">{totalConsultations}</p>
               <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 block transition-all">Interacciones</span>
             </div>
@@ -308,7 +308,7 @@ export const DashboardAnalytics: React.FC = () => {
         >
           <div className="mb-4">
             <h3 className="text-lg font-black text-gray-900 dark:text-white tracking-tight">Crecimiento Acumulado de Consultas</h3>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Indicador de penetración de marca {BRAND.name}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Indicador de penetración de marca {BRAND.name}</p>
           </div>
           
           <div className="flex-1 min-h-0 w-full">

@@ -177,7 +177,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
               <button 
                 id="search-tab-sale"
                 type="button"
-                className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Sale' ? 'text-blue-800 border-b-2 border-accent-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
+                className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Sale' ? 'text-blue-800 dark:text-accent-400 border-b-2 border-accent-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
                 onClick={() => setActiveTab('Sale')}
               >
                 Comprar
@@ -185,7 +185,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
               <button 
                 id="search-tab-rent"
                 type="button"
-                className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Rent' ? 'text-blue-800 border-b-2 border-accent-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
+                className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Rent' ? 'text-blue-800 dark:text-accent-400 border-b-2 border-accent-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
                 onClick={() => setActiveTab('Rent')}
               >
                 Alquilar
@@ -250,7 +250,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                       <span className="font-extrabold text-blue-900 dark:text-blue-400 tabular-nums">{geoRadius} km</span>
                     </div>
                     <div className="flex items-center gap-2 min-h-[32px]">
-                      <span className="text-[10px] text-gray-500 font-semibold">1k</span>
+                      <span className="text-[10px] text-gray-500 font-semibold dark:text-gray-400">1k</span>
                       <input
                         type="range"
                         min="1"
@@ -259,13 +259,13 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                         onChange={(e) => setGeoRadius(Number(e.target.value))}
                         className="w-full accent-accent-600 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer h-2"
                       />
-                      <span className="text-[10px] text-gray-500 font-semibold">100k</span>
+                      <span className="text-[10px] text-gray-500 font-semibold dark:text-gray-400">100k</span>
                     </div>
                   </div>
                 </div>
               ) : (
                 <div className="md:col-span-2 relative">
-                  <MapPin className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5 pointer-events-none" />
+                  <MapPin className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400 w-5 h-5 pointer-events-none" />
                   <input 
                     id="hero-search-location"
                     type="text" 

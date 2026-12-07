@@ -369,11 +369,11 @@ export const ContactPage: React.FC = () => {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Línea Telefónica</h4>
+                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Línea Telefónica</h4>
                     <a href={`tel:${BRAND.phone.href}`} className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
                       {BRAND.phone.display}
                     </a>
-                    <span className="text-xs text-gray-450">Atención técnica y comercial</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">Atención técnica y comercial</span>
                   </div>
                 </div>
 
@@ -383,11 +383,11 @@ export const ContactPage: React.FC = () => {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Correo Electrónico</h4>
+                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Correo Electrónico</h4>
                     <a href={`mailto:${BRAND.emails.info}`} className="text-base font-bold text-gray-800 dark:text-gray-200 hover:text-blue-900 dark:hover:text-blue-450 transition-colors mt-0.5 block">
                       {BRAND.emails.info}
                     </a>
-                    <span className="text-xs text-gray-450 font-roboto">{BRAND.emails.contact}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 font-roboto">{BRAND.emails.contact}</span>
                   </div>
                 </div>
 
@@ -397,11 +397,11 @@ export const ContactPage: React.FC = () => {
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Horarios de Atención</h4>
+                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Horarios de Atención</h4>
                     <p className="text-base font-bold text-gray-800 dark:text-gray-200 mt-0.5">
                       Lunes a Viernes de 9:00 a 18:00 hs.
                     </p>
-                    <span className="text-xs text-gray-450">Sábados con cita previa programada</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">Sábados con cita previa programada</span>
                   </div>
                 </div>
               </div>
@@ -443,7 +443,7 @@ export const ContactPage: React.FC = () => {
                       <span className="w-2 h-2 rounded-full bg-accent-600 animate-pulse" />
                       Ubicación en Tiempo Real
                     </span>
-                    <span className="text-[10px] font-bold text-gray-450 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">GPS</span>
+                    <span className="text-[10px] font-bold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">GPS</span>
                   </div>
                   <div className="relative w-full h-[280px]">
                     <iframe
@@ -529,7 +529,7 @@ export const ContactPage: React.FC = () => {
                     {activeTab === 'buscar' ? renderBusquedaForm() : renderOfrecerForm()}
 
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-100 dark:border-gray-800">
-                      <div className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500">
+                      <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                         <ShieldCheck className="w-4 h-4 text-emerald-500" />
                         <span>Tus datos personales están protegidos.</span>
                       </div>

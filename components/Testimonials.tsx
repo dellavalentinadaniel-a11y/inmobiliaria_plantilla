@@ -73,7 +73,7 @@ export const Testimonials: React.FC = () => {
                     <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <span className="text-[11px] text-gray-400 font-bold mt-1">EXCELENTE COMPAÑÍA</span>
+                <span className="text-[11px] text-gray-500 dark:text-gray-400 font-bold mt-1">EXCELENTE COMPAÑÍA</span>
               </div>
             </div>
             <div className="hidden sm:block w-px h-8 bg-gray-200 dark:bg-gray-700" />
@@ -151,7 +151,7 @@ export const Testimonials: React.FC = () => {
                 <h4 className="font-extrabold text-gray-900 dark:text-white text-base tracking-tight">{t.name}</h4>
                 <div className="flex justify-between items-center mt-2 px-1">
                   <span className="text-blue-800 dark:text-accent-400 text-[10px] font-black uppercase tracking-wider">{t.role}</span>
-                  <span className="text-gray-400 text-[10px] uppercase font-bold">{t.date}</span>
+                  <span className="text-gray-500 dark:text-gray-400 text-[10px] uppercase font-bold">{t.date}</span>
                 </div>
               </div>
             </motion.div>

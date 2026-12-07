@@ -220,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button 
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors dark:text-gray-400"
                   aria-label="Cerrar menú"
                 >
                   <X className="w-5 h-5" />
@@ -279,7 +279,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <User className="w-5 h-5" />
                 <span>Ingresar a mi cuenta</span>
               </button>
-              <p className="text-center text-[10px] text-gray-400 dark:text-gray-500 mt-3">
+              <p className="text-center text-[10px] text-gray-500 dark:text-gray-400 mt-3">
                 &copy; 2026 {BRAND.name}
               </p>
             </div>

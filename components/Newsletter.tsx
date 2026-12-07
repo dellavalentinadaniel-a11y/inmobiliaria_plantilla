@@ -18,7 +18,7 @@ export const Newsletter: React.FC = () => {
       <div className="absolute bottom-0 left-0 w-72 h-72 bg-blue-600/10 rounded-full blur-[100px] -ml-24 -mb-24 pointer-events-none"></div>
       
       <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-4xl mx-auto bg-white/5 border border-white/10 rounded-3xl md:rounded-[3.5rem] p-6 sm:p-10 md:p-16 text-center backdrop-blur-xl">
+        <div className="max-w-4xl mx-auto bg-white/5 border border-white/10 rounded-3xl md:rounded-[3.5rem] p-6 sm:p-10 md:p-16 text-center backdrop-blur-xl dark:bg-gray-900/5">
           <div className="w-16 h-16 md:w-20 md:h-20 bg-accent-600 rounded-2xl md:rounded-[2rem] flex items-center justify-center mx-auto mb-6 md:mb-8 shadow-2xl shadow-accent-600/30 transform -rotate-6">
             <Bell className="w-8 h-8 md:w-10 md:h-10 text-blue-950" />
           </div>
@@ -44,7 +44,7 @@ export const Newsletter: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Tu e-mail..." 
-                  className="flex-grow min-h-[48px] bg-white/5 border border-white/15 rounded-2xl py-3.5 px-5 text-base text-white font-semibold placeholder:text-gray-400 focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all"
+                  className="flex-grow min-h-[48px] bg-white/5 border border-white/15 rounded-2xl py-3.5 px-5 text-base text-white font-semibold placeholder:text-gray-400 focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all dark:bg-gray-900/5"
                 />
                 <button
                   type="submit"

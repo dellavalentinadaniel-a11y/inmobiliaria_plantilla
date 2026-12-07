@@ -44,7 +44,7 @@ interface HistoryEntry {
 const PageLoader: React.FC = () => (
   <div className="min-h-[55vh] flex flex-col items-center justify-center px-4 py-16">
     <div className="w-10 h-10 rounded-full border-4 border-gray-200 dark:border-gray-800 border-t-blue-900 dark:border-t-blue-400 animate-spin mb-3" />
-    <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+    <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
       Cargando...
     </p>
   </div>
@@ -504,7 +504,7 @@ const App: React.FC = () => {
                         </div>
                       </div>
                       <div className="p-5 md:p-6 flex flex-col flex-grow">
-                        <div className="flex items-center text-xs text-gray-400 dark:text-gray-500 mb-2.5 md:mb-3 space-x-4">
+                        <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-2.5 md:mb-3 space-x-4">
                           <span className="flex items-center"><Calendar className="w-3 h-3 mr-1" /> {post.date}</span>
                           <span className="flex items-center"><UserIcon className="w-3 h-3 mr-1" /> {post.author}</span>
                         </div>
@@ -674,7 +674,7 @@ const App: React.FC = () => {
             </div>
           </div>
           
-          <div className="border-t border-gray-800 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+          <div className="border-t border-gray-800 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
             <p>&copy; 2026 {BRAND.name}. Todos los derechos reservados.</p>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 md:mt-0">
               <a href="#" onClick={(e) => { e.preventDefault(); handleNavigateLegal('aviso-legal'); }} className="py-1 hover:text-white transition-colors">Términos y Aviso Legal</a>

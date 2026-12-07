@@ -40,7 +40,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
           {/* Sidebar Nav */}
           <div className="lg:col-span-4 space-y-4">
             <div className="bg-white dark:bg-gray-900 rounded-2xl p-4 shadow-sm border border-gray-100/90 dark:border-gray-800 space-y-1.5">
-              <span className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest pl-3.5 pb-2 block">Documentación:</span>
+              <span className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest pl-3.5 pb-2 block">Documentación:</span>
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isSelected = activeTab === tab.id;
@@ -58,14 +58,14 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                     }`}
                   >
                     <div className={`p-2 rounded-lg shrink-0 ${
-                      isSelected ? 'bg-white/10 text-white' : 'bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 group-hover:bg-gray-100 dark:group-hover:bg-gray-700'
+                      isSelected ? 'bg-white/10 text-white dark:bg-gray-900/10' : 'bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 group-hover:bg-gray-100 dark:group-hover:bg-gray-700'
                     }`}>
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="flex-grow min-w-0">
                       <p className="text-sm font-bold tracking-tight truncate">{tab.label}</p>
                       <p className={`text-[10px] mt-0.5 leading-none transition-colors truncate ${
-                        isSelected ? 'text-blue-105' : 'text-gray-450 dark:text-gray-550'
+                        isSelected ? 'text-blue-105' : 'text-gray-500 dark:text-gray-400 dark:text-gray-550'
                       }`}>
                         {tab.description}
                       </p>
@@ -80,7 +80,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
 
             {/* Quick Summary card */}
             <div className="bg-blue-900 dark:bg-blue-955 rounded-2xl p-6 text-white shadow-md border border-blue-800 dark:border-blue-900">
-              <div className="w-10 h-10 bg-white/10 rounded-xl text-white flex items-center justify-center mb-4">
+              <div className="w-10 h-10 bg-white/10 rounded-xl text-white flex items-center justify-center mb-4 dark:bg-gray-900/10">
                 <Scale className="w-5 h-5" />
               </div>
               <h3 className="text-sm font-bold tracking-tight">Compromiso de Honestidad Jurídica</h3>
@@ -99,7 +99,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                 <div className="border-b border-gray-100 dark:border-gray-800 pb-5 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
                     <h2 className="text-2xl font-black text-gray-950 dark:text-white">Aviso Legal y Condiciones de Uso</h2>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Garantías Contractuales y Validez Comercial</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Garantías Contractuales y Validez Comercial</p>
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-1 bg-gray-50 dark:bg-gray-850 border border-gray-150 dark:border-gray-800 rounded-lg text-[11px] font-mono text-gray-500 dark:text-gray-400 self-start md:self-auto">
                     <Clock className="w-3.5 h-3.5" />
@@ -146,7 +146,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                 <div className="border-b border-gray-100 dark:border-gray-800 pb-5 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
                     <h2 className="text-2xl font-black text-gray-950 dark:text-white">Política de Privacidad y Confidencialidad</h2>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Conforme a la Ley de Protección de Datos Personales</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Conforme a la Ley de Protección de Datos Personales</p>
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-1 bg-gray-50 dark:bg-gray-850 border border-gray-150 dark:border-gray-800 rounded-lg text-[11px] font-mono text-gray-500 dark:text-gray-400 self-start md:self-auto">
                     <Clock className="w-3.5 h-3.5" />
@@ -171,7 +171,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                     <li>Correo electrónico de destino y teléfono de contacto (para enviar la propuesta comercial solicitada).</li>
                     <li>Motivo del interés (Comprar, Alquilar, Tasar) y el mensaje de texto redactado de forma voluntaria.</li>
                   </ul>
-                  <p className="mt-2 text-xs text-gray-450 dark:text-gray-500 italic">
+                  <p className="mt-2 text-xs text-gray-500 dark:text-gray-500 dark:text-gray-400 italic">
                     Estos datos se guardan estrictamente para la gestión de las consultas de corretaje habituales y para derivar la atención al agente inmobiliario asignado de la firma.
                   </p>
                 </section>
@@ -198,7 +198,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                 <div className="border-b border-gray-100 dark:border-gray-800 pb-5 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
                     <h2 className="text-2xl font-black text-gray-950 dark:text-white">Política de Cookies y Rastreadores</h2>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Uso técnico del almacenamiento local de cookies</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Uso técnico del almacenamiento local de cookies</p>
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-1 bg-gray-50 dark:bg-gray-850 border border-gray-150 dark:border-gray-800 rounded-lg text-[11px] font-mono text-gray-500 dark:text-gray-400 self-start md:self-auto">
                     <Clock className="w-3.5 h-3.5" />

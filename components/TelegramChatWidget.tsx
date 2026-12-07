@@ -319,7 +319,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
             {/* Header */}
             <div className="bg-blue-900 dark:bg-blue-950 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0 border-b border-white/10">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0 dark:bg-gray-900/15">
                   <Send className="w-4 h-4 text-white" />
                 </div>
                 <div className="min-w-0">
@@ -426,7 +426,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 px-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 px-1">
                       Consultas rápidas
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -477,7 +477,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
                         <p>{msg.text}</p>
                         <div
                           className={`mt-1 flex items-center justify-end gap-1 text-[10px] tabular-nums ${
-                            isVisitor ? 'text-white/75' : 'text-gray-400 dark:text-gray-500'
+                            isVisitor ? 'text-white/75' : 'text-gray-500 dark:text-gray-400'
                           }`}
                         >
                           <span>{formatTime(msg.timestamp)}</span>

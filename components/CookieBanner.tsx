@@ -44,23 +44,23 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onNavigateToCookies 
           </div>
           <div className="flex-grow">
             <div className="flex items-center justify-between">
-              <h4 className="text-sm font-bold text-gray-900">Control de Cookies</h4>
+              <h4 className="text-sm font-bold text-gray-900 dark:text-white">Control de Cookies</h4>
               <button 
                 onClick={handleDeclineOptional}
-                className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-lg hover:bg-gray-50"
+                className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800"
                 title="Cerrar"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">
+            <p className="text-xs text-gray-500 mt-1.5 leading-relaxed dark:text-gray-400">
               Utilizamos cookies propias y de terceros para optimizar el rendimiento del sitio, obtener métricas de tráfico y mejorar tu experiencia integral en <strong>{BRAND.name}</strong>.
             </p>
           </div>
         </div>
 
         {/* Links */}
-        <div className="flex items-center justify-between text-[11px] font-bold text-gray-450 border-t border-gray-50 pt-3">
+        <div className="flex items-center justify-between text-[11px] font-bold text-gray-500 dark:text-gray-400 border-t border-gray-50 pt-3 dark:border-gray-800">
           <div className="flex items-center gap-1.5 text-emerald-600">
             <ShieldAlert className="w-3.5 h-3.5" />
             <span>Navegación segura SSL</span>
@@ -77,10 +77,10 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onNavigateToCookies 
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-2 border-t border-gray-50 pt-3">
+        <div className="flex flex-col sm:flex-row gap-2 border-t border-gray-50 pt-3 dark:border-gray-800">
           <button
             onClick={handleDeclineOptional}
-            className="flex-1 bg-gray-50 hover:bg-gray-100 text-gray-600 text-xs font-bold py-2.5 px-4 rounded-xl transition-all border border-gray-150 active:scale-[0.98]"
+            className="flex-1 bg-gray-50 hover:bg-gray-100 text-gray-600 text-xs font-bold py-2.5 px-4 rounded-xl transition-all border border-gray-150 active:scale-[0.98] dark:bg-gray-950 dark:text-gray-300 dark:border-gray-800 dark:hover:bg-gray-800"
           >
             Solo esenciales
           </button>

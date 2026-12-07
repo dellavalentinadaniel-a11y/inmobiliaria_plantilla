@@ -82,7 +82,7 @@ export const MortgageCalculator: React.FC = () => {
                           inputMode="numeric"
                           value={propertyPrice} 
                           onChange={(e) => setPropertyPrice(Number(e.target.value))}
-                          className="w-full min-h-[48px] bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-10 pr-4 text-base font-bold tabular-nums focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all"
+                          className="w-full min-h-[48px] bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-10 pr-4 text-base font-bold tabular-nums focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all dark:bg-gray-900/5"
                         />
                       </div>
                     </div>
@@ -95,7 +95,7 @@ export const MortgageCalculator: React.FC = () => {
                           inputMode="numeric"
                           value={downPayment} 
                           onChange={(e) => setDownPayment(Number(e.target.value))}
-                          className="w-full min-h-[48px] bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-10 pr-4 text-base font-bold tabular-nums focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all"
+                          className="w-full min-h-[48px] bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-10 pr-4 text-base font-bold tabular-nums focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all dark:bg-gray-900/5"
                         />
                       </div>
                     </div>
@@ -109,7 +109,7 @@ export const MortgageCalculator: React.FC = () => {
                           step="0.1"
                           value={interestRate} 
                           onChange={(e) => setInterestRate(Number(e.target.value))}
-                          className="w-full min-h-[48px] bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-10 pr-4 text-base font-bold tabular-nums focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all"
+                          className="w-full min-h-[48px] bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-10 pr-4 text-base font-bold tabular-nums focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all dark:bg-gray-900/5"
                         />
                       </div>
                     </div>
@@ -122,16 +122,16 @@ export const MortgageCalculator: React.FC = () => {
                           inputMode="numeric"
                           value={loanTerm} 
                           onChange={(e) => setLoanTerm(Number(e.target.value))}
-                          className="w-full min-h-[48px] bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-10 pr-4 text-base font-bold tabular-nums focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all"
+                          className="w-full min-h-[48px] bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-10 pr-4 text-base font-bold tabular-nums focus:bg-white/10 focus:ring-2 focus:ring-accent-500/50 outline-none transition-all dark:bg-gray-900/5"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Results */}
-                  <div className="bg-white/5 rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-white/10 text-center">
+                  <div className="bg-white/5 rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-white/10 text-center dark:bg-gray-900/5">
                     <p className="text-gray-400 font-bold uppercase text-[10px] tracking-widest mb-2">Cuota Mensual Estimada</p>
-                    <div className="flex items-center justify-center text-3xl sm:text-5xl font-black text-blue-800 dark:text-accent-400 tracking-tighter tabular-nums">
+                    <div className="flex items-center justify-center text-3xl sm:text-5xl font-black text-accent-400 tracking-tighter tabular-nums">
                       <span className="text-xl sm:text-2xl mr-1.5 text-white/50">$</span>
                       {monthlyPayment.toLocaleString('es-AR', { maximumFractionDigits: 0 })}
                     </div>

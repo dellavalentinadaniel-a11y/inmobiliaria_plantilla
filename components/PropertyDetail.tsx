@@ -167,7 +167,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                       {property.operation === 'Sale' ? 'En Venta' : 'En Alquiler'}
                     </span>
                     {autoEnhance && (
-                      <span className="bg-blue-600 text-white font-bold py-1.5 px-2.5 rounded-lg text-xs uppercase flex items-center gap-1 shadow-sm">
+                      <span className="bg-blue-700 text-white font-bold py-1.5 px-2.5 rounded-lg text-xs uppercase flex items-center gap-1 shadow-sm">
                         <Sparkles className="w-3.5 h-3.5" /> HD
                       </span>
                     )}
@@ -247,7 +247,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                       <button 
                         type="button"
                         onClick={(e) => { e.stopPropagation(); prevImage(); }}
-                        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/55 hover:bg-white text-white hover:text-black rounded-full shadow-lg opacity-85 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200 z-10 border border-white/15 active:scale-90"
+                        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/55 hover:bg-white text-white hover:text-black rounded-full shadow-lg opacity-85 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200 z-10 border border-white/15 active:scale-90 dark:hover:text-white"
                         aria-label="Imagen anterior"
                       >
                         <ChevronLeft className="w-5 h-5" />
@@ -256,7 +256,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                       <button 
                         type="button"
                         onClick={(e) => { e.stopPropagation(); nextImage(); }}
-                        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/55 hover:bg-white text-white hover:text-black rounded-full shadow-lg opacity-85 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200 z-10 border border-white/15 active:scale-90"
+                        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/55 hover:bg-white text-white hover:text-black rounded-full shadow-lg opacity-85 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200 z-10 border border-white/15 active:scale-90 dark:hover:text-white"
                         aria-label="Imagen siguiente"
                       >
                         <ChevronRight className="w-5 h-5" />
@@ -304,10 +304,10 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               <span className="text-[10px] bg-accent-50 text-blue-800 dark:text-accent-400 font-extrabold uppercase px-2.5 py-1 rounded-full tracking-wider border border-accent-100 inline-block mb-2">
                 📍 Ubicación disponible
               </span>
-              <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3 tracking-tight">{property.title}</h1>
+              <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3 tracking-tight dark:text-white">{property.title}</h1>
               
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-gray-50/50 p-3.5 rounded-xl border border-gray-150 text-gray-600 text-sm md:text-base">
-                <div className="flex items-center gap-2 font-medium text-gray-800">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-gray-50/50 p-3.5 rounded-xl border border-gray-150 text-gray-600 text-sm md:text-base dark:bg-gray-950/50 dark:text-gray-300 dark:border-gray-800">
+                <div className="flex items-center gap-2 font-medium text-gray-800 dark:text-gray-100">
                   <MapPin className="w-5 h-5 text-blue-800 dark:text-accent-400 shrink-0 animate-bounce" />
                   <span>{property.location}</span>
                 </div>
@@ -331,7 +331,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
             </div>
 
             {/* Mobile-Only Accent Action Panel & Pricing */}
-            <div className="lg:hidden bg-white border border-gray-150 rounded-xl p-5 shadow-sm mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div className="lg:hidden bg-white border border-gray-150 rounded-xl p-5 shadow-sm mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 dark:bg-gray-900 dark:border-gray-800">
               <div>
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Precio de Lista</span>
                 <p className="text-3xl font-extrabold text-blue-900 mt-0.5">$ {property.price.toLocaleString('es-AR')}</p>
@@ -356,27 +356,27 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-6 py-6 border-t border-b border-gray-200 mb-8">
-              <div className="flex items-center text-gray-700">
+            <div className="flex flex-wrap gap-6 py-6 border-t border-b border-gray-200 mb-8 dark:border-gray-700">
+              <div className="flex items-center text-gray-700 dark:text-gray-200">
                 <Bed className="w-6 h-6 mr-2 text-blue-900" />
                 <span className="font-semibold text-xl">{property.beds}</span>
-                <span className="ml-1 text-gray-500">Dormitorios</span>
+                <span className="ml-1 text-gray-500 dark:text-gray-400">Dormitorios</span>
               </div>
-              <div className="flex items-center text-gray-700">
+              <div className="flex items-center text-gray-700 dark:text-gray-200">
                 <Bath className="w-6 h-6 mr-2 text-blue-900" />
                 <span className="font-semibold text-xl">{property.baths}</span>
-                <span className="ml-1 text-gray-500">Baños</span>
+                <span className="ml-1 text-gray-500 dark:text-gray-400">Baños</span>
               </div>
-              <div className="flex items-center text-gray-700">
+              <div className="flex items-center text-gray-700 dark:text-gray-200">
                 <Move className="w-6 h-6 mr-2 text-blue-900" />
                 <span className="font-semibold text-xl">{property.sqft}</span>
-                <span className="ml-1 text-gray-500">m² Totales</span>
+                <span className="ml-1 text-gray-500 dark:text-gray-400">m² Totales</span>
               </div>
             </div>
 
             <div className="mb-10">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Descripción</h2>
-              <p className="text-gray-700 leading-relaxed whitespace-pre-line text-lg">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4 dark:text-white">Descripción</h2>
+              <p className="text-gray-700 leading-relaxed whitespace-pre-line text-lg dark:text-gray-200">
                 {property.description}
                 <br /><br />
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
@@ -384,10 +384,10 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
             </div>
 
             <div className="mb-10">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Características</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4 dark:text-white">Características</h2>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {property.features.map((feature, idx) => (
-                  <div key={idx} className="flex items-center text-gray-700 bg-gray-50 p-3 rounded-lg">
+                  <div key={idx} className="flex items-center text-gray-700 bg-gray-50 p-3 rounded-lg dark:bg-gray-950 dark:text-gray-200">
                     <CheckCircle className="w-5 h-5 mr-2 text-green-500" />
                     {feature}
                   </div>
@@ -400,9 +400,9 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
           <div className="lg:w-1/3">
             <div className="sticky top-24 space-y-6">
               {/* Price Card */}
-              <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+              <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 dark:bg-gray-900 dark:border-gray-800">
                 <div className="mb-4">
-                  <span className="text-gray-500 text-sm uppercase tracking-wide font-semibold">Precio de lista</span>
+                  <span className="text-gray-500 text-sm uppercase tracking-wide font-semibold dark:text-gray-400">Precio de lista</span>
                   <div className="text-4xl font-bold text-blue-900 mt-1">
                     $ {property.price.toLocaleString('es-AR')}
                   </div>
@@ -413,14 +413,14 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                     className={`flex-1 border rounded-lg py-2 flex items-center justify-center font-semibold transition-all ${
                       showShare 
                         ? 'bg-blue-900 border-blue-900 text-white shadow-md' 
-                        : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+                        : 'border-gray-300 text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-800'
                     }`}
                   >
                     <Share2 className="w-4 h-4 mr-2" /> Compartir
                   </button>
                   <button 
                     onClick={handlePrint}
-                    className="flex-1 border border-gray-300 rounded-lg py-2 flex items-center justify-center text-gray-600 hover:bg-gray-50 font-semibold transition-colors"
+                    className="flex-1 border border-gray-300 rounded-lg py-2 flex items-center justify-center text-gray-600 hover:bg-gray-50 font-semibold transition-colors dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-800"
                   >
                     <Printer className="w-4 h-4 mr-2" /> Imprimir
                   </button>
@@ -428,7 +428,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
                 {/* Social Share Drawer */}
                 {showShare && (
-                  <div className="mt-5 pt-5 border-t border-gray-100 animate-fade-in font-sans">
+                  <div className="mt-5 pt-5 border-t border-gray-100 animate-fade-in font-sans dark:border-gray-800">
                     <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Compartir publicación</p>
                     <div className="grid grid-cols-4 gap-2 mb-4">
                       {/* WhatsApp */}
@@ -479,12 +479,12 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                     </div>
 
                     {/* Copy Box */}
-                    <div className="relative flex items-center bg-gray-50 border border-gray-200 rounded-lg p-1">
+                    <div className="relative flex items-center bg-gray-50 border border-gray-200 rounded-lg p-1 dark:bg-gray-950 dark:border-gray-700">
                       <input 
                         type="text" 
                         readOnly 
                         value={shareUrl} 
-                        className="bg-transparent text-xs text-gray-500 px-2 py-1.5 focus:outline-none flex-grow truncate select-all"
+                        className="bg-transparent text-xs text-gray-500 px-2 py-1.5 focus:outline-none flex-grow truncate select-all dark:text-gray-400"
                       />
                       <button 
                         onClick={handleCopyLink}
@@ -518,14 +518,14 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               </div>
 
               {/* Agent Card */}
-              <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 overflow-hidden relative">
+              <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 overflow-hidden relative dark:bg-gray-900 dark:border-gray-800">
                 <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-900 to-accent-600"></div>
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Contactar al Agente</h3>
+                <h3 className="text-lg font-bold text-gray-900 mb-4 dark:text-white">Contactar al Agente</h3>
                 <div className="flex items-center mb-6">
-                  <img src={property.agent.photo || 'https://via.placeholder.com/40'} alt={property.agent.name} className="w-16 h-16 rounded-full border-2 border-gray-200 mr-4" />
+                  <img src={property.agent.photo || 'https://via.placeholder.com/40'} alt={property.agent.name} className="w-16 h-16 rounded-full border-2 border-gray-200 mr-4 dark:border-gray-700" />
                   <div>
-                    <h4 className="font-bold text-lg text-gray-800">{property.agent.name}</h4>
-                    <p className="text-sm text-gray-500">Agente Inmobiliario</p>
+                    <h4 className="font-bold text-lg text-gray-800 dark:text-gray-100">{property.agent.name}</h4>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Agente Inmobiliario</p>
                   </div>
                 </div>
                 
@@ -551,12 +551,12 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
       {/* Seccion Propiedades Recomendadas */}
       {recommended.length > 0 && (
-        <div className="container mx-auto px-4 mt-16 border-t border-gray-100 pt-12">
+        <div className="container mx-auto px-4 mt-16 border-t border-gray-100 pt-12 dark:border-gray-800">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
             <div>
               <span className="text-xs font-bold text-blue-800 dark:text-accent-400 uppercase tracking-widest">Opciones similares</span>
               <h2 className="text-2xl md:text-3xl font-extrabold text-blue-900 mt-1">Propiedades Recomendadas</h2>
-              <p className="text-gray-500 mt-1">Otras propiedades que coinciden con tus criterios de búsqueda en la región</p>
+              <p className="text-gray-500 mt-1 dark:text-gray-400">Otras propiedades que coinciden con tus criterios de búsqueda en la región</p>
             </div>
           </div>
 
