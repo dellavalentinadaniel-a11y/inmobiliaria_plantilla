@@ -297,7 +297,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
           <MessageSquare className="w-5 h-5 shrink-0" />
           <span>Chat</span>
           {unreadCount > 0 && (
-            <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-red-600 text-white text-[11px] font-extrabold tabular-nums">
+            <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent-600 text-blue-950 text-[11px] font-extrabold tabular-nums">
               {unreadCount}
             </span>
           )}
@@ -498,7 +498,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
             </div>
 
             {errorMsg && (
-              <div className="px-3.5 py-1.5 bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-300 text-xs font-medium border-t border-red-100 dark:border-red-900/40 shrink-0">
+              <div className="px-3.5 py-1.5 bg-accent-50 dark:bg-accent-950/50 text-blue-800 dark:text-accent-400 text-xs font-medium border-t border-accent-100 dark:border-accent-900/40 shrink-0">
                 {errorMsg}
               </div>
             )}

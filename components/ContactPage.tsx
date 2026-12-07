@@ -62,7 +62,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Nombre Completo <span className="text-red-500">*</span>
+            Nombre Completo <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="text"
@@ -76,7 +76,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Correo Electrónico <span className="text-red-500">*</span>
+            Correo Electrónico <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="email"
@@ -106,7 +106,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Me interesa <span className="text-red-500">*</span>
+            Me interesa <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="interes"
@@ -124,7 +124,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Ciudad de Deseo <span className="text-red-500">*</span>
+            Ciudad de Deseo <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="ciudad"
@@ -144,7 +144,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Presupuesto Estimado <span className="text-red-500">*</span>
+            Presupuesto Estimado <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="presupuesto"
@@ -175,7 +175,7 @@ export const ContactPage: React.FC = () => {
 
       <div>
         <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-          Mensaje o Detalle Adicional <span className="text-red-500">*</span>
+          Mensaje o Detalle Adicional <span className="text-blue-800 dark:text-accent-400">*</span>
         </label>
         <textarea 
           name="mensaje"
@@ -195,7 +195,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Nombre Completo <span className="text-red-500">*</span>
+            Nombre Completo <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="text"
@@ -209,7 +209,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Correo Electrónico <span className="text-red-500">*</span>
+            Correo Electrónico <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="email"
@@ -226,7 +226,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Teléfono / Celular <span className="text-red-500">*</span>
+            Teléfono / Celular <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <input 
             type="tel"
@@ -240,7 +240,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Tipo de Consulta <span className="text-red-500">*</span>
+            Tipo de Consulta <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="interes"
@@ -260,7 +260,7 @@ export const ContactPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Ciudad de la Propiedad <span className="text-red-500">*</span>
+            Ciudad de la Propiedad <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="ciudad"
@@ -280,7 +280,7 @@ export const ContactPage: React.FC = () => {
         </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">
-            Tipo de Inmueble <span className="text-red-500">*</span>
+            Tipo de Inmueble <span className="text-blue-800 dark:text-accent-400">*</span>
           </label>
           <select
             name="tipoPropiedad"
@@ -410,7 +410,7 @@ export const ContactPage: React.FC = () => {
             {/* Offices & Maps Card */}
             <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100/80 dark:border-gray-800">
               <h2 className="text-xl font-extrabold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                <span className="p-1.5 bg-red-50 dark:bg-red-950/50 rounded-lg text-red-650 dark:text-red-400">
+                <span className="p-1.5 bg-accent-50 dark:bg-accent-950/50 rounded-lg text-blue-800 dark:text-accent-400">
                   <MapPin className="w-5 h-5" />
                 </span>
                 Nuestras Oficinas
@@ -440,7 +440,7 @@ export const ContactPage: React.FC = () => {
                 <div className="rounded-xl border border-gray-150 dark:border-gray-800 overflow-hidden shadow-sm bg-gray-50/50 dark:bg-gray-850">
                   <div className="p-3 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
                     <span className="text-xs font-black text-gray-800 dark:text-gray-200 uppercase tracking-wider flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-accent-600 animate-pulse" />
                       Ubicación en Tiempo Real
                     </span>
                     <span className="text-[10px] font-bold text-gray-450 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">GPS</span>

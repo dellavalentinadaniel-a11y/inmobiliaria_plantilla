@@ -163,7 +163,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                 {/* Top Action Bar (Inside the Stage) */}
                 <div className="relative z-10 w-full p-3 sm:p-4 flex justify-between items-center bg-gradient-to-b from-black/65 via-black/30 to-transparent">
                   <div className="flex gap-2">
-                    <span className="bg-red-600 text-white font-bold py-1.5 px-3 rounded-lg text-xs uppercase shadow-sm">
+                    <span className="bg-accent-600 text-blue-950 font-bold py-1.5 px-3 rounded-lg text-xs uppercase shadow-sm">
                       {property.operation === 'Sale' ? 'En Venta' : 'En Alquiler'}
                     </span>
                     {autoEnhance && (
@@ -301,14 +301,14 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
             </div>
 
             <div className="mb-6 animate-fade-in">
-              <span className="text-[10px] bg-red-50 text-red-700 font-extrabold uppercase px-2.5 py-1 rounded-full tracking-wider border border-red-100 inline-block mb-2">
+              <span className="text-[10px] bg-accent-50 text-blue-800 dark:text-accent-400 font-extrabold uppercase px-2.5 py-1 rounded-full tracking-wider border border-accent-100 inline-block mb-2">
                 📍 Ubicación disponible
               </span>
               <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3 tracking-tight">{property.title}</h1>
               
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-gray-50/50 p-3.5 rounded-xl border border-gray-150 text-gray-600 text-sm md:text-base">
                 <div className="flex items-center gap-2 font-medium text-gray-800">
-                  <MapPin className="w-5 h-5 text-red-650 shrink-0 animate-bounce" />
+                  <MapPin className="w-5 h-5 text-blue-800 dark:text-accent-400 shrink-0 animate-bounce" />
                   <span>{property.location}</span>
                 </div>
                 
@@ -519,7 +519,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
               {/* Agent Card */}
               <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 overflow-hidden relative">
-                <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-900 to-red-600"></div>
+                <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-900 to-accent-600"></div>
                 <h3 className="text-lg font-bold text-gray-900 mb-4">Contactar al Agente</h3>
                 <div className="flex items-center mb-6">
                   <img src={property.agent.photo || 'https://via.placeholder.com/40'} alt={property.agent.name} className="w-16 h-16 rounded-full border-2 border-gray-200 mr-4" />
@@ -554,7 +554,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
         <div className="container mx-auto px-4 mt-16 border-t border-gray-100 pt-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
             <div>
-              <span className="text-xs font-bold text-red-600 uppercase tracking-widest">Opciones similares</span>
+              <span className="text-xs font-bold text-blue-800 dark:text-accent-400 uppercase tracking-widest">Opciones similares</span>
               <h2 className="text-2xl md:text-3xl font-extrabold text-blue-900 mt-1">Propiedades Recomendadas</h2>
               <p className="text-gray-500 mt-1">Otras propiedades que coinciden con tus criterios de búsqueda en la región</p>
             </div>

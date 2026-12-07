@@ -23,7 +23,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
         
         {/* Page Header */}
         <div className="max-w-3xl mb-12">
-          <span className="text-red-700 dark:text-red-400 font-extrabold tracking-wider uppercase text-xs mb-3.5 px-3 py-1 bg-red-50 dark:bg-red-950/45 rounded-full inline-block border border-red-100 dark:border-red-900/50">
+          <span className="text-blue-800 dark:text-accent-400 font-extrabold tracking-wider uppercase text-xs mb-3.5 px-3 py-1 bg-accent-50 dark:bg-accent-950/45 rounded-full inline-block border border-accent-100 dark:border-accent-900/50">
             Marco de Compliance Jurídico
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">

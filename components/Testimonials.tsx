@@ -59,7 +59,7 @@ export const Testimonials: React.FC = () => {
     <section className="py-14 md:py-24 bg-gray-50 dark:bg-gray-950/40 overflow-hidden" id="testimonials">
       <div className="container mx-auto px-4">
         <div className="text-center mb-10 md:mb-12">
-          <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-3 block">Confianza Real</span>
+          <span className="text-blue-800 dark:text-accent-400 font-black uppercase tracking-[0.2em] text-xs mb-3 block">Confianza Real</span>
           <h2 className="text-3xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight mb-3 [text-wrap:balance]">Lo que dicen nuestros clientes</h2>
           <p className="text-gray-500 dark:text-gray-400 text-base md:text-lg max-w-2xl mx-auto mb-6">Experiencias reales de personas que ya encontraron su lugar ideal con nosotros en Neuquén.</p>
           
@@ -84,7 +84,7 @@ export const Testimonials: React.FC = () => {
                   href="https://share.google/vUGfB2KdMJusu86WA" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-xs font-black text-red-600 hover:text-red-500 inline-flex items-center gap-1 leading-none transition-colors py-1"
+                  className="text-xs font-black text-blue-800 dark:text-accent-400 hover:text-blue-800 inline-flex items-center gap-1 leading-none transition-colors py-1"
                 >
                   Reseñas Compartidas <ExternalLink className="w-3.5 h-3.5" />
                 </a>
@@ -119,7 +119,7 @@ export const Testimonials: React.FC = () => {
               <Quote className="absolute top-5 left-5 w-8 h-8 text-gray-100 dark:text-gray-800 opacity-70 pointer-events-none" />
               
               {/* Google Maps label */}
-              <div className="absolute top-5 right-5 flex items-center gap-1 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+              <div className="absolute top-5 right-5 flex items-center gap-1 bg-accent-50 dark:bg-accent-950/30 text-blue-800 dark:text-accent-400 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
                 Google Maps
               </div>
 
@@ -132,7 +132,7 @@ export const Testimonials: React.FC = () => {
                   referrerPolicy="no-referrer"
                   className="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-white dark:border-gray-800"
                 />
-                <div className="absolute -bottom-1 -right-1 bg-red-600 p-1.5 rounded-lg text-white shadow-sm">
+                <div className="absolute -bottom-1 -right-1 bg-accent-600 p-1.5 rounded-lg text-blue-950 shadow-sm">
                   <Star className="w-2.5 h-2.5 fill-white text-white" />
                 </div>
               </div>
@@ -150,7 +150,7 @@ export const Testimonials: React.FC = () => {
               <div className="border-t border-gray-100 dark:border-gray-800 pt-4 w-full">
                 <h4 className="font-extrabold text-gray-900 dark:text-white text-base tracking-tight">{t.name}</h4>
                 <div className="flex justify-between items-center mt-2 px-1">
-                  <span className="text-red-600 text-[10px] font-black uppercase tracking-wider">{t.role}</span>
+                  <span className="text-blue-800 dark:text-accent-400 text-[10px] font-black uppercase tracking-wider">{t.role}</span>
                   <span className="text-gray-400 text-[10px] uppercase font-bold">{t.date}</span>
                 </div>
               </div>

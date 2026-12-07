@@ -207,7 +207,7 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
               Poblar Base de Datos con Mock Data
             </button>
             {seedResult && (
-              <p className={`text-center mt-2 text-xs font-medium ${seedResult.success ? 'text-green-600' : 'text-red-500'}`}>
+              <p className={`text-center mt-2 text-xs font-medium ${seedResult.success ? 'text-green-600' : 'text-blue-800 dark:text-accent-400'}`}>
                 {seedResult.message}
               </p>
             )}

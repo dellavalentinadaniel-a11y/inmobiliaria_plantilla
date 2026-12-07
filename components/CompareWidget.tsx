@@ -40,7 +40,7 @@ export const CompareWidget: React.FC = () => {
               onClick={() => setIsOpen(true)}
               className="min-h-[46px] bg-blue-900 text-white font-extrabold py-3 px-5 rounded-full shadow-2xl flex items-center gap-2.5 hover:bg-blue-800 dark:bg-blue-800 dark:hover:bg-blue-700 transition-all active:scale-95 border border-blue-800/50 text-sm"
             >
-              <span className="inline-flex rounded-full h-5 w-5 bg-red-500 text-white text-[11px] font-bold items-center justify-center tabular-nums">
+              <span className="inline-flex rounded-full h-5 w-5 bg-accent-500 text-blue-950 text-[11px] font-bold items-center justify-center tabular-nums">
                 {comparedProperties.length}
               </span>
               Comparar ({comparedProperties.length})
@@ -87,13 +87,13 @@ export const CompareWidget: React.FC = () => {
                 <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
                   <button 
                     onClick={clearCompared} 
-                    className="text-xs font-bold text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 px-3 py-2 rounded-lg transition-colors"
+                    className="text-xs font-bold text-gray-400 dark:text-gray-500 hover:text-blue-800 dark:hover:text-accent-400 px-3 py-2 rounded-lg transition-colors"
                   >
                     Limpiar lista
                   </button>
                   <button 
                     onClick={() => setIsOpen(false)} 
-                    className="bg-white dark:bg-gray-900 hover:bg-red-50 dark:hover:bg-red-950 text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 rounded-full p-2 transition-all border border-gray-150 dark:border-gray-800 shadow-sm flex items-center justify-center"
+                    className="bg-white dark:bg-gray-900 hover:bg-accent-50 dark:hover:bg-accent-950 text-gray-400 dark:text-gray-500 hover:text-blue-800 dark:hover:text-accent-400 rounded-full p-2 transition-all border border-gray-150 dark:border-gray-800 shadow-sm flex items-center justify-center"
                     title="Cerrar comparador"
                   >
                     <X className="w-5 h-5" />
@@ -155,7 +155,7 @@ export const CompareWidget: React.FC = () => {
                                   />
                                   <button 
                                     onClick={() => removePropertyFromCompare(prop.id)}
-                                    className="absolute top-1.5 right-1.5 bg-black/70 hover:bg-red-600 text-white p-1 rounded-full shadow-md z-10 transition-colors"
+                                    className="absolute top-1.5 right-1.5 bg-black/70 hover:text-blue-950 hover:bg-accent-600 text-white p-1 rounded-full shadow-md z-10 transition-colors"
                                     title="Quitar de la lista"
                                   >
                                     <X className="w-3.5 h-3.5" />
@@ -349,7 +349,7 @@ export const CompareWidget: React.FC = () => {
                                 </button>
                                 <button
                                   onClick={() => removePropertyFromCompare(prop.id)}
-                                  className="text-[10px] text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 font-bold hover:underline transition-colors block text-center"
+                                  className="text-[10px] text-gray-400 dark:text-gray-500 hover:text-blue-800 dark:hover:text-accent-400 font-bold hover:underline transition-colors block text-center"
                                 >
                                   Quitar de la lista
                                 </button>
@@ -375,7 +375,7 @@ export const CompareWidget: React.FC = () => {
                       >
                         <button 
                           onClick={() => removePropertyFromCompare(prop.id)}
-                          className="absolute top-3 right-3 bg-white/90 dark:bg-gray-850/95 hover:bg-white text-gray-500 dark:text-gray-400 hover:text-red-500 p-1.5 rounded-full shadow-md z-10 transition-all border border-gray-200 dark:border-gray-700"
+                          className="absolute top-3 right-3 bg-white/90 dark:bg-gray-850/95 hover:bg-white text-gray-500 dark:text-gray-400 hover:text-blue-800 p-1.5 rounded-full shadow-md z-10 transition-all border border-gray-200 dark:border-gray-700"
                           title="Eliminar de comparación"
                         >
                           <X className="w-4 h-4" />

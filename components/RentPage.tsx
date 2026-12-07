@@ -288,7 +288,7 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
                 <Filter className="w-3.5 h-3.5" />
                 Filtrar
                 {hasActiveFilters && (
-                  <span className="bg-red-600 text-white rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold">
+                  <span className="bg-accent-600 text-blue-950 rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold">
                     !
                   </span>
                 )}
@@ -546,7 +546,7 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
                     totalItems={properties.length}
                     itemsPerPage={itemsPerPage}
                     onPageChange={setCurrentPage}
-                    accentColorClass="bg-red-700"
+                    accentColorClass="bg-blue-800"
                   />
                 </div>
               </>

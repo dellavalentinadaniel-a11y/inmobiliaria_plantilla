@@ -291,7 +291,7 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick }) => {
                 <Filter className="w-3.5 h-3.5" />
                 Filtrar
                 {hasActiveFilters && (
-                  <span className="bg-red-600 text-white rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold">
+                  <span className="bg-accent-600 text-blue-950 rounded-full w-4 h-4 text-[9px] flex items-center justify-center font-bold">
                     !
                   </span>
                 )}

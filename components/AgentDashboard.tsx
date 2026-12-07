@@ -207,8 +207,8 @@ export const AgentDashboard: React.FC = () => {
             time: `Vence el ${p.contract.endDate}`,
             type: 'alert',
             icon: AlertCircle,
-            bg: 'bg-red-50',
-            color: 'text-red-600'
+            bg: 'bg-accent-50',
+            color: 'text-blue-800 dark:text-accent-400'
           });
         }
 
@@ -441,7 +441,7 @@ export const AgentDashboard: React.FC = () => {
         return <h1 key={i} className="text-3xl font-black text-gray-900 mt-8 mb-4">{line.replace('# ', '')}</h1>;
       }
       if (line.startsWith('> ')) {
-        return <blockquote key={i} className="border-l-4 border-red-500 pl-4 py-1.5 my-4 text-gray-600 italic font-medium bg-red-50/50 rounded-r-xl">{line.replace('> ', '')}</blockquote>;
+        return <blockquote key={i} className="border-l-4 border-accent-500 pl-4 py-1.5 my-4 text-gray-600 italic font-medium bg-accent-50/50 rounded-r-xl">{line.replace('> ', '')}</blockquote>;
       }
       if (line.startsWith('- ')) {
         return <li key={i} className="ml-6 list-disc my-1.5 text-gray-700 leading-relaxed">{line.replace('- ', '')}</li>;
@@ -504,7 +504,7 @@ export const AgentDashboard: React.FC = () => {
       {/* Sidebar */}
       <aside className="w-72 bg-white border-r border-gray-100 flex flex-col shadow-sm z-20">
         <div className="p-8 border-b border-gray-50 flex items-center space-x-3">
-          <div className="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-red-200">
+          <div className="w-10 h-10 bg-accent-600 rounded-xl flex items-center justify-center text-blue-950 font-black text-xl shadow-lg shadow-accent-200">
             R
           </div>
           <span className="font-bold text-xl text-gray-900 tracking-tight">{BRAND.name} Panel</span>
@@ -529,12 +529,12 @@ export const AgentDashboard: React.FC = () => {
               }}
               className={`w-full flex items-center justify-between p-4 rounded-2xl transition-all duration-300 group ${
                 activeTab === item.id 
-                  ? 'bg-red-50 text-red-600 font-bold shadow-sm' 
+                  ? 'bg-accent-50 text-blue-800 dark:text-accent-400 font-bold shadow-sm' 
                   : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
               }`}
             >
               <div className="flex items-center space-x-4">
-                <item.icon className={`w-5 h-5 transition-transform group-hover:scale-110 ${activeTab === item.id ? 'text-red-600' : 'text-gray-400'}`} />
+                <item.icon className={`w-5 h-5 transition-transform group-hover:scale-110 ${activeTab === item.id ? 'text-blue-800 dark:text-accent-400' : 'text-gray-400'}`} />
                 <span>{item.label}</span>
               </div>
             </button>
@@ -564,14 +564,14 @@ export const AgentDashboard: React.FC = () => {
             <input 
               type="text" 
               placeholder="Buscar listados, clientes, facturas..." 
-              className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all text-sm outline-none"
+              className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all text-sm outline-none"
             />
           </div>
 
           <div className="flex items-center space-x-6">
             <button className="relative p-2 text-gray-500 hover:bg-gray-50 rounded-xl transition-colors">
               <Bell className="w-6 h-6" />
-              <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-red-600 border-2 border-white rounded-full"></span>
+              <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-accent-600 border-2 border-white rounded-full"></span>
             </button>
             <div className="h-8 w-px bg-gray-100"></div>
             {!showForm && !showBlogForm && activeTab !== 'analytics' && (
@@ -590,7 +590,7 @@ export const AgentDashboard: React.FC = () => {
                     });
                     setShowBlogForm(true);
                   }}
-                  className="bg-red-600 text-white font-bold px-6 py-3 rounded-2xl shadow-xl shadow-red-200 hover:bg-red-700 hover:-translate-y-0.5 transition-all flex items-center space-x-2"
+                  className="bg-accent-600 text-blue-950 font-bold px-6 py-3 rounded-2xl shadow-xl shadow-accent-200 hover:bg-accent-700 hover:-translate-y-0.5 transition-all flex items-center space-x-2"
                 >
                   <PlusCircle className="w-5 h-5 font-black" />
                   <span>Crear Artículo</span>
@@ -616,7 +616,7 @@ export const AgentDashboard: React.FC = () => {
                     setCustomFeaturesList([]);
                     setShowForm(true); 
                   }}
-                  className="bg-red-600 text-white font-bold px-6 py-3 rounded-2xl shadow-xl shadow-red-200 hover:bg-red-700 hover:-translate-y-0.5 transition-all flex items-center space-x-2"
+                  className="bg-accent-600 text-blue-950 font-bold px-6 py-3 rounded-2xl shadow-xl shadow-accent-200 hover:bg-accent-700 hover:-translate-y-0.5 transition-all flex items-center space-x-2"
                 >
                   <PlusCircle className="w-5 h-5 font-black" />
                   <span>Nueva Propiedad</span>
@@ -640,7 +640,7 @@ export const AgentDashboard: React.FC = () => {
                 <div className="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
                   <div className="p-10 border-b border-gray-50 flex justify-between items-center bg-gray-50/30">
                     <div className="flex items-center space-x-4">
-                      <div className="p-3 bg-red-600 text-white rounded-2xl shadow-lg shadow-red-100">
+                      <div className="p-3 bg-accent-600 text-blue-950 rounded-2xl shadow-lg shadow-accent-100">
                         <PlusCircle className="w-6 h-6" />
                       </div>
                       <div>
@@ -652,7 +652,7 @@ export const AgentDashboard: React.FC = () => {
                     </div>
                     <button 
                       onClick={() => { setShowForm(false); setEditingProperty(null); }}
-                      className="px-6 py-2 bg-white border border-gray-200 text-gray-500 font-bold rounded-xl hover:bg-gray-50 hover:text-red-600 transition-all shadow-sm"
+                      className="px-6 py-2 bg-white border border-gray-200 text-gray-500 font-bold rounded-xl hover:bg-gray-50 hover:text-blue-800 transition-all shadow-sm"
                     >
                       Cancelar
                     </button>
@@ -667,7 +667,7 @@ export const AgentDashboard: React.FC = () => {
                           placeholder="Ej: Penthouse Moderno en Puerto Madero" 
                           value={newProperty.title}
                           onChange={e => setNewProperty({...newProperty, title: e.target.value})}
-                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none" 
+                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all font-medium outline-none" 
                         />
                       </div>
                       <div>
@@ -677,7 +677,7 @@ export const AgentDashboard: React.FC = () => {
                           placeholder="Precio en Pesos" 
                           value={newProperty.price || ''}
                           onChange={e => setNewProperty({...newProperty, price: Number(e.target.value)})}
-                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none" 
+                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all font-medium outline-none" 
                         />
                       </div>
                     </div>
@@ -691,7 +691,7 @@ export const AgentDashboard: React.FC = () => {
                               key={op}
                               onClick={() => setNewProperty({...newProperty, operation: op})}
                               className={`flex-grow py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
-                                newProperty.operation === op ? 'bg-white text-red-600 shadow-md' : 'text-gray-400 hover:text-gray-600'
+                                newProperty.operation === op ? 'bg-white text-blue-800 dark:text-accent-400 shadow-md' : 'text-gray-400 hover:text-gray-600'
                               }`}
                             >
                               {op === 'Sale' ? 'Venta' : 'Alquiler'}
@@ -704,7 +704,7 @@ export const AgentDashboard: React.FC = () => {
                         <select 
                           value={newProperty.type}
                           onChange={e => setNewProperty({...newProperty, type: e.target.value as any})}
-                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none appearance-none"
+                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all font-medium outline-none appearance-none"
                         >
                           <option value="Apartment">Departamento</option>
                           <option value="House">Casa</option>
@@ -723,7 +723,7 @@ export const AgentDashboard: React.FC = () => {
                           placeholder="Ciudad, Barrio, Dirección..." 
                           value={newProperty.location}
                           onChange={e => setNewProperty({...newProperty, location: e.target.value})}
-                          className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none" 
+                          className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all font-medium outline-none" 
                         />
                       </div>
                     </div>
@@ -733,21 +733,21 @@ export const AgentDashboard: React.FC = () => {
                         <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Imagen de Portada</label>
                         <div className="flex items-center space-x-4">
                           <label className="w-full">
-                            <div className="p-4 bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl flex items-center justify-center cursor-pointer hover:bg-gray-100 hover:border-red-200 transition-all">
+                            <div className="p-4 bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl flex items-center justify-center cursor-pointer hover:bg-gray-100 hover:border-accent-200 transition-all">
                               <Camera className="w-5 h-5 text-gray-400 mr-3" />
                               <span className="text-xs font-bold text-gray-500">Subir foto de portada</span>
                             </div>
                             <input type="file" className="hidden" accept="image/*" onChange={handleCoverImageChange} />
                           </label>
                           {coverImage && (
-                            <img src={coverImage} alt="Cover" className="w-20 h-20 rounded-2xl object-cover ring-2 ring-red-50" />
+                            <img src={coverImage} alt="Cover" className="w-20 h-20 rounded-2xl object-cover ring-2 ring-accent-50" />
                           )}
                         </div>
                       </div>
                       <div>
                         <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Galería de Imágenes</label>
                         <label className="w-full">
-                          <div className="p-4 bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl flex items-center justify-center cursor-pointer hover:bg-gray-100 hover:border-red-200 transition-all">
+                          <div className="p-4 bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl flex items-center justify-center cursor-pointer hover:bg-gray-100 hover:border-accent-200 transition-all">
                             <PlusCircle className="w-5 h-5 text-gray-400 mr-3" />
                             <span className="text-xs font-bold text-gray-500">Subir múltiples fotos</span>
                           </div>
@@ -763,7 +763,7 @@ export const AgentDashboard: React.FC = () => {
                             <img src={img} alt={`Gallery ${i}`} className="w-16 h-16 rounded-xl object-cover shadow-sm" />
                             <button 
                               onClick={() => setGalleryImages(prev => prev.filter((_, idx) => idx !== i))}
-                              className="absolute -top-2 -right-2 bg-red-600 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="absolute -top-2 -right-2 bg-accent-600 text-blue-950 p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
                             >
                               <X className="w-3 h-3" />
                             </button>
@@ -779,7 +779,7 @@ export const AgentDashboard: React.FC = () => {
                           type="number" 
                           value={newProperty.beds}
                           onChange={e => setNewProperty({...newProperty, beds: Number(e.target.value)})}
-                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl text-center font-bold outline-none focus:bg-white focus:ring-2 focus:ring-red-100" 
+                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl text-center font-bold outline-none focus:bg-white focus:ring-2 focus:ring-accent-100" 
                         />
                       </div>
                       <div>
@@ -788,7 +788,7 @@ export const AgentDashboard: React.FC = () => {
                           type="number" 
                           value={newProperty.baths}
                           onChange={e => setNewProperty({...newProperty, baths: Number(e.target.value)})}
-                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl text-center font-bold outline-none focus:bg-white focus:ring-2 focus:ring-red-100" 
+                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl text-center font-bold outline-none focus:bg-white focus:ring-2 focus:ring-accent-100" 
                         />
                       </div>
                       <div>
@@ -797,7 +797,7 @@ export const AgentDashboard: React.FC = () => {
                           type="number" 
                           value={newProperty.sqft}
                           onChange={e => setNewProperty({...newProperty, sqft: Number(e.target.value)})}
-                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl text-center font-bold outline-none focus:bg-white focus:ring-2 focus:ring-red-100" 
+                          className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl text-center font-bold outline-none focus:bg-white focus:ring-2 focus:ring-accent-100" 
                         />
                       </div>
                     </div>
@@ -816,10 +816,10 @@ export const AgentDashboard: React.FC = () => {
                                 }
                               }}
                               className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${
-                                selectedFeatures.includes(feature) ? 'bg-red-600 border-red-600' : 'border-gray-200 group-hover:border-red-200'
+                                selectedFeatures.includes(feature) ? 'bg-accent-600 border-accent-600' : 'border-gray-200 group-hover:border-accent-200'
                               }`}
                             >
-                              {selectedFeatures.includes(feature) && <CheckCircle2 className="w-4 h-4 text-white" />}
+                              {selectedFeatures.includes(feature) && <CheckCircle2 className="w-4 h-4 text-blue-950" />}
                             </div>
                             <span className={`text-sm font-medium ${selectedFeatures.includes(feature) ? 'text-gray-900' : 'text-gray-500'}`}>{feature}</span>
                           </label>
@@ -832,7 +832,7 @@ export const AgentDashboard: React.FC = () => {
                           placeholder="Otra característica..." 
                           value={customFeature}
                           onChange={e => setCustomFeature(e.target.value)}
-                          className="flex-grow p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 font-medium outline-none"
+                          className="flex-grow p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 font-medium outline-none"
                         />
                         <button 
                           onClick={() => {
@@ -841,7 +841,7 @@ export const AgentDashboard: React.FC = () => {
                               setCustomFeature('');
                             }
                           }}
-                          className="p-4 bg-gray-100 text-gray-500 rounded-2xl hover:bg-red-50 hover:text-red-600 transition-all shadow-sm"
+                          className="p-4 bg-gray-100 text-gray-500 rounded-2xl hover:bg-accent-50 hover:text-blue-800 transition-all shadow-sm"
                         >
                           <PlusCircle className="w-6 h-6" />
                         </button>
@@ -850,11 +850,11 @@ export const AgentDashboard: React.FC = () => {
                       {customFeaturesList.length > 0 && (
                         <div className="flex flex-wrap gap-2 mt-4">
                           {customFeaturesList.map((f, i) => (
-                            <span key={i} className="bg-red-50 text-red-600 px-3 py-1.5 rounded-full text-xs font-bold flex items-center">
+                            <span key={i} className="bg-accent-50 text-blue-800 dark:text-accent-400 px-3 py-1.5 rounded-full text-xs font-bold flex items-center">
                               {f}
                               <button 
                                 onClick={() => setCustomFeaturesList(customFeaturesList.filter((_, idx) => idx !== i))}
-                                className="ml-2 hover:text-red-800"
+                                className="ml-2 hover:text-blue-800"
                               >
                                 <X className="w-3 h-3" />
                               </button>
@@ -871,14 +871,14 @@ export const AgentDashboard: React.FC = () => {
                         placeholder="Describí las mejores características del inmueble..." 
                         value={newProperty.description}
                         onChange={e => setNewProperty({...newProperty, description: e.target.value})}
-                        className="w-full p-6 bg-gray-50 border border-transparent rounded-3xl focus:bg-white focus:ring-2 focus:ring-red-100 transition-all font-medium outline-none resize-none"
+                        className="w-full p-6 bg-gray-50 border border-transparent rounded-3xl focus:bg-white focus:ring-2 focus:ring-accent-100 transition-all font-medium outline-none resize-none"
                       />
                     </div>
 
                     <div className="pt-6 border-t border-gray-50">
                       <button 
                         onClick={handleCreateProperty} 
-                        className="w-full bg-red-600 text-white font-black py-6 rounded-[2rem] shadow-2xl shadow-red-200 hover:bg-red-700 hover:-translate-y-1 transition-all uppercase tracking-widest text-lg"
+                        className="w-full bg-accent-600 text-blue-950 font-black py-6 rounded-[2rem] shadow-2xl shadow-accent-200 hover:bg-accent-700 hover:-translate-y-1 transition-all uppercase tracking-widest text-lg"
                       >
                         {editingProperty ? 'Guardar Cambios' : 'Publicar Propiedad'}
                       </button>
@@ -938,7 +938,7 @@ export const AgentDashboard: React.FC = () => {
                             setCustomFeaturesList([]);
                             setShowForm(true);
                           }}
-                          className="flex items-center space-x-2 bg-red-600 p-3 px-5 rounded-2xl text-sm font-bold text-white shadow-xl shadow-red-200/50 hover:bg-red-700 hover:-translate-y-0.5 transition-all"
+                          className="flex items-center space-x-2 bg-accent-600 p-3 px-5 rounded-2xl text-sm font-bold text-blue-950 shadow-xl shadow-accent-200/50 hover:bg-accent-700 hover:-translate-y-0.5 transition-all"
                         >
                           <PlusCircle className="w-4 h-4" />
                           <span>Nueva Propiedad</span>
@@ -973,7 +973,7 @@ export const AgentDashboard: React.FC = () => {
                                   <div className="flex items-center space-x-4">
                                     <img src={p.imageUrl} alt="" className="w-16 h-16 rounded-2xl object-cover shadow-sm ring-2 ring-white" />
                                     <div>
-                                      <p className="text-sm font-bold text-gray-900 group-hover:text-red-600 transition-colors">{p.title}</p>
+                                      <p className="text-sm font-bold text-gray-900 group-hover:text-blue-800 transition-colors">{p.title}</p>
                                       <p className="text-xs text-gray-500 mt-1 flex items-center">
                                         <MapPin className="w-3 h-3 mr-1" /> {p.location}
                                       </p>
@@ -988,9 +988,9 @@ export const AgentDashboard: React.FC = () => {
                                   <select 
                                     value={p.status}
                                     onChange={(e) => handleUpdateStatus(p, e.target.value as any)}
-                                    className={`text-[10px] font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-red-100 outline-none uppercase tracking-wider ${
+                                    className={`text-[10px] font-bold px-3 py-1.5 rounded-full border-none focus:ring-2 focus:ring-accent-100 outline-none uppercase tracking-wider ${
                                       p.status === 'available' ? 'bg-green-100 text-green-700' : 
-                                      p.status === 'sold' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
+                                      p.status === 'sold' ? 'bg-accent-100 text-blue-800 dark:text-accent-400' : 'bg-blue-100 text-blue-700'
                                     }`}
                                   >
                                     <option value="available">Disponible</option>
@@ -1018,7 +1018,7 @@ export const AgentDashboard: React.FC = () => {
                                     )}
                                     <button 
                                       onClick={() => handleDelete(p.id)}
-                                      className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all"
+                                      className="p-2 text-gray-400 hover:text-blue-800 hover:bg-accent-50 rounded-xl transition-all"
                                       title="Eliminar"
                                     >
                                       <Trash2 className="w-4 h-4" />
@@ -1039,7 +1039,7 @@ export const AgentDashboard: React.FC = () => {
                       <div className="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden max-w-4xl mx-auto text-left">
                         <div className="p-10 border-b border-gray-50 flex justify-between items-center bg-gray-50/30">
                           <div className="flex items-center space-x-4">
-                            <div className="p-3 bg-red-600 text-white rounded-2xl shadow-lg shadow-red-100">
+                            <div className="p-3 bg-accent-600 text-blue-950 rounded-2xl shadow-lg shadow-accent-100">
                               <BookOpen className="w-6 h-6" />
                             </div>
                             <div>
@@ -1051,7 +1051,7 @@ export const AgentDashboard: React.FC = () => {
                           </div>
                           <button 
                             onClick={() => { setShowBlogForm(false); setEditingBlogPost(null); }}
-                            className="px-6 py-2 bg-white border border-gray-200 text-gray-500 font-bold rounded-xl hover:bg-gray-50 hover:text-red-600 transition-all shadow-sm text-sm"
+                            className="px-6 py-2 bg-white border border-gray-200 text-gray-500 font-bold rounded-xl hover:bg-gray-50 hover:text-blue-800 transition-all shadow-sm text-sm"
                           >
                             Cancelar
                           </button>
@@ -1066,7 +1066,7 @@ export const AgentDashboard: React.FC = () => {
                                 placeholder="Ej: 5 Consejos para Decorar tu Living" 
                                 value={newBlogPost.title}
                                 onChange={e => setNewBlogPost({...newBlogPost, title: e.target.value})}
-                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none" 
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all font-medium outline-none" 
                               />
                             </div>
                             <div>
@@ -1074,7 +1074,7 @@ export const AgentDashboard: React.FC = () => {
                               <select 
                                 value={newBlogPost.category}
                                 onChange={e => setNewBlogPost({...newBlogPost, category: e.target.value})}
-                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none appearance-none font-bold"
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all font-medium outline-none appearance-none font-bold"
                               >
                                 <option value="Tendencias">Tendencias</option>
                                 <option value="Guía">Guía Práctica</option>
@@ -1093,13 +1093,13 @@ export const AgentDashboard: React.FC = () => {
                                 placeholder="URL de la imagen destacada..." 
                                 value={newBlogPost.imageUrl}
                                 onChange={e => setNewBlogPost({...newBlogPost, imageUrl: e.target.value})}
-                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-200 transition-all font-medium outline-none" 
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all font-medium outline-none" 
                               />
                             </div>
                             <div>
                               <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Subir Imagen Destacada (Archivo local)</label>
                               <label className="w-full block">
-                                <div className="p-4 bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl flex items-center justify-center cursor-pointer hover:bg-gray-100 hover:border-red-200 transition-all">
+                                <div className="p-4 bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl flex items-center justify-center cursor-pointer hover:bg-gray-100 hover:border-accent-200 transition-all">
                                   <Camera className="w-5 h-5 text-gray-400 mr-3" />
                                   <span className="text-xs font-bold text-gray-500">Subir foto de archivo</span>
                                 </div>
@@ -1135,7 +1135,7 @@ export const AgentDashboard: React.FC = () => {
                                 type="text" 
                                 value={newBlogPost.author}
                                 onChange={e => setNewBlogPost({...newBlogPost, author: e.target.value})}
-                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 font-medium outline-none" 
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 font-medium outline-none" 
                               />
                             </div>
                             <div>
@@ -1144,7 +1144,7 @@ export const AgentDashboard: React.FC = () => {
                                 type="date" 
                                 value={newBlogPost.date}
                                 onChange={e => setNewBlogPost({...newBlogPost, date: e.target.value})}
-                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 font-medium outline-none font-bold" 
+                                className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 font-medium outline-none font-bold" 
                               />
                             </div>
                           </div>
@@ -1156,7 +1156,7 @@ export const AgentDashboard: React.FC = () => {
                               placeholder="Escribí un resumen breve para tentar el interés de los lectores..." 
                               value={newBlogPost.excerpt}
                               onChange={e => setNewBlogPost({...newBlogPost, excerpt: e.target.value})}
-                              className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 transition-all font-medium outline-none resize-none"
+                              className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 transition-all font-medium outline-none resize-none"
                             />
                           </div>
 
@@ -1168,14 +1168,14 @@ export const AgentDashboard: React.FC = () => {
                                 <button 
                                   type="button"
                                   onClick={() => setEditorActiveTab('editor')}
-                                  className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${editorActiveTab === 'editor' ? 'bg-white text-red-600 shadow-sm' : 'text-gray-400'}`}
+                                  className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${editorActiveTab === 'editor' ? 'bg-white text-blue-800 dark:text-accent-400 shadow-sm' : 'text-gray-400'}`}
                                 >
                                   Editor
                                 </button>
                                 <button 
                                   type="button"
                                   onClick={() => setEditorActiveTab('preview')}
-                                  className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${editorActiveTab === 'preview' ? 'bg-white text-red-600 shadow-sm' : 'text-gray-400'}`}
+                                  className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${editorActiveTab === 'preview' ? 'bg-white text-blue-800 dark:text-accent-400 shadow-sm' : 'text-gray-400'}`}
                                 >
                                   Vista de Lectura
                                 </button>
@@ -1183,7 +1183,7 @@ export const AgentDashboard: React.FC = () => {
                             </div>
 
                             {editorActiveTab === 'editor' ? (
-                              <div className="border border-gray-200 rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-red-100 focus-within:border-red-200">
+                              <div className="border border-gray-200 rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-accent-100 focus-within:border-accent-200">
                                 {/* Markdown toolbar helper */}
                                 <div className="bg-gray-50 p-3 border-b border-gray-100 flex items-center space-x-2 flex-wrap">
                                   <button
@@ -1245,9 +1245,9 @@ export const AgentDashboard: React.FC = () => {
                                   <span>•</span>
                                   <span>{newBlogPost.date || 'Hoy'}</span>
                                   <span>•</span>
-                                  <span className="bg-red-50 text-red-600 font-bold px-2 py-0.5 rounded-full uppercase text-[10px]">{newBlogPost.category}</span>
+                                  <span className="bg-accent-50 text-blue-800 dark:text-accent-400 font-bold px-2 py-0.5 rounded-full uppercase text-[10px]">{newBlogPost.category}</span>
                                 </div>
-                                <p className="text-lg text-gray-500 font-medium italic border-l-4 border-red-500 pl-4 py-1.5 mb-8 bg-white shadow-sm rounded-r-lg leading-relaxed">{newBlogPost.excerpt || 'Copete resumido...'}</p>
+                                <p className="text-lg text-gray-500 font-medium italic border-l-4 border-accent-500 pl-4 py-1.5 mb-8 bg-white shadow-sm rounded-r-lg leading-relaxed">{newBlogPost.excerpt || 'Copete resumido...'}</p>
                                 <div className="divider h-px bg-gray-100 my-6"></div>
                                 <div className="markdown-preview leading-relaxed space-y-4">
                                   {parseMarkdown(newBlogPost.content)}
@@ -1260,7 +1260,7 @@ export const AgentDashboard: React.FC = () => {
                             <button 
                               type="button"
                               onClick={handleSaveBlogPost} 
-                              className="flex-grow bg-red-600 text-white font-black py-4 rounded-2xl shadow-xl shadow-red-200 hover:bg-red-700 transition-all uppercase tracking-widest text-sm"
+                              className="flex-grow bg-accent-600 text-blue-950 font-black py-4 rounded-2xl shadow-xl shadow-accent-200 hover:bg-accent-700 transition-all uppercase tracking-widest text-sm"
                             >
                               {editingBlogPost ? 'Actualizar y Publicar' : 'Publicar Artículo'}
                             </button>
@@ -1290,7 +1290,7 @@ export const AgentDashboard: React.FC = () => {
                                 placeholder="Buscar artículos..."
                                 value={blogSearchQuery}
                                 onChange={e => setBlogSearchQuery(e.target.value)}
-                                className="pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-red-100 outline-none w-64 transition-all"
+                                className="pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-accent-100 outline-none w-64 transition-all"
                               />
                             </div>
                             <button 
@@ -1308,7 +1308,7 @@ export const AgentDashboard: React.FC = () => {
                                 setEditorActiveTab('editor');
                                 setShowBlogForm(true);
                               }}
-                              className="flex items-center space-x-2 bg-red-600 p-3 px-5 rounded-2xl text-sm font-bold text-white shadow-xl shadow-red-200/50 hover:bg-red-700 hover:-translate-y-0.5 transition-all"
+                              className="flex items-center space-x-2 bg-accent-600 p-3 px-5 rounded-2xl text-sm font-bold text-blue-950 shadow-xl shadow-accent-200/50 hover:bg-accent-700 hover:-translate-y-0.5 transition-all"
                             >
                               <PlusCircle className="w-4 h-4" />
                               <span>Crear Artículo</span>
@@ -1321,11 +1321,11 @@ export const AgentDashboard: React.FC = () => {
                           {blogPosts
                             .filter(p => !blogSearchQuery || p.title.toLowerCase().includes(blogSearchQuery.toLowerCase()) || p.category.toLowerCase().includes(blogSearchQuery.toLowerCase()))
                             .map((post) => (
-                            <div key={post.id} className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col hover:shadow-xl hover:border-red-100/50 transition-all duration-300 group">
+                            <div key={post.id} className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col hover:shadow-xl hover:border-accent-100/50 transition-all duration-300 group">
                               <div className="h-44 overflow-hidden relative">
                                 <img src={post.imageUrl || 'https://via.placeholder.com/800x400'} alt={post.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" />
                                 <div className="absolute top-4 left-4">
-                                  <span className="bg-white/95 backdrop-blur-md text-red-600 text-[10px] font-black px-3 py-1.5 rounded-full uppercase shadow-sm tracking-widest">
+                                  <span className="bg-white/95 backdrop-blur-md text-blue-800 dark:text-accent-400 text-[10px] font-black px-3 py-1.5 rounded-full uppercase shadow-sm tracking-widest">
                                     {post.category || 'Tendencias'}
                                   </span>
                                 </div>
@@ -1337,7 +1337,7 @@ export const AgentDashboard: React.FC = () => {
                                     <span>•</span>
                                     <span className="flex items-center"><User className="w-3.5 h-3.5 mr-1" /> {post.author}</span>
                                   </div>
-                                  <h3 className="text-lg font-black text-gray-900 group-hover:text-red-600 transition-colors duration-300 line-clamp-2 leading-tight">
+                                  <h3 className="text-lg font-black text-gray-900 group-hover:text-blue-800 transition-colors duration-300 line-clamp-2 leading-tight">
                                     {post.title}
                                   </h3>
                                   <p className="text-gray-500 text-xs line-clamp-3 leading-relaxed">
@@ -1348,7 +1348,7 @@ export const AgentDashboard: React.FC = () => {
                                 <div className="pt-4 border-t border-gray-50 flex items-center justify-between">
                                   <button 
                                     onClick={() => setBlogPreviewPost(post)}
-                                    className="text-red-600 font-bold text-xs flex items-center hover:translate-x-1 transition-transform"
+                                    className="text-blue-800 dark:text-accent-400 font-bold text-xs flex items-center hover:translate-x-1 transition-transform"
                                   >
                                     Vista previa <ArrowRight className="w-4 h-4 ml-1" />
                                   </button>
@@ -1362,7 +1362,7 @@ export const AgentDashboard: React.FC = () => {
                                     </button>
                                     <button 
                                       onClick={() => handleDeleteBlogPost(post.id)} 
-                                      className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                                      className="p-2 text-gray-400 hover:text-blue-800 hover:bg-accent-50 rounded-lg transition-colors"
                                       title="Borrar"
                                     >
                                       <Trash2 className="w-3.5 h-3.5" />
@@ -1376,7 +1376,7 @@ export const AgentDashboard: React.FC = () => {
 
                         {blogPosts.length === 0 && (
                           <div className="bg-white rounded-3xl p-16 text-center border border-gray-100 max-w-xl mx-auto space-y-4">
-                            <div className="w-16 h-16 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+                            <div className="w-16 h-16 bg-accent-50 text-blue-800 dark:text-accent-400 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
                               <BookOpen className="w-8 h-8" />
                             </div>
                             <h3 className="text-xl font-bold text-gray-900">No hay artículos cargados</h3>
@@ -1395,7 +1395,7 @@ export const AgentDashboard: React.FC = () => {
                                 });
                                 setShowBlogForm(true);
                               }}
-                              className="bg-red-600 text-white font-bold px-6 py-3 rounded-2xl text-sm"
+                              className="bg-accent-600 text-blue-950 font-bold px-6 py-3 rounded-2xl text-sm"
                             >
                               Crear primer artículo
                             </button>
@@ -1430,7 +1430,7 @@ export const AgentDashboard: React.FC = () => {
             >
               <button 
                 onClick={() => setBlogPreviewPost(null)} 
-                className="absolute top-6 right-6 z-25 bg-white/90 p-2.5 rounded-full text-gray-500 hover:text-red-600 hover:scale-105 shadow-md flex items-center justify-center transition-all outline-none"
+                className="absolute top-6 right-6 z-25 bg-white/90 p-2.5 rounded-full text-gray-500 hover:text-blue-800 hover:scale-105 shadow-md flex items-center justify-center transition-all outline-none"
               >
                 <X className="w-5 h-5 font-black" />
               </button>
@@ -1439,7 +1439,7 @@ export const AgentDashboard: React.FC = () => {
                 <img src={blogPreviewPost.imageUrl} alt={blogPreviewPost.title} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
                 <div className="absolute bottom-6 left-8 text-white pr-6">
-                  <span className="bg-red-650 text-white text-[10px] font-black px-3 py-1 bg-red-600 rounded-full uppercase shadow-sm tracking-widest mb-3 inline-block">
+                  <span className="bg-accent-650 text-blue-950 text-[10px] font-black px-3 py-1 bg-accent-600 rounded-full uppercase shadow-sm tracking-widest mb-3 inline-block">
                     {blogPreviewPost.category}
                   </span>
                   <h4 className="text-xl md:text-2xl lg:text-3xl font-black text-white leading-tight tracking-tight pr-6">
@@ -1450,12 +1450,12 @@ export const AgentDashboard: React.FC = () => {
 
               <div className="p-8 md:p-10 overflow-y-auto space-y-6 flex-grow text-left custom-scrollbar">
                 <div className="flex items-center text-xs text-gray-400 font-extrabold uppercase space-x-6">
-                  <span className="flex items-center"><User className="w-4 h-4 mr-1.5 text-red-500" /> Por {blogPreviewPost.author}</span>
+                  <span className="flex items-center"><User className="w-4 h-4 mr-1.5 text-blue-800 dark:text-accent-400" /> Por {blogPreviewPost.author}</span>
                   <span>•</span>
-                  <span className="flex items-center"><Calendar className="w-4 h-4 mr-1.5 text-red-500" /> {blogPreviewPost.date}</span>
+                  <span className="flex items-center"><Calendar className="w-4 h-4 mr-1.5 text-blue-800 dark:text-accent-400" /> {blogPreviewPost.date}</span>
                 </div>
                 
-                <p className="text-base md:text-lg text-gray-650 italic font-medium leading-relaxed border-l-4 border-red-500 pl-4 py-1.5 bg-red-50/30 rounded-r-xl">
+                <p className="text-base md:text-lg text-gray-650 italic font-medium leading-relaxed border-l-4 border-accent-500 pl-4 py-1.5 bg-accent-50/30 rounded-r-xl">
                   {blogPreviewPost.excerpt}
                 </p>
 
@@ -1498,7 +1498,7 @@ export const AgentDashboard: React.FC = () => {
             >
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center space-x-4">
-                  <div className="p-3 bg-red-50 text-red-600 rounded-xl">
+                  <div className="p-3 bg-accent-50 text-blue-800 dark:text-accent-400 rounded-xl">
                     <FileText className="w-6 h-6" />
                   </div>
                   <div>
@@ -1506,7 +1506,7 @@ export const AgentDashboard: React.FC = () => {
                     <p className="text-sm text-gray-500">{contractProperty.title}</p>
                   </div>
                 </div>
-                <button onClick={() => setShowContractModal(false)} className="text-gray-400 hover:text-red-600">
+                <button onClick={() => setShowContractModal(false)} className="text-gray-400 hover:text-blue-800">
                   <X className="w-6 h-6" />
                 </button>
               </div>
@@ -1518,7 +1518,7 @@ export const AgentDashboard: React.FC = () => {
                     type="date" 
                     value={contractForm.startDate}
                     onChange={e => setContractForm({...contractForm, startDate: e.target.value})}
-                    className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 outline-none font-bold"
+                    className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 outline-none font-bold"
                   />
                 </div>
                 <div>
@@ -1527,7 +1527,7 @@ export const AgentDashboard: React.FC = () => {
                     type="date" 
                     value={contractForm.endDate}
                     onChange={e => setContractForm({...contractForm, endDate: e.target.value})}
-                    className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-red-100 outline-none font-bold"
+                    className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 outline-none font-bold"
                   />
                 </div>
                 <div>
@@ -1538,7 +1538,7 @@ export const AgentDashboard: React.FC = () => {
                         key={m}
                         onClick={() => setContractForm({...contractForm, increaseIntervalMonths: m})}
                         className={`py-3 rounded-xl text-xs font-black transition-all ${
-                          contractForm.increaseIntervalMonths === m ? 'bg-red-600 text-white shadow-lg' : 'bg-gray-50 text-gray-400 hover:bg-gray-100'
+                          contractForm.increaseIntervalMonths === m ? 'bg-accent-600 text-blue-950 shadow-lg' : 'bg-gray-50 text-gray-400 hover:bg-gray-100'
                         }`}
                       >
                         {m}m
@@ -1550,7 +1550,7 @@ export const AgentDashboard: React.FC = () => {
                 <div className="pt-4 flex space-x-4">
                   <button 
                     onClick={handleSaveContract}
-                    className="flex-grow bg-red-600 text-white font-black py-4 rounded-2xl shadow-xl shadow-red-200 hover:bg-red-700 transition-all uppercase tracking-widest"
+                    className="flex-grow bg-accent-600 text-blue-950 font-black py-4 rounded-2xl shadow-xl shadow-accent-200 hover:bg-accent-700 transition-all uppercase tracking-widest"
                   >
                     Guardar Contrato
                   </button>
@@ -1564,7 +1564,7 @@ export const AgentDashboard: React.FC = () => {
                           setShowContractModal(false);
                         }
                       }}
-                      className="p-4 bg-gray-100 text-gray-400 hover:text-red-600 rounded-2xl transition-colors"
+                      className="p-4 bg-gray-100 text-gray-400 hover:text-blue-800 rounded-2xl transition-colors"
                       title="Eliminar Contrato"
                     >
                       <Trash2 className="w-6 h-6" />

@@ -177,7 +177,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
               <button 
                 id="search-tab-sale"
                 type="button"
-                className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Sale' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
+                className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Sale' ? 'text-blue-800 border-b-2 border-accent-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
                 onClick={() => setActiveTab('Sale')}
               >
                 Comprar
@@ -185,7 +185,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
               <button 
                 id="search-tab-rent"
                 type="button"
-                className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Rent' ? 'text-red-600 border-b-2 border-red-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
+                className={`min-h-[44px] px-3 py-2 font-bold text-sm sm:text-base transition-all cursor-pointer ${activeTab === 'Rent' ? 'text-blue-800 border-b-2 border-accent-600' : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'}`}
                 onClick={() => setActiveTab('Rent')}
               >
                 Alquilar
@@ -198,7 +198,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
               onClick={() => setUseGeo(!useGeo)}
               className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer select-none leading-none whitespace-nowrap ${
                 useGeo 
-                  ? 'bg-red-50 text-red-600 border border-red-200 dark:bg-red-950/30 dark:border-red-900/50' 
+                  ? 'bg-accent-50 text-blue-800 dark:text-accent-400 border border-accent-200 dark:bg-accent-950/30 dark:border-accent-900/50' 
                   : 'bg-gray-100 text-gray-600 border border-gray-200/80 hover:bg-gray-200/70 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700'
               }`}
             >
@@ -208,7 +208,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
           </div>
 
           {useGeo && geoStatusMsg && (
-            <div className="text-xs font-semibold text-red-700 dark:text-red-400 text-left bg-red-50/70 dark:bg-red-950/20 px-3.5 py-2 rounded-xl border border-red-100 dark:border-red-900/30 mb-3 animate-fade-in">
+            <div className="text-xs font-semibold text-blue-800 dark:text-accent-400 text-left bg-accent-50/70 dark:bg-accent-950/20 px-3.5 py-2 rounded-xl border border-accent-100 dark:border-accent-900/30 mb-3 animate-fade-in">
               {geoStatusMsg}
             </div>
           )}
@@ -216,9 +216,9 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {useGeo ? (
-                <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 bg-red-50/30 dark:bg-red-950/10 border border-red-200/60 dark:border-red-900/30 rounded-xl items-center text-left animate-fade-in">
+                <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 bg-accent-50/30 dark:bg-accent-950/10 border border-accent-200/60 dark:border-accent-900/30 rounded-xl items-center text-left animate-fade-in">
                   <div className="sm:col-span-6 relative">
-                    <label className="block text-[10px] font-bold text-red-600 uppercase tracking-wider leading-none mb-1.5 select-none">Ubicación Origen</label>
+                    <label className="block text-[10px] font-bold text-blue-800 dark:text-accent-400 uppercase tracking-wider leading-none mb-1.5 select-none">Ubicación Origen</label>
                     <select
                       value={selectedGeoName === 'Mi ubicación actual' ? 'current' : GEOPRESETS.findIndex(p => p.name === selectedGeoName)}
                       onChange={(e) => {
@@ -246,7 +246,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
 
                   <div className="sm:col-span-6 flex flex-col justify-center">
                     <div className="flex justify-between items-center text-[10px] leading-none mb-2 select-none">
-                      <label className="font-bold text-red-600 uppercase tracking-wider">Radio de búsqueda</label>
+                      <label className="font-bold text-blue-800 dark:text-accent-400 uppercase tracking-wider">Radio de búsqueda</label>
                       <span className="font-extrabold text-blue-900 dark:text-blue-400 tabular-nums">{geoRadius} km</span>
                     </div>
                     <div className="flex items-center gap-2 min-h-[32px]">
@@ -257,7 +257,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                         max="100"
                         value={geoRadius}
                         onChange={(e) => setGeoRadius(Number(e.target.value))}
-                        className="w-full accent-red-600 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer h-2"
+                        className="w-full accent-accent-600 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer h-2"
                       />
                       <span className="text-[10px] text-gray-500 font-semibold">100k</span>
                     </div>
@@ -270,7 +270,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                     id="hero-search-location"
                     type="text" 
                     placeholder="Barrio, Ciudad o Provincia" 
-                    className="w-full min-h-[46px] pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-300 focus:outline-none transition-all font-medium text-base md:text-sm dark:text-white"
+                    className="w-full min-h-[46px] pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-accent-100 focus:border-accent-300 focus:outline-none transition-all font-medium text-base md:text-sm dark:text-white"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                   />
@@ -282,7 +282,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                   id="hero-search-type"
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value)}
-                  className="w-full min-h-[46px] px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-300 focus:outline-none text-gray-700 dark:text-gray-200 font-medium text-base md:text-sm"
+                  className="w-full min-h-[46px] px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-accent-100 focus:border-accent-300 focus:outline-none text-gray-700 dark:text-gray-200 font-medium text-base md:text-sm"
                 >
                   <option value="" className="dark:bg-gray-900">Tipo de Propiedad</option>
                   <option value="House" className="dark:bg-gray-900">Casa</option>
@@ -313,7 +313,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                     id="hero-search-beds"
                     value={minBeds}
                     onChange={(e) => setMinBeds(e.target.value)}
-                    className="w-full min-h-[46px] px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-300 focus:outline-none text-gray-700 dark:text-gray-200 font-medium text-base md:text-sm"
+                    className="w-full min-h-[46px] px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-accent-100 focus:border-accent-300 focus:outline-none text-gray-700 dark:text-gray-200 font-medium text-base md:text-sm"
                   >
                     <option value="" className="dark:bg-gray-900">Habitaciones</option>
                     <option value="1" className="dark:bg-gray-900">1+ Habitaciones</option>
@@ -329,7 +329,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                     id="hero-search-min-price"
                     value={minPrice}
                     onChange={(e) => setMinPrice(e.target.value)}
-                    className="w-full min-h-[46px] px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-300 focus:outline-none text-gray-700 dark:text-gray-200 font-medium text-base md:text-sm"
+                    className="w-full min-h-[46px] px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-accent-100 focus:border-accent-300 focus:outline-none text-gray-700 dark:text-gray-200 font-medium text-base md:text-sm"
                   >
                     <option value="" className="dark:bg-gray-900">Precio Mínimo</option>
                     {activeTab === 'Sale' ? (
@@ -357,7 +357,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                     id="hero-search-max-price"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
-                    className="w-full min-h-[46px] px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-red-100 focus:border-red-300 focus:outline-none text-gray-700 dark:text-gray-200 font-medium text-base md:text-sm"
+                    className="w-full min-h-[46px] px-4 py-3 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200/70 dark:border-gray-700 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-accent-100 focus:border-accent-300 focus:outline-none text-gray-700 dark:text-gray-200 font-medium text-base md:text-sm"
                   >
                     <option value="" className="dark:bg-gray-900">Precio Máximo</option>
                     {activeTab === 'Sale' ? (
@@ -386,7 +386,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
                 id="hero-search-button"
                 type="button"
                 onClick={handleSearch}
-                className="min-h-[48px] bg-red-600 hover:bg-red-700 text-white font-black py-3 px-6 rounded-xl transition-all flex items-center justify-center shadow-lg cursor-pointer active:scale-[0.98] text-sm w-full"
+                className="min-h-[48px] bg-accent-600 hover:bg-accent-700 text-blue-950 font-black py-3 px-6 rounded-xl transition-all flex items-center justify-center shadow-lg cursor-pointer active:scale-[0.98] text-sm w-full"
               >
                 <Search className="w-4 h-4 mr-2" />
                 Buscar Propiedades
@@ -404,7 +404,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch }) => {
             type="button"
             onClick={() => setCurrentSlide(index)}
             className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-              currentSlide === index ? 'w-7 bg-red-600' : 'w-2.5 bg-white/50 hover:bg-white/80'
+              currentSlide === index ? 'w-7 bg-accent-600' : 'w-2.5 bg-white/50 hover:bg-white/80'
             }`}
             aria-label={`Ir a diapositiva ${index + 1}`}
           />

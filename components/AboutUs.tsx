@@ -207,7 +207,7 @@ export const AboutUs: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 border-b border-gray-100 dark:border-gray-805/50 pb-8">
             <div>
               <span className="text-blue-950 dark:text-blue-400 text-xs font-black uppercase tracking-widest mb-2 block">
-                Opiniones de Clientes Extraídas del <a href="https://share.google/vUGfB2KdMJusu86WA" target="_blank" rel="noopener noreferrer" className="text-red-650 hover:underline inline-flex items-center gap-0.5">Enlace Compartido de Google Maps ↗</a>
+                Opiniones de Clientes Extraídas del <a href="https://share.google/vUGfB2KdMJusu86WA" target="_blank" rel="noopener noreferrer" className="text-blue-800 dark:text-accent-400 hover:underline inline-flex items-center gap-0.5">Enlace Compartido de Google Maps ↗</a>
               </span>
               <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
                 Qué dicen de {BRAND.name}
@@ -264,7 +264,7 @@ export const AboutUs: React.FC = () => {
                   </div>
                   
                   {/* Small Maps marker or google icon */}
-                  <span className="ml-auto flex items-center justify-center w-6 h-6 rounded-full bg-red-50 dark:bg-red-950/40 text-red-500 dark:text-red-400">
+                  <span className="ml-auto flex items-center justify-center w-6 h-6 rounded-full bg-accent-50 dark:bg-accent-950/40 text-blue-800 dark:text-accent-400">
                     <MapPin className="w-3.5 h-3.5 fill-current" />
                   </span>
                 </div>
@@ -277,7 +277,7 @@ export const AboutUs: React.FC = () => {
               href="https://share.google/vUGfB2KdMJusu86WA"
               target="_blank" 
               rel="noopener noreferrer" 
-              className="inline-flex items-center gap-2 text-sm font-bold text-white bg-red-650 hover:bg-red-700 transition-all px-6 py-3 rounded-full shadow-md"
+              className="inline-flex items-center gap-2 text-sm font-bold text-blue-950 bg-accent-650 hover:bg-accent-700 transition-all px-6 py-3 rounded-full shadow-md"
             >
               📍 Ver Reseñas Compartidas (Google Share)
               <ArrowRight className="w-4 h-4" />

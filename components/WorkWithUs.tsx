@@ -210,8 +210,8 @@ export const WorkWithUs: React.FC = () => {
         
         <div className="container mx-auto px-4 relative z-10 text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-500/25 text-red-100 border border-red-500/30 uppercase tracking-widest mb-6 leading-none">
-              <Sparkles className="w-4 h-4 text-red-405 fill-current" />
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-accent-500/25 text-blue-100 border border-accent-500/30 uppercase tracking-widest mb-6 leading-none">
+              <Sparkles className="w-4 h-4 text-blue-800 dark:text-accent-400 fill-current" />
               Sumate al Equipo {BRAND.name}
             </span>
             <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
@@ -230,7 +230,7 @@ export const WorkWithUs: React.FC = () => {
           {/* Left Column: Why Join */}
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <span className="text-red-650 text-xs font-black uppercase tracking-widest block mb-1">Tu oportunidad es hoy</span>
+              <span className="text-blue-800 dark:text-accent-400 text-xs font-black uppercase tracking-widest block mb-1">Tu oportunidad es hoy</span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-blue-950 tracking-tight leading-tight">
                 ¿Por qué unirte a {BRAND.name}?
               </h2>
@@ -244,7 +244,7 @@ export const WorkWithUs: React.FC = () => {
               {[
                 {
                   icon: Users,
-                  color: 'bg-red-50 text-red-700',
+                  color: 'bg-accent-50 text-blue-800 dark:text-accent-400',
                   title: 'Cultura Colaborativa',
                   desc: 'Trabajá en un ambiente de apoyo mutuo con un excelente clima laboral, donde fomentamos el liderazgo y el compañerismo.'
                 },
@@ -290,15 +290,15 @@ export const WorkWithUs: React.FC = () => {
               </p>
               <div className="space-y-2.5 pt-2 text-sm text-blue-100 z-15 relative">
                 <div className="flex items-center gap-2.5">
-                  <MapPin className="w-4 h-4 text-red-500" />
+                  <MapPin className="w-4 h-4 text-blue-800 dark:text-accent-400" />
                   <span>{BRAND.address.street}, {BRAND.address.city}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-red-500" />
+                  <Phone className="w-4 h-4 text-blue-800 dark:text-accent-400" />
                   <span>{BRAND.phone.display}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-red-500" />
+                  <Mail className="w-4 h-4 text-blue-800 dark:text-accent-400" />
                   <span>{BRAND.emails.jobs}</span>
                 </div>
               </div>
@@ -506,7 +506,7 @@ export const WorkWithUs: React.FC = () => {
                           <button
                             type="button"
                             onClick={removeCv}
-                            className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                            className="p-2 text-gray-400 hover:text-blue-800 hover:bg-accent-50 rounded-lg transition-colors"
                             title="Eliminar CV"
                           >
                             <Trash2 className="w-5 h-5" />

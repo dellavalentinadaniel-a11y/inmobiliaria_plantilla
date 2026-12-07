@@ -46,12 +46,12 @@ const monthlyData = [
 // Distribution of consultations by type
 const propertyTypeData = [
   { name: 'Departamentos', value: 381, color: '#3B82F6', icon: Building }, // blue-500
-  { name: 'Casas', value: 257, color: '#EF4444', icon: Home },        // red-500
+  { name: 'Casas', value: 257, color: '#00C8E3', icon: Home },        // accent-600
   { name: 'Oficinas', value: 129, color: '#10B981', icon: Briefcase },   // emerald-500
   { name: 'Terrenos', value: 99, color: '#F59E0B', icon: Map },       // amber-500
 ];
 
-const COLORS = ['#3B82F6', '#EF4444', '#10B981', '#F59E0B'];
+const COLORS = ['#3B82F6', '#00C8E3', '#10B981', '#F59E0B'];
 
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
@@ -114,7 +114,7 @@ export const DashboardAnalytics: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3 bg-white dark:bg-gray-900 p-2.5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
-          <Calendar className="w-4 h-4 text-red-600 ml-2" />
+          <Calendar className="w-4 h-4 text-blue-800 dark:text-accent-400 ml-2" />
           <span className="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider pr-2">Últimos 6 meses</span>
         </div>
       </div>
@@ -127,7 +127,7 @@ export const DashboardAnalytics: React.FC = () => {
             value: totalConsultations,
             footer: '+32% vs mes anterior',
             icon: MessageSquare,
-            bg: 'bg-red-50 dark:bg-red-950/45 text-red-600 dark:text-red-400 shadow-red-100/30'
+            bg: 'bg-accent-50 dark:bg-accent-950/45 text-blue-800 dark:text-accent-400 shadow-accent-100/30'
           },
           {
             title: 'Promedio Mensual',
@@ -188,7 +188,7 @@ export const DashboardAnalytics: React.FC = () => {
             {/* Visual legend items inline */}
             <div className="flex flex-wrap gap-3.5 text-[10px] uppercase font-black tracking-wider text-gray-500 dark:text-gray-400">
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-blue-500 rounded-lg"></span> Deptos</span>
-              <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-red-500 rounded-lg"></span> Casas</span>
+              <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-accent-500 rounded-lg"></span> Casas</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-emerald-500 rounded-lg"></span> Oficinas</span>
               <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-amber-500 rounded-lg"></span> Terrenos</span>
             </div>
@@ -215,7 +215,7 @@ export const DashboardAnalytics: React.FC = () => {
                 />
                 <Tooltip content={<CustomTooltip />} cursor={{ fill: isDarkMode ? '#1e293b' : '#F9FAFB' }} />
                 <Bar dataKey="Departamento" fill="#3B82F6" radius={[4, 4, 0, 0]} name="Departamento" />
-                <Bar dataKey="Casa" fill="#EF4444" radius={[4, 4, 0, 0]} name="Casa" />
+                <Bar dataKey="Casa" fill="#00C8E3" radius={[4, 4, 0, 0]} name="Casa" />
                 <Bar dataKey="Oficina" fill="#10B981" radius={[4, 4, 0, 0]} name="Oficina" />
                 <Bar dataKey="Terreno" fill="#F59E0B" radius={[4, 4, 0, 0]} name="Terreno" />
               </RechartsBarChart>
@@ -343,14 +343,14 @@ export const DashboardAnalytics: React.FC = () => {
                 />
                 <defs>
                   <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#EF4444" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#EF4444" stopOpacity={0.01}/>
+                    <stop offset="5%" stopColor="#00C8E3" stopOpacity={0.4}/>
+                    <stop offset="95%" stopColor="#00C8E3" stopOpacity={0.01}/>
                   </linearGradient>
                 </defs>
                 <Area 
                   type="monotone" 
                   dataKey="total" 
-                  stroke="#EF4444" 
+                  stroke="#00C8E3" 
                   strokeWidth={3} 
                   fillOpacity={1} 
                   fill="url(#colorTotal)" 
@@ -363,33 +363,33 @@ export const DashboardAnalytics: React.FC = () => {
         {/* Insight Card Column */}
         <motion.div 
           variants={itemVariants}
-          className="bg-red-950/95 text-white rounded-[2.5rem] p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between h-[400px]"
+          className="bg-accent-950/95 text-white rounded-[2.5rem] p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between h-[400px]"
         >
           {/* Subtle logo background */}
-          <div className="absolute right-0 bottom-0 text-[18rem] font-black text-red-900/10 pointer-events-none select-none select-none">
+          <div className="absolute right-0 bottom-0 text-[18rem] font-black text-blue-900/10 pointer-events-none select-none select-none">
             R
           </div>
 
           <div className="space-y-6">
-            <div className="bg-red-650/40 p-3 rounded-2xl w-fit border border-red-500/10 backdrop-blur-sm">
-              <TrendingUp className="w-7 h-7 text-red-500" />
+            <div className="bg-accent-650/40 p-3 rounded-2xl w-fit border border-accent-500/10 backdrop-blur-sm">
+              <TrendingUp className="w-7 h-7 text-blue-800 dark:text-accent-400" />
             </div>
             <div className="space-y-3">
               <span className="text-[10px] font-black tracking-widest text-[#F9A8D4] uppercase block">Resumen de Desempeño</span>
               <h3 className="text-2xl font-black tracking-tight leading-tight">Las propiedades de tipo "Departamento" lideran las búsquedas de este mes</h3>
-              <p className="text-xs text-red-200 leading-relaxed max-w-md font-medium">
+              <p className="text-xs text-blue-200 leading-relaxed max-w-md font-medium">
                 Con un total de <span className="font-extrabold text-white">98 consultas registradas en Junio</span>, los departamentos representan el 44.8% del volumen total de interés. Te sugerimos enfocar tus campañas publicitarias y promociones de Instagram principalmente en este segmento durante las siguientes semanas.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 pt-10 border-t border-red-900 border-dashed">
+          <div className="flex items-center gap-4 pt-10 border-t border-accent-900 border-dashed">
             <div className="flex -space-x-2">
-              <div className="w-8 h-8 rounded-full bg-blue-500 border border-red-950 flex items-center justify-center font-bold text-xs">U1</div>
-              <div className="w-8 h-8 rounded-full bg-red-500 border border-red-950 flex items-center justify-center font-bold text-xs">U2</div>
-              <div className="w-8 h-8 rounded-full bg-[#10B981] border border-red-950 flex items-center justify-center font-bold text-xs">U3</div>
+              <div className="w-8 h-8 rounded-full bg-blue-500 border border-accent-950 flex items-center justify-center font-bold text-xs">U1</div>
+              <div className="w-8 h-8 rounded-full bg-accent-500 border border-accent-950 flex items-center justify-center font-bold text-xs">U2</div>
+              <div className="w-8 h-8 rounded-full bg-[#10B981] border border-accent-950 flex items-center justify-center font-bold text-xs">U3</div>
             </div>
-            <span className="text-xs font-bold text-red-150">Y +99 posibles compradores interesados el día de hoy</span>
+            <span className="text-xs font-bold text-blue-150">Y +99 posibles compradores interesados el día de hoy</span>
           </div>
         </motion.div>
       </div>

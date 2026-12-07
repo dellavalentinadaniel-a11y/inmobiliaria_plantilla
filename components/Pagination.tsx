@@ -6,7 +6,7 @@ interface PaginationProps {
   totalItems: number;
   itemsPerPage: number;
   onPageChange: (page: number) => void;
-  accentColorClass?: string; // e.g., 'bg-blue-900 shadow-blue-900/10' or 'bg-red-700 shadow-red-700/10'
+  accentColorClass?: string; // e.g., 'bg-blue-900 shadow-blue-900/10'
 }
 
 export const Pagination: React.FC<PaginationProps> = ({

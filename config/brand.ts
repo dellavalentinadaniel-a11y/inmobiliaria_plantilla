@@ -64,12 +64,12 @@ export const BRAND: BrandConfig = {
     privacy: 'privacidad@seogrowthers.com',
     jobs: 'rrhh@seogrowthers.com',
   },
-  // TODO: reemplazar por el teléfono y WhatsApp reales de la empresa.
   phone: {
-    display: '+54 299 000-0000',
-    href: '+542990000000',
+    display: '+54 299 456-0978',
+    href: '+542994560978',
   },
-  whatsapp: '542990000000',
+  // Formato wa.me para celulares de Argentina: 54 + 9 + código de área + número.
+  whatsapp: '5492994560978',
   address: {
     street: 'Neuquén Capital',
     city: 'Q8300 Neuquén, Argentina',
@@ -77,8 +77,8 @@ export const BRAND: BrandConfig = {
   },
   // Dejá un valor vacío para ocultar el ícono de esa red.
   social: {
-    facebook: '',
-    instagram: '',
+    facebook: 'https://www.facebook.com/1023086154229173',
+    instagram: 'https://www.instagram.com/seogrowthers/',
   },
   botName: 'GrowthBot',
 };

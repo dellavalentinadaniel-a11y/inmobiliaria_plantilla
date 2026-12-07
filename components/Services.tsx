@@ -54,7 +54,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
       longDescription: 'Protección 360 para tus bienes. Ofrecemos caución para alquileres, seguros de incendio y responsabilidad civil diseñados específicamente para el mercado inmobiliario. Trabajamos con las compañías más sólidas para asegurar que tanto propietarios como inquilinos operen con absoluta tranquilidad ante cualquier imprevisto.',
       icon: ShieldCheck,
       imageUrl: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=600',
-      color: 'text-red-400'
+      color: 'text-accent-400'
     },
     {
       title: 'Asesoramiento',
@@ -129,7 +129,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                 initial={{ width: 0 }}
                 whileInView={{ width: 80 }}
                 viewport={{ once: true }}
-                className="h-1.5 bg-red-600 mx-auto rounded-full mb-8"
+                className="h-1.5 bg-accent-600 mx-auto rounded-full mb-8"
               />
               <motion.p 
                 initial={{ opacity: 0 }}
@@ -167,7 +167,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                 {services.map((service, index) => (
                   <motion.div 
                     key={index} 
-                    className={`flex-shrink-0 relative h-[450px] rounded-3xl overflow-hidden shadow-2xl group/card cursor-pointer transition-all duration-300 ${selectedServiceIndex === index ? 'ring-4 ring-red-600 ring-offset-4 ring-offset-gray-50 dark:ring-offset-gray-950' : ''}`}
+                    className={`flex-shrink-0 relative h-[450px] rounded-3xl overflow-hidden shadow-2xl group/card cursor-pointer transition-all duration-300 ${selectedServiceIndex === index ? 'ring-4 ring-accent-600 ring-offset-4 ring-offset-gray-50 dark:ring-offset-gray-950' : ''}`}
                     style={{ width: `calc(${100 / itemsToShow}% - ${(8 * (itemsToShow - 1)) / itemsToShow}px)` }}
                     whileHover={{ y: -10 }}
                     onClick={() => setSelectedServiceIndex(index)}
@@ -194,7 +194,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                         {service.description}
                       </p>
                       
-                      <div className={`mt-8 h-1 bg-red-600 transition-all duration-500 rounded-full ${selectedServiceIndex === index ? 'w-full' : 'w-0 group-hover/card:w-full'}`} />
+                      <div className={`mt-8 h-1 bg-accent-600 transition-all duration-500 rounded-full ${selectedServiceIndex === index ? 'w-full' : 'w-0 group-hover/card:w-full'}`} />
                     </div>
                   </motion.div>
                 ))}
@@ -208,7 +208,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                   key={i}
                   onClick={() => setCurrentIndex(i)}
                   className={`h-2.5 rounded-full transition-all duration-300 ${
-                    currentIndex === i ? 'w-12 bg-red-600' : 'w-2.5 bg-gray-300 dark:bg-gray-750 hover:bg-gray-400 dark:hover:bg-gray-650'
+                    currentIndex === i ? 'w-12 bg-accent-600' : 'w-2.5 bg-gray-300 dark:bg-gray-750 hover:bg-gray-400 dark:hover:bg-gray-650'
                   }`}
                 />
               ))}
@@ -235,12 +235,12 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
                     </div>
                     
                     <div className="md:w-3/4 flex flex-col">
-                      <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-4">¿Cómo podemos ayudarte?</span>
+                      <span className="text-blue-800 dark:text-accent-400 font-black uppercase tracking-[0.2em] text-xs mb-4">¿Cómo podemos ayudarte?</span>
                       <p className="text-gray-600 dark:text-gray-300 text-lg md:text-xl leading-relaxed italic mb-8">
                         "{services[selectedServiceIndex].longDescription}"
                       </p>
                       <div className="flex flex-wrap gap-4">
-                        <button className="px-8 py-4 bg-gray-900 dark:bg-gray-800 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-red-600 dark:hover:bg-red-700 transition-all shadow-xl shadow-gray-200 dark:shadow-none">
+                        <button className="px-8 py-4 bg-gray-900 dark:bg-gray-800 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:text-blue-950 hover:bg-accent-600 dark:hover:text-blue-950 dark:hover:bg-accent-700 transition-all shadow-xl shadow-gray-200 dark:shadow-none">
                           Solicitar Asesoramiento
                         </button>
                         <button className="px-8 py-4 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-gray-100 dark:border-gray-700 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-white dark:hover:bg-gray-750 transition-all">

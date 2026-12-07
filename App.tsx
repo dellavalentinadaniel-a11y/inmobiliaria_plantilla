@@ -343,7 +343,7 @@ const App: React.FC = () => {
             <div id="listings" className="container mx-auto px-4 py-12 md:py-16">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 gap-5 md:gap-8">
                 <div>
-                  <span className="text-red-600 font-black uppercase tracking-[0.2em] text-xs mb-2 md:mb-3 block">Selección Exclusiva</span>
+                  <span className="text-blue-800 dark:text-accent-400 font-black uppercase tracking-[0.2em] text-xs mb-2 md:mb-3 block">Selección Exclusiva</span>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight mb-2 md:mb-3">Propiedades Destacadas</h2>
                   <p className="text-gray-500 dark:text-gray-400 text-sm md:text-base max-w-md">Nuestra selección curada de las mejores propiedades del mercado.</p>
                 </div>
@@ -367,7 +367,7 @@ const App: React.FC = () => {
                     className={`min-h-[44px] px-3 md:px-6 py-2.5 rounded-xl md:rounded-2xl text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
                       activeQuickFilter === 'Sale'
                         ? 'bg-blue-900 text-white shadow-sm'
-                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400'
+                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-accent-400 dark:hover:text-accent-400'
                     }`}
                   >
                     Venta
@@ -378,7 +378,7 @@ const App: React.FC = () => {
                     className={`min-h-[44px] px-3 md:px-6 py-2.5 rounded-xl md:rounded-2xl text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
                       activeQuickFilter === 'Rent'
                         ? 'bg-blue-900 text-white shadow-sm'
-                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400'
+                        : 'bg-gray-50 dark:bg-gray-850 text-gray-600 dark:text-gray-400 hover:text-accent-400 dark:hover:text-accent-400'
                     }`}
                   >
                     Alquiler
@@ -499,7 +499,7 @@ const App: React.FC = () => {
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute top-3 left-3 md:top-4 md:left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                        <div className="absolute top-3 left-3 md:top-4 md:left-4 bg-accent-600 text-blue-950 text-xs font-bold px-3 py-1 rounded-full">
                           {post.category}
                         </div>
                       </div>
@@ -656,7 +656,7 @@ const App: React.FC = () => {
                   target="_blank" 
                   rel="noopener noreferrer" 
                   aria-label={`Instagram de ${BRAND.name}`}
-                  className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gradient-to-tr hover:from-amber-500 hover:via-red-500 hover:to-purple-600 transition-all"
+                  className="bg-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gradient-to-tr hover:from-amber-500 hover:via-accent-500 hover:to-purple-600 transition-all"
                 >
                   <Instagram className="w-5 h-5"/>
                 </a>

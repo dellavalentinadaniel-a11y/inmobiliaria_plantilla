@@ -210,7 +210,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/10 hover:bg-red-600 rounded-full transition-colors border border-white/15 shrink-0"
+              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center bg-white/10 hover:bg-accent-600 rounded-full transition-colors border border-white/15 shrink-0"
               title="Cerrar visor"
               aria-label="Cerrar visor"
             >
@@ -324,7 +324,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="hidden md:flex min-w-[44px] min-h-[44px] p-2 bg-white/10 hover:bg-red-600 rounded-full transition-all duration-200 backdrop-blur-sm shadow-md border border-white/15 items-center justify-center shrink-0"
+              className="hidden md:flex min-w-[44px] min-h-[44px] p-2 bg-white/10 hover:bg-accent-600 rounded-full transition-all duration-200 backdrop-blur-sm shadow-md border border-white/15 items-center justify-center shrink-0"
               title="Cerrar visor (Esc)"
               aria-label="Cerrar visor"
             >

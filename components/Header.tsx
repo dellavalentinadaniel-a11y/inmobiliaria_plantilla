@@ -143,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onNavigateContact}
               className={`flex items-center px-4 h-10 rounded-full text-xs xl:text-sm font-semibold transition-all shadow-sm active:scale-[0.98] gap-1.5 whitespace-nowrap ${
                 currentView === 'contacto'
-                  ? 'bg-red-600 text-white'
+                  ? 'bg-accent-600 text-blue-950'
                   : 'text-white bg-blue-900 hover:bg-blue-800 dark:bg-blue-800 dark:hover:bg-blue-700'
               }`}
             >

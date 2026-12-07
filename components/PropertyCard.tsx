@@ -114,8 +114,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
           onClick={toggleFavorite}
           className={`absolute top-2 right-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-all duration-200 shadow-sm z-10 active:scale-90 ${
             isFavorite 
-              ? 'bg-white text-red-600 scale-105' 
-              : 'bg-white/90 dark:bg-gray-900/85 text-gray-600 dark:text-gray-300 hover:bg-white hover:text-red-500'
+              ? 'bg-white text-blue-800 dark:text-accent-400 scale-105' 
+              : 'bg-white/90 dark:bg-gray-900/85 text-gray-600 dark:text-gray-300 hover:bg-white hover:text-blue-800'
           }`}
           title={isFavorite ? "Quitar de favoritos" : "Agregar a favoritos"}
           aria-label={isFavorite ? "Quitar de favoritos" : "Agregar a favoritos"}
@@ -171,7 +171,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
       </div>
       
       {/* Footer accent bar */}
-      <div className="h-1 w-full bg-gradient-to-r from-blue-900 via-red-600 to-blue-900"></div>
+      <div className="h-1 w-full bg-gradient-to-r from-blue-900 via-accent-600 to-blue-900"></div>
     </div>
   );
 };
