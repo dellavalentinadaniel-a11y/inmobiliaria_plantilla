@@ -3,7 +3,7 @@ import { Copy, Plus, RotateCcw, Star, Send } from 'lucide-react';
 import { Property } from '../../types';
 import {
   crm, useCrm, STAGES, CLIENTE_TIPOS, FORMS, FIELD_LABELS, TYPE_LABEL, CRM_AGENTS, FormName, Etapa,
-  agentById, matchProperties, money, dayAdd, dayDiff, dayLabel, tsLabel, today, propertyCode,
+  agentById, agentIdByName, matchProperties, money, dayAdd, dayDiff, dayLabel, tsLabel, today, propertyCode,
 } from '../../services/crmStore';
 import {
   card, btn, btnPrimary, btnSm, input, label, muted, Pill, Avatar, Kpi, SectionHead, Tabs, Bars, Empty, Drawer, Toast,
@@ -18,12 +18,13 @@ interface Props {
   query: string;
   onNavigate: (tab: string) => void;
   onNewProperty: () => void;
+  onEditAgent?: (id: string) => void;
 }
 
 const has = (q: string, ...parts: (string | undefined)[]) => !q || parts.join(' ').toLowerCase().includes(q);
 
 /** Secciones comerciales del panel: resumen, clientes, formularios, CRM, agenda, operaciones, equipo, reportes e historial. */
-export const CrmSection: React.FC<Props> = ({ view, properties, query, onNavigate, onNewProperty }) => {
+export const CrmSection: React.FC<Props> = ({ view, properties, query, onNavigate, onNewProperty, onEditAgent }) => {
   const s = useCrm();
   const q = query.trim().toLowerCase();
   const [drawer, setDrawer] = useState<DrawerState>(null);
@@ -363,7 +364,7 @@ export const CrmSection: React.FC<Props> = ({ view, properties, query, onNavigat
             const L = s.leads.filter(l => l.agent === a.id);
             const nextV = L.filter(l => l.date && (dayDiff(l.date) ?? -1) >= 0).sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time))[0];
             const stats: [number, string][] = [
-              [properties.filter(p => p.agent.name === a.name).length, 'Propiedades'],
+              [properties.filter(p => agentIdByName(p.agent.name) === a.id).length, 'Propiedades'],
               [s.clientes.filter(c => c.agente === a.id).length, 'Clientes'],
               [s.ops.filter(o => o.agente === a.id).length, 'Operaciones'],
             ];
@@ -377,6 +378,7 @@ export const CrmSection: React.FC<Props> = ({ view, properties, query, onNavigat
                   {stats.map(([n, t]) => <div key={t}><b className="block text-xl font-black text-gray-900 dark:text-white">{n}</b><span className={`text-xs ${muted}`}>{t}</span></div>)}
                 </div>
                 <span className={`text-sm ${muted}`}>{L.filter(l => l.stage !== 'Cerrada').length} consultas abiertas · próxima visita: {nextV ? `${dayLabel(nextV.date)} ${nextV.time}` : 'sin agenda'}</span>
+                {onEditAgent && <button className={btnSm} onClick={() => onEditAgent(a.id)}>Editar perfil</button>}
               </div>
             );
           })}

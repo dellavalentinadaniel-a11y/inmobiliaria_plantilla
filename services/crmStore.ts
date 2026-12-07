@@ -10,6 +10,7 @@ import { useSyncExternalStore } from 'react';
 import { Property } from '../types';
 import { MOCK_AGENTS, MOCK_PROPERTIES } from './mockData';
 import { storageKey } from '../config/brand';
+import { getAgentProfiles } from './agentProfiles';
 
 // ---------- Tipos ----------
 export type ClienteTipo = 'Comprador' | 'Inquilino' | 'Propietario' | 'Inversor';
@@ -72,9 +73,18 @@ export const TYPE_LABEL: Record<Property['type'], string> = {
   House: 'Casa', Apartment: 'Departamento', Condo: 'Oficina / Local', Land: 'Lote',
 };
 export const AGENT_COLORS = ['#0e7490', '#2563eb', '#7c3aed', '#0f766e', '#c2410c'];
-export const CRM_AGENTS = MOCK_AGENTS.slice(0, 5).map((a, i) => ({ id: a.id, name: a.name, role: a.role, photo: a.photo, color: AGENT_COLORS[i % AGENT_COLORS.length] }));
+const profile = (id: string) => getAgentProfiles().find(a => a.id === id);
+/** Agentes del equipo; nombre, puesto y foto salen del perfil que cada uno edita en el panel. */
+export const CRM_AGENTS = MOCK_AGENTS.slice(0, 5).map((a, i) => ({
+  id: a.id,
+  color: AGENT_COLORS[i % AGENT_COLORS.length],
+  get name() { return profile(a.id)?.name || a.name; },
+  get role() { return profile(a.id)?.role || a.role; },
+  get photo() { return profile(a.id)?.photo || ''; },
+}));
 export const agentById = (id: string) => CRM_AGENTS.find(a => a.id === id);
-export const agentIdByName = (name?: string) => CRM_AGENTS.find(a => a.name === name)?.id || '';
+const ORIGINAL_AGENT_IDS: Record<string, string> = Object.fromEntries(MOCK_AGENTS.map(a => [a.name, a.id]));
+export const agentIdByName = (name?: string) => (name && ORIGINAL_AGENT_IDS[name]) || CRM_AGENTS.find(a => a.name === name)?.id || '';
 
 // ---------- Fechas ----------
 const pad = (n: number) => String(n).padStart(2, '0');

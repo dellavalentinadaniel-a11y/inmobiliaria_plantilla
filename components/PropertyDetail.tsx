@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { formatPrice } from '../utils/format';
-import { Property, openLightbox } from '../types';
+import { Property, Agent, openLightbox } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ArrowLeft, MapPin, Bed, Bath, Move, Share2, Printer, 
@@ -12,6 +12,9 @@ import { getProperties } from '../services/dataService';
 import { PropertyCard } from './PropertyCard';
 import { BRAND } from '../config/brand';
 import { crm } from '../services/crmStore';
+import { agentForPropertyName } from '../services/agentProfiles';
+import { useAgentProfiles } from '../services/agentProfiles';
+import { AgentPublicCard } from './AgentProfileEditor';
 
 interface PropertyDetailProps {
   property: Property;
@@ -21,6 +24,10 @@ interface PropertyDetailProps {
 
 export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack, onPropertyClick }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  // Perfil actualizado del agente responsable (lo edita desde "Mi perfil" del panel).
+  useAgentProfiles();
+  const profile = agentForPropertyName(property.agent.name);
+  const agent: Agent = profile || { id: '', name: property.agent.name, photo: property.agent.photo, phone: property.agent.phone, role: 'Agente Inmobiliario', email: '', location: '', listingsCount: 0 };
   const [recommended, setRecommended] = useState<Property[]>([]);
   const [showShare, setShowShare] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -348,7 +355,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               </div>
               <div className="flex w-full sm:w-auto gap-2.5">
                 <a 
-                  href={`https://wa.me/${property.agent.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola ' + property.agent.name + ', quisiera consultar sobre la propiedad: ' + property.title)}`}
+                  href={`https://wa.me/${(agent.whatsapp || agent.phone).replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola ' + agent.name + ', quisiera consultar sobre la propiedad: ' + property.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 sm:flex-none text-center bg-green-600 hover:bg-green-500 active:scale-95 text-white font-bold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-sm"
@@ -357,7 +364,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                   WhatsApp
                 </a>
                 <a 
-                  href={`tel:${property.agent.phone}`}
+                  href={`tel:${agent.phone.replace(/[^\d+]/g, '')}`}
                   className="flex-1 sm:flex-none text-center border-2 border-blue-900 text-blue-900 font-bold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 transition-all hover:bg-blue-50"
                 >
                   <Phone className="w-4 h-4" />
@@ -576,23 +583,8 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 overflow-hidden relative dark:bg-gray-900 dark:border-gray-800">
                 <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-900 to-accent-600"></div>
                 <h3 className="text-lg font-bold text-gray-900 mb-4 dark:text-white">Contactar al Agente</h3>
-                <div className="flex items-center mb-6">
-                  <img src={property.agent.photo || 'https://via.placeholder.com/40'} alt={property.agent.name} className="w-16 h-16 rounded-full border-2 border-gray-200 mr-4 dark:border-gray-700" />
-                  <div>
-                    <h4 className="font-bold text-lg text-gray-800 dark:text-gray-100">{property.agent.name}</h4>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Agente Inmobiliario</p>
-                  </div>
-                </div>
-                
-                <div className="space-y-3">
-                  <button className="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-colors">
-                    <Phone className="w-5 h-5 mr-2" />
-                    {property.agent.phone}
-                  </button>
-                  <button className="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-colors">
-                    <MessageCircle className="w-5 h-5 mr-2" />
-                    WhatsApp
-                  </button>
+                <AgentPublicCard agent={agent} propertyTitle={property.title} />
+                <div className="mt-3">
                   <ContactAgentForm property={property} />
                 </div>
               </div>
@@ -635,14 +627,14 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
         
         <div className="flex gap-2">
           <a
-            href={`tel:${property.agent.phone}`}
+            href={`tel:${agent.phone.replace(/[^\d+]/g, '')}`}
             className="min-h-[44px] min-w-[44px] border border-blue-900 dark:border-blue-400 text-blue-900 dark:text-blue-400 font-bold px-3.5 py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95"
             aria-label="Llamar al agente"
           >
             <Phone className="w-4 h-4" />
           </a>
           <a
-            href={`https://wa.me/${property.agent.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola ' + property.agent.name + ', quisiera realizar una consulta por la propiedad: ' + property.title)}`}
+            href={`https://wa.me/${(agent.whatsapp || agent.phone).replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola ' + agent.name + ', quisiera realizar una consulta por la propiedad: ' + property.title)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="min-h-[44px] bg-green-600 hover:bg-green-500 active:scale-95 text-white font-bold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-md transition-all uppercase tracking-wider"

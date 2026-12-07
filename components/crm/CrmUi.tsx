@@ -43,6 +43,7 @@ export const Avatar: React.FC<{ agentId?: string; name?: string; size?: 'sm' | '
   const a = agentId ? agentById(agentId) : undefined;
   const n = a?.name || name || '?';
   const dim = size === 'lg' ? 'w-12 h-12 text-sm' : size === 'md' ? 'w-9 h-9 text-xs' : 'w-7 h-7 text-[10px]';
+  if (a?.photo) return <img src={a.photo} alt={a.name} title={a.name} className={`${dim} shrink-0 rounded-full object-cover`} />;
   return (
     <span title={a ? a.name : name || 'Sin asignar'} className={`${dim} shrink-0 rounded-full grid place-items-center font-bold text-white`} style={{ background: a?.color || (name ? '#64748b' : '#94a3b8') }}>
       {agentId && !a ? '?' : initials(n)}

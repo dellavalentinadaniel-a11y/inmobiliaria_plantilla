@@ -51,17 +51,22 @@ import { motion, AnimatePresence } from 'motion/react';
 import { DashboardAnalytics } from './DashboardAnalytics';
 import { BRAND } from '../config/brand';
 import { CrmSection, CrmView, FeaturedStar, usePropertyStats, useUnreadCounts } from './crm/CrmSection';
-import { crm, money, propertyCode, TYPE_LABEL } from '../services/crmStore';
+import { crm, money, propertyCode, TYPE_LABEL, initials } from '../services/crmStore';
+import { AgentProfileEditor } from './AgentProfileEditor';
+import { MOCK_AGENTS } from '../services/mockData';
+import { useAgentProfiles, getSessionAgentId } from '../services/agentProfiles';
+import { UserRoundPen } from 'lucide-react';
 import { LayoutDashboard, Users, Inbox, KanbanSquare, CalendarDays, Handshake, UsersRound, PieChart, History, Menu } from 'lucide-react';
 
 type PropertyTab = 'sales' | 'availableRentals' | 'rentedProperties';
-type Tab = PropertyTab | 'blogManager' | 'analytics' | CrmView;
+type Tab = PropertyTab | 'blogManager' | 'analytics' | 'perfil' | CrmView;
 const CRM_TABS: CrmView[] = ['resumen', 'clientes', 'formularios', 'crm', 'agenda', 'operaciones', 'equipo', 'reportes', 'trazabilidad'];
 const isCrmTab = (t: Tab): t is CrmView => (CRM_TABS as string[]).includes(t);
 const isPropertyTab = (t: Tab): t is PropertyTab => t === 'sales' || t === 'availableRentals' || t === 'rentedProperties';
 
 const NAV_GROUPS: { title: string; items: { id: Tab; label: string; icon: React.ElementType }[] }[] = [
   { title: 'Gestión', items: [
+    { id: 'perfil', label: 'Mi perfil', icon: UserRoundPen },
     { id: 'resumen', label: 'Resumen', icon: LayoutDashboard },
     { id: 'sales', label: 'Propiedades en Venta', icon: Briefcase },
     { id: 'availableRentals', label: 'Alquileres sin Alquilar', icon: Home },
@@ -84,7 +89,12 @@ const NAV_GROUPS: { title: string; items: { id: Tab; label: string; icon: React.
 ];
 
 export const AgentDashboard: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<Tab>('resumen');
+  // Al iniciar sesión el panel abre en "Mi perfil".
+  const [activeTab, setActiveTab] = useState<Tab>('perfil');
+  const sessionAgentId = getSessionAgentId();
+  const [profileAgentId, setProfileAgentId] = useState(sessionAgentId);
+  const agentProfiles = useAgentProfiles();
+  const me = agentProfiles.find(a => a.id === sessionAgentId) || agentProfiles[0];
   const [searchQuery, setSearchQuery] = useState('');
   const [sideOpen, setSideOpen] = useState(false);
   const unread = useUnreadCounts();
@@ -391,7 +401,7 @@ export const AgentDashboard: React.FC = () => {
         imageUrl: coverImage || 'https://picsum.photos/800/600?random=100',
         images: galleryImages,
         features: [...selectedFeatures, ...customFeaturesList],
-        agent: { name: 'Agente Actual', phone: '12345678', photo: 'https://picsum.photos/100/100?random=agent' },
+        agent: { name: MOCK_AGENTS.find(a => a.id === sessionAgentId)?.name || me.name, phone: me.phone, photo: me.photo },
         status: 'available'
       };
       const created = await addProperty(propertyToCreate);
@@ -596,18 +606,25 @@ export const AgentDashboard: React.FC = () => {
           ))}
         </nav>
 
-        <div className="p-6 border-t border-gray-50 bg-gray-50/50 dark:bg-gray-950/50 dark:border-gray-800">
-          <div className="flex items-center space-x-4 mb-6">
-            <div className="relative">
-              <img src={currentAgent?.photo || "https://picsum.photos/100/100?random=agent"} alt="Agent" className="w-12 h-12 rounded-2xl object-cover ring-2 ring-white shadow-md" />
-              <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+        <button
+          type="button"
+          onClick={() => { setProfileAgentId(sessionAgentId); setActiveTab('perfil'); setShowForm(false); setShowBlogForm(false); setSideOpen(false); }}
+          className="w-full text-left p-5 border-t border-gray-100 bg-gray-50/60 hover:bg-gray-100 transition-colors dark:bg-gray-950/50 dark:border-gray-800 dark:hover:bg-gray-800/60"
+          title="Editar mi perfil"
+        >
+          <div className="flex items-center gap-3">
+            <div className="relative shrink-0">
+              {me?.photo
+                ? <img src={me.photo} alt={me.name} className="w-12 h-12 rounded-2xl object-cover ring-2 ring-white shadow-md dark:ring-gray-800" />
+                : <span className="w-12 h-12 rounded-2xl grid place-items-center bg-blue-900 text-white font-black dark:bg-accent-500 dark:text-blue-950">{initials(me?.name || '')}</span>}
+              <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full dark:border-gray-900"></div>
             </div>
-            <div>
-              <p className="text-sm font-bold text-gray-900 dark:text-white">{currentAgent?.name || "Cargando..."}</p>
-              <p className="text-xs text-gray-500 font-medium dark:text-gray-400">{currentAgent?.role || "Agente Senior"}</p>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-gray-900 truncate dark:text-white">{me?.name}</p>
+              <p className="text-xs text-gray-500 font-medium truncate dark:text-gray-400">{me?.role}</p>
             </div>
           </div>
-        </div>
+        </button>
       </aside>
 
       {/* Main Content */}
@@ -960,13 +977,36 @@ export const AgentDashboard: React.FC = () => {
                 exit={{ opacity: 0 }}
                 className="w-full"
               >
-                {isCrmTab(activeTab) ? (
+                {activeTab === 'perfil' ? (
+                  <div>
+                    <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+                      <div>
+                        <h2 className="text-2xl md:text-3xl font-black text-gray-900 tracking-tight dark:text-white">
+                          {profileAgentId === sessionAgentId ? 'Mi perfil' : 'Perfil del agente'}
+                        </h2>
+                        <p className="mt-1 text-gray-500 dark:text-gray-400">Foto, puesto, contacto y redes que ven los clientes en la ficha de cada propiedad.</p>
+                      </div>
+                      <label className="flex flex-col gap-1.5 text-xs font-bold text-gray-600 dark:text-gray-300">
+                        Editar el perfil de
+                        <select
+                          value={profileAgentId}
+                          onChange={e => setProfileAgentId(e.target.value)}
+                          className="min-h-[42px] min-w-[240px] px-3 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-900 dark:bg-gray-900 dark:border-gray-700 dark:text-gray-100"
+                        >
+                          {agentProfiles.map(a => <option key={a.id} value={a.id}>{a.name}{a.id === sessionAgentId ? ' (vos)' : ''}</option>)}
+                        </select>
+                      </label>
+                    </div>
+                    <AgentProfileEditor key={profileAgentId} agentId={profileAgentId} isOwnProfile={profileAgentId === sessionAgentId} />
+                  </div>
+                ) : isCrmTab(activeTab) ? (
                   <CrmSection
                     view={activeTab}
                     properties={activeProperties}
                     query={searchQuery}
                     onNavigate={(t) => setActiveTab(t as Tab)}
                     onNewProperty={() => { setActiveTab('sales'); startNewProperty('Sale'); }}
+                    onEditAgent={(id) => { setProfileAgentId(id); setActiveTab('perfil'); }}
                   />
                 ) : activeTab === 'analytics' ? (
                   <DashboardAnalytics />

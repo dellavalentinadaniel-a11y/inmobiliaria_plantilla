@@ -3,6 +3,8 @@ import { Mail, Lock, Eye, EyeOff, ArrowRight, Database } from 'lucide-react';
 import { seedDatabase } from '../services/seedService';
 import { Logo } from './Logo';
 import { BRAND } from '../config/brand';
+import { setSessionAgentByEmail } from '../services/agentProfiles';
+import { MOCK_AGENTS } from '../services/mockData';
 
 interface LoginProps {
   onLoginSuccess: () => void;
@@ -25,6 +27,7 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setSessionAgentByEmail(email);
     // Simulate API call
     setTimeout(() => {
       setIsLoading(false);
@@ -164,6 +167,15 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
               )}
             </button>
           </form>
+
+          {/* Ayuda para la demo */}
+          <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50/70 p-4 text-sm text-blue-950 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-100">
+            <b className="block mb-1">Demo: entrá con cualquier contraseña.</b>
+            Usá el email de un agente para abrir su perfil, por ejemplo{' '}
+            <button type="button" onClick={() => setEmail(MOCK_AGENTS[0].email)} className="font-bold underline">{MOCK_AGENTS[0].email}</button>
+            {' '}o{' '}
+            <button type="button" onClick={() => setEmail(MOCK_AGENTS[1].email)} className="font-bold underline">{MOCK_AGENTS[1].email}</button>.
+          </div>
 
           <div className="mt-8">
             <div className="relative">

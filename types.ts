@@ -80,7 +80,17 @@ export interface Agent {
   position?: string;
   profession?: string;
   website?: string;
+  /** Redes sociales del agente (usuario o enlace). */
+  social?: AgentSocial;
   visibilitySettings?: VisibilitySettings;
+}
+
+export interface AgentSocial {
+  instagram?: string;
+  facebook?: string;
+  linkedin?: string;
+  tiktok?: string;
+  x?: string;
 }
 
 export interface Office {

@@ -1357,6 +1357,8 @@ MOCK_DEVELOPMENTS.forEach(d => {
 
 MOCK_AGENTS.forEach(a => {
   if (a.photo) a.photo = stableUrl(a.photo);
+  // Redes de ejemplo: las cuentas de la marca, cada agente las cambia desde "Mi perfil".
+  a.social = a.social || { instagram: BRAND.social.instagram, facebook: BRAND.social.facebook };
 });
 
 MOCK_OFFICES.forEach(o => {
