@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, MapPin, ChevronLeft, ChevronRight, SlidersHorizontal, ChevronDown, ChevronUp } from 'lucide-react';
 import { FilterState } from '../types';
 import { NEUQUEN_PLACES, getLocationSuggestions } from '../utils/search';
-import { getProperties } from '../services/dataService';
+import { getPublicProperties as getProperties } from '../services/dataService';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface HeroProps {

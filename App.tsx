@@ -11,7 +11,8 @@ import { Newsletter } from './components/Newsletter';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Logo } from './components/Logo';
-import { getProperties, getBlogPosts } from './services/dataService';
+import { getPublicProperties as getProperties, getBlogPosts } from './services/dataService';
+import { findByPath, propertyPath } from './utils/propertySeo';
 import { Property, FilterState, BlogPost } from './types';
 import { filterProperties, fromFilterState } from './utils/search';
 import { MapPin, ArrowRight, Instagram, Facebook, Globe, Calendar, User as UserIcon } from 'lucide-react';
@@ -165,8 +166,9 @@ const App: React.FC = () => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setIsLoggedIn(!!user);
       if (!user) {
-        // If user logged out forcefully, return to home
-        setCurrentView('home'); 
+        // Si se cierra la sesión estando en el panel, vuelve al inicio
+        // (sin tocar otras vistas, como una ficha abierta desde un enlace directo).
+        setCurrentView((v) => (v === 'agent-dashboard' ? 'home' : v));
       }
     });
 
@@ -180,24 +182,42 @@ const App: React.FC = () => {
         setFilteredProperties(props);
         setBlogPosts(posts);
         
-        // Soporte de enlaces directos para propiedades compartidas
+        // Enlaces directos: /propiedades/<slug> (y el formato viejo ?property=<id>).
         const params = new URLSearchParams(window.location.search);
         const propertyId = params.get('property');
-        if (propertyId) {
-          const prop = props.find(p => p.id === propertyId);
-          if (prop) {
-            setSelectedProperty(prop);
-            setCurrentView('property');
-          }
+        const prop = findByPath(props, window.location.pathname) || (propertyId ? props.find(p => p.id === propertyId) : undefined);
+        if (prop) {
+          setSelectedProperty(prop);
+          setCurrentView('property');
         }
       } finally {
         setLoading(false);
       }
     };
     fetchInitialData();
-    
-    return () => unsubscribe();
+
+    // Cuando el panel cambia una publicación (o la oculta), la web se actualiza.
+    const refresh = async () => {
+      const props = await getProperties();
+      setAllProperties(props);
+      setFilteredProperties(props);
+    };
+    window.addEventListener('properties-changed', refresh);
+
+    return () => {
+      unsubscribe();
+      window.removeEventListener('properties-changed', refresh);
+    };
   }, []);
+
+  // La barra de direcciones muestra la dirección SEO de la publicación abierta.
+  useEffect(() => {
+    if (loading) return;
+    const target = currentView === 'property' && selectedProperty ? propertyPath(selectedProperty) : '/';
+    if (window.location.pathname !== target || window.location.search) {
+      window.history.replaceState(window.history.state, '', target + window.location.hash);
+    }
+  }, [currentView, selectedProperty, loading]);
 
   const handlePropertyClick = (property: Property) => {
     navigateTo('property', { property });

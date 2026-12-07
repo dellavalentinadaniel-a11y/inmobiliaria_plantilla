@@ -1,3 +1,4 @@
+import { generateSlug } from '../utils/propertySeo';
 import { Property, Development, Agent, Office, BlogPost } from '../types';
 import { BRAND } from '../config/brand';
 
@@ -1367,4 +1368,27 @@ MOCK_OFFICES.forEach(o => {
 
 MOCK_BLOG_POSTS.forEach(b => {
   if (b.imageUrl) b.imageUrl = stableUrl(b.imageUrl);
+});
+// Datos de publicación de ejemplo: etiquetas, requisitos y dirección SEO (slug).
+const TYPE_TAG: Record<Property['type'], string> = { House: 'Casa', Apartment: 'Departamento', Condo: 'Oficina', Land: 'Terreno' };
+const usedSlugs: string[] = [];
+MOCK_PROPERTIES.forEach(p => {
+  if (!p.tags) {
+    const tags = [TYPE_TAG[p.type]];
+    if (p.type === 'Apartment' && p.beds <= 1 && p.sqft <= 40) tags.push('Monoambiente');
+    if (p.type === 'Condo' && /local/i.test(p.title)) tags.splice(0, 1, 'Local comercial');
+    p.tags = tags;
+  }
+  if (!p.requirements) {
+    p.requirements = p.operation === 'Rent'
+      ? [
+          { name: 'Recibo de sueldo', detail: 'Últimos 3 recibos' },
+          { name: 'Garante propietario', detail: 'Con inmueble en Neuquén' },
+          { name: 'Anticipo', detail: '1 mes de alquiler' },
+        ]
+      : [{ name: 'Seña', detail: '10% del valor' }];
+  }
+  const slug = generateSlug(p, usedSlugs);
+  usedSlugs.push(slug);
+  p.seo = { slug, ...p.seo };
 });

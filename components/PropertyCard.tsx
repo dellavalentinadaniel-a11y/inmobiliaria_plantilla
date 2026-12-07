@@ -3,6 +3,8 @@ import { formatPrice } from '../utils/format';
 import { Property, openLightbox } from '../types';
 import { Bed, Bath, Move, Heart, Maximize2, GitCompare } from 'lucide-react';
 import { useCompare } from './CompareContext';
+import { agentForPropertyName, useAgentProfiles } from '../services/agentProfiles';
+import { BRAND } from '../config/brand';
 
 interface PropertyCardProps {
   property: Property;
@@ -14,6 +16,12 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
   const { comparedProperties, addPropertyToCompare, removePropertyFromCompare } = useCompare();
 
   const isCompared = comparedProperties.some(p => p.id === property.id);
+  // Agente actualizado desde "Mi perfil"; sin agente asignado se muestra la inmobiliaria.
+  useAgentProfiles();
+  const hasAgent = property.hasAgent !== false && !!property.agent?.name;
+  const profile = hasAgent ? agentForPropertyName(property.agent.name) : undefined;
+  const agentName = hasAgent ? profile?.name || property.agent.name : BRAND.name;
+  const agentPhoto = hasAgent ? profile?.photo || property.agent.photo : BRAND.logoUrl;
 
   useEffect(() => {
     // Check localStorage for favorite status on mount
@@ -94,7 +102,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
       <div className="relative h-52 sm:h-64 overflow-hidden bg-gray-100 dark:bg-gray-800" onClick={handleImageClick}>
         <img 
           src={property.imageUrl} 
-          alt={property.title} 
+          alt={property.seo?.imageAlt || property.title}
+          title={property.seo?.imageTitle}
           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
           decoding="async"
@@ -157,16 +166,16 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
         {/* Agent Info */}
         <div className="flex items-center mt-auto">
           <img 
-            src={property.agent.photo} 
-            alt={property.agent.name} 
+            src={agentPhoto} 
+            alt={agentName} 
             className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-white dark:border-gray-800 shadow-sm mr-3"
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
           />
           <div className="min-w-0">
-            <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">Agente</p>
-            <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">{property.agent.name}</p>
+            <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{hasAgent ? 'Agente' : 'Inmobiliaria'}</p>
+            <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">{agentName}</p>
           </div>
         </div>
       </div>

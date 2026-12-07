@@ -32,6 +32,36 @@ export interface Property {
   };
   status: 'available' | 'sold' | 'rented';
   contract?: Contract;
+  /** false = oculta de la web (sigue visible en el panel). Por defecto se muestra. */
+  published?: boolean;
+  /** false = la publicación no tiene agente asignado y se contacta a la inmobiliaria. */
+  hasAgent?: boolean;
+  /** Etiquetas de la publicación (Departamento, Monoambiente, Casa…). */
+  tags?: string[];
+  /** Requisitos para alquilar o comprar (recibo de sueldo, garante, anticipo…). */
+  requirements?: PropertyRequirement[];
+  seo?: PropertySeo;
+}
+
+export interface PropertyRequirement {
+  name: string;
+  /** Detalle opcional, p. ej. "2 meses" para un anticipo. */
+  detail?: string;
+}
+
+export interface PropertySeo {
+  /** Dirección amigable: /propiedades/<slug> */
+  slug?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  /** Miniatura que se usa en Google y al compartir. Si no hay, se usa la portada. */
+  thumbnail?: string;
+  /** Texto alternativo de la portada y de cada foto de la galería. */
+  imageAlt?: string;
+  imageTitle?: string;
+  galleryAlts?: string[];
+  /** Nombre de archivo sugerido para las fotos (sin número ni extensión). */
+  imageFileName?: string;
 }
 
 export interface Development {

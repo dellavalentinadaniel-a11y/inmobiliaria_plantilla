@@ -56,6 +56,7 @@ import { AgentProfileEditor } from './AgentProfileEditor';
 import { MOCK_AGENTS } from '../services/mockData';
 import { useAgentProfiles, getSessionAgentId } from '../services/agentProfiles';
 import { UserRoundPen } from 'lucide-react';
+import { PublicationFields, TagsField, RequirementsField, SeoPanel, ListingExtras, emptyExtras, finalSlug } from './PropertyEditorExtras';
 import { LayoutDashboard, Users, Inbox, KanbanSquare, CalendarDays, Handshake, UsersRound, PieChart, History, Menu } from 'lucide-react';
 
 type PropertyTab = 'sales' | 'availableRentals' | 'rentedProperties';
@@ -124,6 +125,9 @@ export const AgentDashboard: React.FC = () => {
     sqft: 0,
   });
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
+  // Publicación, etiquetas, requisitos y SEO de la propiedad que se está editando.
+  const [extras, setExtras] = useState<ListingExtras>(() => emptyExtras(getSessionAgentId()));
+  const patchExtras = (patch: Partial<ListingExtras>) => setExtras(prev => ({ ...prev, ...patch }));
   const [customFeature, setCustomFeature] = useState('');
   const [customFeaturesList, setCustomFeaturesList] = useState<string[]>([]);
 
@@ -306,6 +310,19 @@ export const AgentDashboard: React.FC = () => {
     });
     setCoverImage(property.imageUrl);
     setGalleryImages(property.images);
+    setSelectedFeatures(property.features.filter(f => predefinedFeatures.includes(f)));
+    setCustomFeaturesList(property.features.filter(f => !predefinedFeatures.includes(f)));
+    const hasAgent = property.hasAgent !== false && !!property.agent?.name;
+    setExtras({
+      status: property.status,
+      published: property.published !== false,
+      agentId: hasAgent ? (MOCK_AGENTS.find(a => a.name === property.agent.name)?.id || '') : '',
+      tags: property.tags || [],
+      requirements: property.requirements || [],
+      seo: { ...property.seo },
+      // Una publicación existente conserva su dirección: el slug no cambia solo.
+      slugTouched: !!property.seo?.slug,
+    });
     setShowForm(true);
   };
 
@@ -341,6 +358,14 @@ export const AgentDashboard: React.FC = () => {
       const updatedProperties = activeProperties.map(p => p.id === property.id ? {...p, status} : p);
       setActiveProperties(updatedProperties);
       updateStats(updatedProperties);
+    }
+  };
+
+  const handleTogglePublished = async (property: Property) => {
+    const published = property.published === false;
+    if (await updateProperty(property.id, { published })) {
+      crm.logPropertyChange(published ? 'Publicación visible en la web' : 'Publicación oculta de la web', property.id, property.title);
+      setActiveProperties(prev => prev.map(p => p.id === property.id ? { ...p, published } : p));
     }
   };
 
@@ -380,7 +405,31 @@ export const AgentDashboard: React.FC = () => {
     setGalleryImages([]);
     setSelectedFeatures([]);
     setCustomFeaturesList([]);
+    setExtras(emptyExtras(sessionAgentId));
     setShowForm(true);
+  };
+
+  const takenSlugs = activeProperties
+    .filter(p => p.id !== editingProperty?.id)
+    .map(p => p.seo?.slug || '')
+    .filter(Boolean);
+
+  /** Campos de publicación, etiquetas, requisitos y SEO que se guardan con la propiedad. */
+  const listingFields = (): Partial<Property> => {
+    const features = [...selectedFeatures, ...customFeaturesList];
+    const profile = agentProfiles.find(a => a.id === extras.agentId);
+    const original = MOCK_AGENTS.find(a => a.id === extras.agentId);
+    return {
+      status: extras.status === 'available' ? 'available' : newProperty.operation === 'Sale' ? 'sold' : 'rented',
+      published: extras.published,
+      hasAgent: !!profile,
+      agent: profile
+        ? { name: original?.name || profile.name, phone: profile.phone, photo: profile.photo }
+        : { name: '', phone: BRAND.phone.display, photo: BRAND.logoUrl },
+      tags: extras.tags,
+      requirements: extras.requirements.map(r => ({ name: r.name, ...(r.detail?.trim() ? { detail: r.detail.trim() } : {}) })),
+      seo: { ...extras.seo, slug: finalSlug({ ...newProperty, features }, extras.tags, extras, takenSlugs) },
+    };
   };
 
   const handleCreateProperty = async () => {
@@ -390,6 +439,7 @@ export const AgentDashboard: React.FC = () => {
         imageUrl: coverImage || editingProperty.imageUrl,
         images: galleryImages,
         features: [...selectedFeatures, ...customFeaturesList],
+        ...listingFields(),
       };
       await updateProperty(editingProperty.id, updates);
       crm.logPropertyChange('Publicación actualizada', editingProperty.id, newProperty.title);
@@ -401,9 +451,10 @@ export const AgentDashboard: React.FC = () => {
         imageUrl: coverImage || 'https://picsum.photos/800/600?random=100',
         images: galleryImages,
         features: [...selectedFeatures, ...customFeaturesList],
-        agent: { name: MOCK_AGENTS.find(a => a.id === sessionAgentId)?.name || me.name, phone: me.phone, photo: me.photo },
-        status: 'available'
-      };
+        agent: { name: '', phone: '', photo: '' },
+        status: 'available',
+        ...listingFields(),
+      } as Omit<Property, 'id'>;
       const created = await addProperty(propertyToCreate);
       crm.log('Nueva publicación en línea', created ? created.title : propertyToCreate.title);
     }
@@ -748,10 +799,10 @@ export const AgentDashboard: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Precio (ARS)</label>
+                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Precio ({newProperty.operation === 'Sale' ? 'USD' : 'ARS'})</label>
                         <input 
                           type="number" 
-                          placeholder="Precio en Pesos" 
+                          placeholder={newProperty.operation === 'Sale' ? 'Precio en dólares' : 'Precio mensual en pesos'} 
                           value={newProperty.price || ''}
                           onChange={e => setNewProperty({...newProperty, price: Number(e.target.value)})}
                           className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all font-medium outline-none dark:bg-gray-950" 
@@ -790,6 +841,8 @@ export const AgentDashboard: React.FC = () => {
                         </select>
                       </div>
                     </div>
+
+                    <PublicationFields operation={newProperty.operation} value={extras} onChange={patchExtras} />
 
                     <div>
                       <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Ubicación</label>
@@ -941,6 +994,10 @@ export const AgentDashboard: React.FC = () => {
                       )}
                     </div>
 
+                    <TagsField value={extras.tags} onChange={tags => patchExtras({ tags })} />
+
+                    <RequirementsField operation={newProperty.operation} value={extras.requirements} onChange={requirements => patchExtras({ requirements })} />
+
                     <div>
                       <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Descripción Detallada</label>
                       <textarea 
@@ -951,6 +1008,16 @@ export const AgentDashboard: React.FC = () => {
                         className="w-full p-6 bg-gray-50 border border-transparent rounded-3xl focus:bg-white focus:ring-2 focus:ring-accent-100 transition-all font-medium outline-none resize-none dark:bg-gray-950"
                       />
                     </div>
+
+                    <SeoPanel
+                      basics={{ ...newProperty, features: [...selectedFeatures, ...customFeaturesList] }}
+                      tags={extras.tags}
+                      coverImage={coverImage}
+                      galleryCount={galleryImages.length}
+                      takenSlugs={takenSlugs}
+                      value={extras}
+                      onChange={patchExtras}
+                    />
 
                     <div className="pt-6 border-t border-gray-50 dark:border-gray-800">
                       <button 
@@ -1027,25 +1094,7 @@ export const AgentDashboard: React.FC = () => {
                       </div>
                       <div className="flex items-center space-x-3">
                         <button 
-                          onClick={() => {
-                            setEditingProperty(null);
-                            setNewProperty({
-                              title: '',
-                              price: 0,
-                              type: 'Apartment',
-                              operation: activeTab === 'sales' ? 'Sale' : 'Rent',
-                              location: '',
-                              description: '',
-                              beds: 0,
-                              baths: 0,
-                              sqft: 0,
-                            });
-                            setCoverImage(null);
-                            setGalleryImages([]);
-                            setSelectedFeatures([]);
-                            setCustomFeaturesList([]);
-                            setShowForm(true);
-                          }}
+                          onClick={() => startNewProperty(activeTab === 'sales' ? 'Sale' : 'Rent')}
                           className="flex items-center space-x-2 bg-accent-600 p-3 px-5 rounded-2xl text-sm font-bold text-blue-950 shadow-xl shadow-accent-200/50 hover:bg-accent-700 hover:-translate-y-0.5 transition-all"
                         >
                           <PlusCircle className="w-4 h-4" />
@@ -1107,13 +1156,27 @@ export const AgentDashboard: React.FC = () => {
                                     }`}
                                   >
                                     <option value="available">Disponible</option>
-                                    <option value="sold">Vendida</option>
-                                    <option value="rented">Alquilada</option>
+                                    {p.operation === 'Sale'
+                                      ? <option value="sold">Vendida</option>
+                                      : <option value="rented">Alquilada</option>}
                                   </select>
+                                  {p.published === false && (
+                                    <span className="mt-1.5 flex w-fit items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                      <EyeOff className="w-3 h-3" /> Oculta en la web
+                                    </span>
+                                  )}
                                 </td>
                                 <td className="py-6 px-10 text-right">
                                   <div className="flex items-center justify-end space-x-2">
                                     <FeaturedStar propId={p.id} />
+                                    <button
+                                      onClick={() => handleTogglePublished(p)}
+                                      className={`p-2 rounded-xl transition-all ${p.published === false ? 'text-amber-700 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300' : 'text-gray-400 hover:text-blue-600 hover:bg-blue-50'}`}
+                                      title={p.published === false ? 'Oculta: mostrar en la web' : 'Visible: ocultar de la web'}
+                                      aria-label={p.published === false ? 'Mostrar en la web' : 'Ocultar de la web'}
+                                    >
+                                      {p.published === false ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                    </button>
                                     <button 
                                       onClick={() => handleEdit(p)}
                                       className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"

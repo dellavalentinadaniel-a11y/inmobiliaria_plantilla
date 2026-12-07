@@ -8,13 +8,16 @@ import {
   Maximize2, Instagram, Facebook, Linkedin, Link2, Check,
   Sparkles, Expand, Shrink
 } from 'lucide-react';
-import { getProperties } from '../services/dataService';
+import { getPublicProperties as getProperties } from '../services/dataService';
 import { PropertyCard } from './PropertyCard';
 import { BRAND } from '../config/brand';
 import { crm } from '../services/crmStore';
 import { agentForPropertyName } from '../services/agentProfiles';
 import { useAgentProfiles } from '../services/agentProfiles';
 import { AgentPublicCard } from './AgentProfileEditor';
+import { usePropertySeoHead } from './PropertySeoHead';
+import { propertyUrl } from '../utils/propertySeo';
+import { ClipboardList, Tag } from 'lucide-react';
 
 interface PropertyDetailProps {
   property: Property;
@@ -27,7 +30,15 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
   // Perfil actualizado del agente responsable (lo edita desde "Mi perfil" del panel).
   useAgentProfiles();
   const profile = agentForPropertyName(property.agent.name);
-  const agent: Agent = profile || { id: '', name: property.agent.name, photo: property.agent.photo, phone: property.agent.phone, role: 'Agente Inmobiliario', email: '', location: '', listingsCount: 0 };
+  // Sin agente asignado, la ficha muestra el contacto de la inmobiliaria.
+  const hasAgent = property.hasAgent !== false && !!property.agent?.name;
+  const agent: Agent = !hasAgent
+    ? { id: '', name: BRAND.name, photo: BRAND.logoUrl, phone: BRAND.phone.display, whatsapp: BRAND.whatsapp, role: 'Atención al cliente', email: BRAND.emails.contact, location: '', listingsCount: 0 }
+    : profile || { id: '', name: property.agent.name, photo: property.agent.photo, phone: property.agent.phone, role: 'Agente Inmobiliario', email: '', location: '', listingsCount: 0 };
+  // Título, descripción, miniatura y datos estructurados para Google.
+  usePropertySeoHead(property);
+  const altFor = (i: number) =>
+    (i === 0 && property.seo?.imageAlt) || property.seo?.galleryAlts?.[i] || `${property.title} - Vista ${i + 1}`;
   const [recommended, setRecommended] = useState<Property[]>([]);
   const [showShare, setShowShare] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -97,7 +108,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
     openLightbox(galleryImages, currentImageIndex, property.title);
   };
 
-  const shareUrl = `${window.location.origin}/?property=${property.id}`;
+  const shareUrl = propertyUrl(property);
 
   // Enlaces de Google Maps a partir de las coordenadas de la propiedad.
   const coords = property.coordinates ? `${property.coordinates.lat},${property.coordinates.lng}` : '';
@@ -239,7 +250,8 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                     <motion.img 
                       key={currentImageIndex}
                       src={galleryImages[currentImageIndex]} 
-                      alt={`${property.title} - Vista ${currentImageIndex + 1}`}
+                      alt={altFor(currentImageIndex)}
+                      title={property.seo?.imageTitle}
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className={`max-w-full max-h-full rounded-lg transition-all duration-300 shadow-md ${
@@ -310,7 +322,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                           : 'border-transparent opacity-60 hover:opacity-100'
                       }`}
                     >
-                      <img src={img} alt={`Miniatura ${idx + 1}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-16 h-16 sm:w-20 sm:h-20 object-cover" />
+                      <img src={img} alt={altFor(idx)} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-16 h-16 sm:w-20 sm:h-20 object-cover" />
                     </button>
                   ))}
                 </div>
@@ -393,6 +405,15 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
 
             <div className="mb-10">
               <h2 className="text-2xl font-bold text-gray-900 mb-4 dark:text-white">Descripción</h2>
+              {property.tags && property.tags.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-4" aria-label="Etiquetas">
+                  {property.tags.map((t) => (
+                    <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-900 ring-1 ring-blue-200 dark:bg-blue-950 dark:text-accent-300 dark:ring-blue-900">
+                      <Tag className="w-3 h-3" /> {t}
+                    </span>
+                  ))}
+                </div>
+              )}
               <p className="text-gray-700 leading-relaxed whitespace-pre-line text-lg dark:text-gray-200">
                 {property.description}
                 <br /><br />
@@ -416,6 +437,28 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                 ))}
               </div>
             </div>
+
+            {property.requirements && property.requirements.length > 0 && (
+              <div className="mb-10">
+                <h2 className="text-2xl font-bold text-gray-900 mb-2 dark:text-white">
+                  {property.operation === 'Rent' ? 'Requisitos para alquilar' : 'Requisitos para comprar'}
+                </h2>
+                <p className="text-gray-600 mb-4 dark:text-gray-300">Tené a mano esta documentación para agilizar la operación.</p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {property.requirements.map((r) => (
+                    <li key={r.name} className="flex items-start gap-3 p-4 rounded-xl border bg-white border-blue-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                      <span className="flex items-center justify-center w-9 h-9 rounded-lg shrink-0 bg-blue-50 text-blue-800 ring-1 ring-blue-100 dark:bg-blue-950 dark:text-accent-400 dark:ring-blue-900">
+                        <ClipboardList className="w-4 h-4" />
+                      </span>
+                      <span>
+                        <span className="block font-semibold text-gray-800 dark:text-gray-100">{r.name}</span>
+                        {r.detail && <span className="block text-sm text-gray-600 dark:text-gray-300">{r.detail}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Ubicación en Google Maps */}
             <div className="mb-10">
@@ -582,7 +625,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
               {/* Agent Card */}
               <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 overflow-hidden relative dark:bg-gray-900 dark:border-gray-800">
                 <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-900 to-accent-600"></div>
-                <h3 className="text-lg font-bold text-gray-900 mb-4 dark:text-white">Contactar al Agente</h3>
+                <h3 className="text-lg font-bold text-gray-900 mb-4 dark:text-white">{hasAgent ? 'Contactar al Agente' : 'Contactar a la inmobiliaria'}</h3>
                 <AgentPublicCard agent={agent} propertyTitle={property.title} />
                 <div className="mt-3">
                   <ContactAgentForm property={property} />

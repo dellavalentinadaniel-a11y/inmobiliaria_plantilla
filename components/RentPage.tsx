@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { PropertyCard } from './PropertyCard';
-import { getProperties } from '../services/dataService';
+import { getPublicProperties as getProperties } from '../services/dataService';
 import { Property, FilterState } from '../types';
 import { filterProperties, fromFilterState, getLocationSuggestions } from '../utils/search';
 import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon, Building2, Key } from 'lucide-react';
