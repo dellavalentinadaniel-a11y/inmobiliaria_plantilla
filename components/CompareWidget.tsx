@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { formatPrice } from '../utils/format';
 import { useCompare } from './CompareContext';
 import { 
   X, ArrowRight, Bed, Bath, Expand, Grid, MapPin, 
@@ -196,7 +197,7 @@ export const CompareWidget: React.FC = () => {
                           </td>
                           {comparedProperties.map((prop) => (
                             <td key={prop.id} className="p-4 border-l border-gray-100 dark:border-gray-800 text-lg font-black text-blue-900 dark:text-blue-400">
-                              {prop.currency} $ {prop.price.toLocaleString('es-AR')}
+                              {formatPrice(prop.price, prop.currency)}
                             </td>
                           ))}
                           {Array.from({ length: Math.max(0, 3 - comparedProperties.length) }).map((_, i) => (
@@ -397,7 +398,7 @@ export const CompareWidget: React.FC = () => {
                             {prop.title}
                           </h3>
                           <p className="text-xl font-black text-blue-900 dark:text-blue-400 leading-none">
-                            {prop.currency} $ {prop.price.toLocaleString('es-AR')}
+                            {formatPrice(prop.price, prop.currency)}
                           </p>
                         </div>
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { crm } from '../services/crmStore';
 import { Send, Bell, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export const Newsletter: React.FC = () => {
@@ -8,6 +9,7 @@ export const Newsletter: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
+    crm.submitForm({ form: 'Newsletter', nombre: email.split('@')[0], email: email.trim(), tel: '', pagina: '/' });
     setSubscribed(true);
     setEmail('');
   };

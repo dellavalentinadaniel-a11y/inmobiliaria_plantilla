@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatPrice } from '../utils/format';
 import { Property, openLightbox } from '../types';
 import { Bed, Bath, Move, Heart, Maximize2, GitCompare } from 'lucide-react';
 import { useCompare } from './CompareContext';
@@ -125,7 +126,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onClick })
 
         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3.5 sm:p-4 flex justify-between items-end">
           <p className="text-white font-bold text-xl sm:text-2xl drop-shadow-md tabular-nums">
-            $ {property.price.toLocaleString('es-AR')}
+            {formatPrice(property.price, property.currency)}
           </p>
         </div>
       </div>

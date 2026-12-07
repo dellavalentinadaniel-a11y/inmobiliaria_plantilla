@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { formatPrice } from '../utils/format';
 import { Property } from '../types';
 import { 
   Flame, MapPin, Sliders, Layers, TrendingUp, BarChart3, 
@@ -154,7 +155,7 @@ export const PropertyHeatMap: React.FC<PropertyHeatMapProps> = ({
       // STANDARD MARKERS VIEW
       properties.forEach((property) => {
         const opTag = property.operation === 'Sale' ? 'Venta' : 'Alquiler';
-        const priceLabel = `$ ${property.price.toLocaleString('es-AR')}`;
+        const priceLabel = formatPrice(property.price, property.currency);
         
         const popupContent = `
           <div class="cursor-pointer font-sans" style="width: 240px;">

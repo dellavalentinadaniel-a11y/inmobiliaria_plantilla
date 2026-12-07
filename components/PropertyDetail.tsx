@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatPrice } from '../utils/format';
 import { Property, openLightbox } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -10,6 +11,7 @@ import {
 import { getProperties } from '../services/dataService';
 import { PropertyCard } from './PropertyCard';
 import { BRAND } from '../config/brand';
+import { crm } from '../services/crmStore';
 
 interface PropertyDetailProps {
   property: Property;
@@ -34,6 +36,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
   useEffect(() => {
     // Reset image index when switching properties
     setCurrentImageIndex(0);
+    crm.countView(property.id);
     
     let isMounted = true;
     const loadRecommended = async () => {
@@ -341,7 +344,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
             <div className="lg:hidden bg-white border border-gray-150 rounded-xl p-5 shadow-sm mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 dark:bg-gray-900 dark:border-gray-800">
               <div>
                 <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Precio de Lista</span>
-                <p className="text-3xl font-extrabold text-blue-900 mt-0.5">$ {property.price.toLocaleString('es-AR')}</p>
+                <p className="text-3xl font-extrabold text-blue-900 mt-0.5">{formatPrice(property.price, property.currency)}</p>
               </div>
               <div className="flex w-full sm:w-auto gap-2.5">
                 <a 
@@ -456,7 +459,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                 <div className="mb-4">
                   <span className="text-gray-500 text-sm uppercase tracking-wide font-semibold dark:text-gray-400">Precio de lista</span>
                   <div className="text-4xl font-bold text-blue-900 mt-1">
-                    $ {property.price.toLocaleString('es-AR')}
+                    {formatPrice(property.price, property.currency)}
                   </div>
                 </div>
                 <div className="flex gap-3">
@@ -590,9 +593,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                     <MessageCircle className="w-5 h-5 mr-2" />
                     WhatsApp
                   </button>
-                  <button className="w-full border-2 border-blue-900 text-blue-900 font-bold py-3 px-4 rounded-lg flex items-center justify-center hover:bg-blue-50 transition-colors">
-                    Enviar Mensaje
-                  </button>
+                  <ContactAgentForm property={property} />
                 </div>
               </div>
             </div>
@@ -628,7 +629,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
         <div className="flex flex-col">
           <span className="text-[10px] text-gray-500 dark:text-gray-400 font-bold uppercase leading-none">Precio</span>
           <span className="text-lg sm:text-xl font-extrabold text-blue-900 dark:text-blue-400 leading-tight mt-0.5 tabular-nums">
-            $ {property.price.toLocaleString('es-AR')}
+            {formatPrice(property.price, property.currency)}
           </span>
         </div>
         
@@ -652,5 +653,45 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
         </div>
       </div>
     </div>
+  );
+};
+/** Formulario "Enviar mensaje" de la ficha. En la demo, la consulta llega al panel (Formularios web y CRM). */
+const ContactAgentForm: React.FC<{ property: Property }> = ({ property }) => {
+  const [open, setOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({ nombre: '', email: '', tel: '', mensaje: `Hola, me interesa "${property.title}". ¿Está disponible para visitar?` });
+  const field = 'w-full px-3 py-2.5 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100 dark:bg-gray-950 dark:border-gray-700 dark:text-gray-100 dark:focus:border-accent-500 dark:focus:ring-accent-900';
+
+  if (sent) {
+    return (
+      <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200">
+        <b className="block mb-1">¡Consulta enviada!</b>
+        Un asesor te va a contactar a la brevedad.
+        <button type="button" onClick={() => { setSent(false); setOpen(false); }} className="block mt-2 font-bold underline">Enviar otra consulta</button>
+      </div>
+    );
+  }
+  if (!open) {
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="w-full border-2 border-blue-900 text-blue-900 font-bold py-3 px-4 rounded-lg flex items-center justify-center hover:bg-blue-50 transition-colors dark:border-accent-500 dark:text-accent-400 dark:hover:bg-blue-950">
+        Enviar Mensaje
+      </button>
+    );
+  }
+  return (
+    <form
+      onSubmit={e => {
+        e.preventDefault();
+        crm.submitForm({ form: 'Contacto de propiedad', nombre: form.nombre, email: form.email, tel: form.tel, mensaje: form.mensaje, prop: property.id, pagina: `/propiedad/${property.id}` });
+        setSent(true);
+      }}
+      className="space-y-2.5 pt-1"
+    >
+      <input className={field} required placeholder="Nombre y apellido" value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} />
+      <input className={field} required type="email" placeholder="Email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+      <input className={field} type="tel" placeholder="Teléfono (opcional)" value={form.tel} onChange={e => setForm({ ...form, tel: e.target.value })} />
+      <textarea className={`${field} min-h-[90px]`} value={form.mensaje} onChange={e => setForm({ ...form, mensaje: e.target.value })} />
+      <button type="submit" className="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 px-4 rounded-lg transition-colors dark:bg-accent-500 dark:text-blue-950 dark:hover:bg-accent-400">Enviar consulta</button>
+    </form>
   );
 };

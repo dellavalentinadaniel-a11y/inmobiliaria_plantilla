@@ -1,3 +1,4 @@
+import { crm } from '../services/crmStore';
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, ArrowRight, MessageSquare, ShieldCheck, Home, Key } from 'lucide-react';
 import { BRAND, mapsSearchUrl } from '../config/brand';
@@ -42,6 +43,18 @@ export const ContactPage: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+
+    // Demo: el envío llega a "Formularios web" del panel de control.
+    if (activeTab === 'buscar') {
+      const f = formDataBusqueda;
+      crm.submitForm({ form: 'Búsqueda personalizada', nombre: f.nombre, email: f.email, tel: f.telefono, pagina: '/contacto',
+        op: f.interes === 'Alquilar' ? 'Alquiler' : 'Venta', zona: f.ciudad, presupuesto: f.presupuesto, mensaje: f.mensaje });
+    } else {
+      const f = formDataOfrecer;
+      crm.submitForm({ form: f.interes === 'Tasación' ? 'Tasación' : 'Publicá tu propiedad', nombre: f.nombre, email: f.email, tel: f.telefono, pagina: '/contacto',
+        op: f.interes === 'Alquilar' ? 'Alquiler' : f.interes === 'Vender' ? 'Venta' : undefined, tipo: f.tipoPropiedad, direccion: f.ciudad,
+        mensaje: f.interes === 'Otra Asesoría' ? `[Otra asesoría] ${f.mensaje}` : f.mensaje });
+    }
     
     // Simulate API response
     setTimeout(() => {
@@ -156,10 +169,10 @@ export const ContactPage: React.FC = () => {
             <option value="" disabled className="dark:bg-gray-900">Seleccioná un presupuesto</option>
             {formDataBusqueda.interes === 'Comprar' ? (
               <>
-                <option value="Menos de 80M" className="dark:bg-gray-900">Menos de $80.000.000 ARS</option>
-                <option value="80M a 150M" className="dark:bg-gray-900">Entre $80M y $150.000.000 ARS</option>
-                <option value="150M a 300M" className="dark:bg-gray-900">Entre $150M y $300.000.000 ARS</option>
-                <option value="Más de 300M" className="dark:bg-gray-900">Más de $300.000.000 ARS</option>
+                <option value="Hasta US$ 80.000" className="dark:bg-gray-900">Hasta US$ 80.000</option>
+                <option value="US$ 80.000 a 150.000" className="dark:bg-gray-900">Entre US$ 80.000 y US$ 150.000</option>
+                <option value="US$ 150.000 a 300.000" className="dark:bg-gray-900">Entre US$ 150.000 y US$ 300.000</option>
+                <option value="Más de US$ 300.000" className="dark:bg-gray-900">Más de US$ 300.000</option>
               </>
             ) : (
               <>

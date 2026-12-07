@@ -1337,7 +1337,7 @@ export const MOCK_BLOG_POSTS: BlogPost[] = [
   }
 ];
 
-// Dynamically convert all USD prices to ARS in-place (at a 1 USD = 1000 ARS exchange rate)
+// Las ventas se publican en dólares y los alquileres en pesos, como en el mercado de Neuquén.
 // Replace ?random= with /seed/ to make them stable
 const stableUrl = (url: string) => {
   // Converts https://picsum.photos/800/600?random=1 to https://picsum.photos/seed/1/800/600
@@ -1345,22 +1345,12 @@ const stableUrl = (url: string) => {
 };
 
 MOCK_PROPERTIES.forEach(p => {
-  if (p.currency === 'USD') {
-    p.price = p.price * 1000;
-    p.currency = 'ARS';
-  }
-  
   if (p.imageUrl) p.imageUrl = stableUrl(p.imageUrl);
   if (p.images) p.images = p.images.map(img => stableUrl(img));
   if (p.agent && p.agent.photo) p.agent.photo = stableUrl(p.agent.photo);
 });
 
 MOCK_DEVELOPMENTS.forEach(d => {
-  if (d.currency === 'USD') {
-    d.priceFrom = d.priceFrom * 1000;
-    d.currency = 'ARS';
-  }
-  
   if (d.imageUrl) d.imageUrl = stableUrl(d.imageUrl);
   if (d.images) d.images = d.images.map(img => stableUrl(img));
 });

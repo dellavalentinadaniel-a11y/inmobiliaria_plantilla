@@ -50,11 +50,45 @@ import { Property, Contract, Agent, VisibilitySettings, BlogPost } from '../type
 import { motion, AnimatePresence } from 'motion/react';
 import { DashboardAnalytics } from './DashboardAnalytics';
 import { BRAND } from '../config/brand';
+import { CrmSection, CrmView, FeaturedStar, usePropertyStats, useUnreadCounts } from './crm/CrmSection';
+import { crm, money, propertyCode, TYPE_LABEL } from '../services/crmStore';
+import { LayoutDashboard, Users, Inbox, KanbanSquare, CalendarDays, Handshake, UsersRound, PieChart, History, Menu } from 'lucide-react';
 
-type Tab = 'sales' | 'availableRentals' | 'rentedProperties' | 'blogManager' | 'analytics';
+type PropertyTab = 'sales' | 'availableRentals' | 'rentedProperties';
+type Tab = PropertyTab | 'blogManager' | 'analytics' | CrmView;
+const CRM_TABS: CrmView[] = ['resumen', 'clientes', 'formularios', 'crm', 'agenda', 'operaciones', 'equipo', 'reportes', 'trazabilidad'];
+const isCrmTab = (t: Tab): t is CrmView => (CRM_TABS as string[]).includes(t);
+const isPropertyTab = (t: Tab): t is PropertyTab => t === 'sales' || t === 'availableRentals' || t === 'rentedProperties';
+
+const NAV_GROUPS: { title: string; items: { id: Tab; label: string; icon: React.ElementType }[] }[] = [
+  { title: 'Gestión', items: [
+    { id: 'resumen', label: 'Resumen', icon: LayoutDashboard },
+    { id: 'sales', label: 'Propiedades en Venta', icon: Briefcase },
+    { id: 'availableRentals', label: 'Alquileres sin Alquilar', icon: Home },
+    { id: 'rentedProperties', label: 'Propiedades Alquiladas', icon: CheckCircle2 },
+    { id: 'blogManager', label: 'Artículos de Blog', icon: FileText },
+  ] },
+  { title: 'Comercial', items: [
+    { id: 'clientes', label: 'Clientes', icon: Users },
+    { id: 'formularios', label: 'Formularios web', icon: Inbox },
+    { id: 'crm', label: 'CRM de consultas', icon: KanbanSquare },
+    { id: 'agenda', label: 'Agenda de visitas', icon: CalendarDays },
+    { id: 'operaciones', label: 'Operaciones', icon: Handshake },
+  ] },
+  { title: 'Análisis', items: [
+    { id: 'equipo', label: 'Equipo', icon: UsersRound },
+    { id: 'analytics', label: 'Estadísticas e Informes', icon: BarChart3 },
+    { id: 'reportes', label: 'Reportes comerciales', icon: PieChart },
+    { id: 'trazabilidad', label: 'Trazabilidad', icon: History },
+  ] },
+];
 
 export const AgentDashboard: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<Tab>('sales');
+  const [activeTab, setActiveTab] = useState<Tab>('resumen');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sideOpen, setSideOpen] = useState(false);
+  const unread = useUnreadCounts();
+  const propStats = usePropertyStats();
   const [showForm, setShowForm] = useState(false);
   const [editingProperty, setEditingProperty] = useState<Property | null>(null);
   const [showContractModal, setShowContractModal] = useState(false);
@@ -239,6 +273,7 @@ export const AgentDashboard: React.FC = () => {
     if (confirm('¿Estás seguro de que deseas eliminar esta propiedad?')) {
       const success = await deleteProperty(id);
       if (success) {
+        crm.logPropertyChange('Propiedad eliminada', id, activeProperties.find(p => p.id === id)?.title || '');
         const updated = activeProperties.filter(p => p.id !== id);
         setActiveProperties(updated);
         updateStats(updated);
@@ -292,6 +327,7 @@ export const AgentDashboard: React.FC = () => {
   const handleUpdateStatus = async (property: Property, status: 'available' | 'sold' | 'rented') => {
     const success = await updateProperty(property.id, { status });
     if (success) {
+      crm.logPropertyChange(`Estado cambiado a ${status === 'available' ? 'Disponible' : status === 'sold' ? 'Vendida' : 'Alquilada'}`, property.id, property.title);
       const updatedProperties = activeProperties.map(p => p.id === property.id ? {...p, status} : p);
       setActiveProperties(updatedProperties);
       updateStats(updatedProperties);
@@ -327,6 +363,16 @@ export const AgentDashboard: React.FC = () => {
     }
   };
 
+  const startNewProperty = (operation: 'Sale' | 'Rent') => {
+    setEditingProperty(null);
+    setNewProperty({ title: '', price: 0, type: 'Apartment', operation, location: '', description: '', beds: 0, baths: 0, sqft: 0 });
+    setCoverImage(null);
+    setGalleryImages([]);
+    setSelectedFeatures([]);
+    setCustomFeaturesList([]);
+    setShowForm(true);
+  };
+
   const handleCreateProperty = async () => {
     if (editingProperty) {
       const updates: Partial<Property> = {
@@ -336,10 +382,11 @@ export const AgentDashboard: React.FC = () => {
         features: [...selectedFeatures, ...customFeaturesList],
       };
       await updateProperty(editingProperty.id, updates);
+      crm.logPropertyChange('Publicación actualizada', editingProperty.id, newProperty.title);
     } else {
       const propertyToCreate: Omit<Property, 'id'> = {
         ...newProperty,
-        currency: 'ARS',
+        currency: newProperty.operation === 'Sale' ? 'USD' : 'ARS',
         coordinates: { lat: 0, lng: 0 },
         imageUrl: coverImage || 'https://picsum.photos/800/600?random=100',
         images: galleryImages,
@@ -347,7 +394,8 @@ export const AgentDashboard: React.FC = () => {
         agent: { name: 'Agente Actual', phone: '12345678', photo: 'https://picsum.photos/100/100?random=agent' },
         status: 'available'
       };
-      await addProperty(propertyToCreate);
+      const created = await addProperty(propertyToCreate);
+      crm.log('Nueva publicación en línea', created ? created.title : propertyToCreate.title);
     }
     setShowForm(false);
     setEditingProperty(null);
@@ -502,42 +550,49 @@ export const AgentDashboard: React.FC = () => {
   return (
     <div className="flex h-screen bg-gray-50 overflow-hidden font-sans dark:bg-gray-950">
       {/* Sidebar */}
-      <aside className="w-72 bg-white border-r border-gray-100 flex flex-col shadow-sm z-20 dark:bg-gray-900 dark:border-gray-800">
-        <div className="p-8 border-b border-gray-50 flex items-center space-x-3 dark:border-gray-800">
-          <div className="w-10 h-10 bg-accent-600 rounded-xl flex items-center justify-center text-blue-950 font-black text-xl shadow-lg shadow-accent-200">
-            R
+      <div onClick={() => setSideOpen(false)} className={`lg:hidden fixed inset-0 z-[55] bg-gray-950/50 transition-opacity ${sideOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} />
+      <aside className={`fixed lg:static inset-y-0 left-0 z-[60] lg:z-auto w-72 shrink-0 bg-white border-r border-gray-100 flex flex-col shadow-sm transition-transform lg:translate-x-0 dark:bg-gray-900 dark:border-gray-800 ${sideOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="px-6 py-6 border-b border-gray-100 flex items-center space-x-3 dark:border-gray-800">
+          {BRAND.logoUrl
+            ? <img src={BRAND.logoUrl} alt="" className="w-10 h-10 rounded-xl object-cover shadow-md" />
+            : <div className="w-10 h-10 bg-accent-600 rounded-xl flex items-center justify-center text-blue-950 font-black text-sm shadow-lg">{BRAND.monogram}</div>}
+          <div className="leading-tight">
+            <span className="block font-black text-lg text-gray-900 tracking-tight dark:text-white">{BRAND.name}</span>
+            <span className="block text-xs font-semibold text-gray-500 dark:text-gray-400">Panel de control</span>
           </div>
-          <span className="font-bold text-xl text-gray-900 tracking-tight dark:text-white">{BRAND.name} Panel</span>
         </div>
 
-        <nav className="flex-grow p-6 space-y-2 overflow-y-auto">
-          {[
-            { id: 'sales', label: 'Propiedades en Venta', icon: Briefcase },
-            { id: 'availableRentals', label: 'Alquileres sin Alquilar', icon: Home },
-            { id: 'rentedProperties', label: 'Propiedades Alquiladas', icon: CheckCircle2 },
-            { id: 'blogManager', label: 'Artículos de Blog', icon: FileText },
-            { id: 'analytics', label: 'Estadísticas e Informes', icon: BarChart3 },
-          ].map((item) => (
-            <button
-              key={item.id}
-              onClick={() => {
-                setActiveTab(item.id as Tab);
-                setShowForm(false);
-                setShowBlogForm(false);
-                setEditingBlogPost(null);
-                setBlogPreviewPost(null);
-              }}
-              className={`w-full flex items-center justify-between p-4 rounded-2xl transition-all duration-300 group ${
-                activeTab === item.id 
-                  ? 'bg-accent-50 text-blue-800 dark:text-accent-400 font-bold shadow-sm' 
-                  : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
-              }`}
-            >
-              <div className="flex items-center space-x-4">
-                <item.icon className={`w-5 h-5 transition-transform group-hover:scale-110 ${activeTab === item.id ? 'text-blue-800 dark:text-accent-400' : 'text-gray-400'}`} />
-                <span>{item.label}</span>
-              </div>
-            </button>
+        <nav className="flex-grow px-4 py-4 overflow-y-auto">
+          {NAV_GROUPS.map(group => (
+            <div key={group.title} className="mb-3">
+              <p className="px-3 pt-2 pb-1.5 text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">{group.title}</p>
+              {group.items.map((item) => {
+                const badge = item.id === 'formularios' ? unread.formularios : item.id === 'crm' ? unread.crm : 0;
+                const on = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      setShowForm(false);
+                      setShowBlogForm(false);
+                      setEditingBlogPost(null);
+                      setBlogPreviewPost(null);
+                      setSideOpen(false);
+                    }}
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors group ${
+                      on
+                        ? 'bg-blue-50 text-blue-900 font-bold shadow-[inset_3px_0_0_#0e7490] dark:bg-blue-950/70 dark:text-accent-300 dark:shadow-[inset_3px_0_0_#22d3ee]'
+                        : 'text-gray-600 font-medium hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white'
+                    }`}
+                  >
+                    <item.icon className={`w-[18px] h-[18px] shrink-0 ${on ? 'text-blue-800 dark:text-accent-400' : 'text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-200'}`} />
+                    <span className="truncate">{item.label}</span>
+                    {badge > 0 && <span className="ml-auto rounded-full bg-accent-500 px-2 py-0.5 text-[11px] font-black text-blue-950">{badge}</span>}
+                  </button>
+                );
+              })}
+            </div>
           ))}
         </nav>
 
@@ -558,12 +613,17 @@ export const AgentDashboard: React.FC = () => {
       {/* Main Content */}
       <main className="flex-grow flex flex-col h-screen overflow-hidden bg-gray-50/50 dark:bg-gray-950/50">
         {/* Header */}
-        <header className="bg-white border-b border-gray-100 px-10 py-6 flex items-center justify-between sticky top-0 z-10 dark:bg-gray-900 dark:border-gray-800">
-          <div className="relative max-w-md w-full hidden md:block">
+        <header className="bg-white border-b border-gray-100 px-4 md:px-10 py-4 md:py-6 flex items-center justify-between gap-3 sticky top-0 z-10 dark:bg-gray-900 dark:border-gray-800">
+          <button onClick={() => setSideOpen(true)} aria-label="Abrir menú" className="lg:hidden w-11 h-11 shrink-0 grid place-items-center rounded-xl border border-gray-200 text-gray-600 dark:border-gray-700 dark:text-gray-300">
+            <Menu className="w-5 h-5" />
+          </button>
+          <div className="relative max-w-md w-full">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
             <input 
               type="text" 
-              placeholder="Buscar listados, clientes, facturas..." 
+              placeholder="Buscar propiedades, clientes o consultas..."
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
               className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-accent-100 focus:border-accent-200 transition-all text-sm outline-none dark:bg-gray-950"
             />
           </div>
@@ -574,7 +634,7 @@ export const AgentDashboard: React.FC = () => {
               <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-accent-600 border-2 border-white rounded-full"></span>
             </button>
             <div className="h-8 w-px bg-gray-100 dark:bg-gray-800"></div>
-            {!showForm && !showBlogForm && activeTab !== 'analytics' && (
+            {!showForm && !showBlogForm && (isPropertyTab(activeTab) || activeTab === 'blogManager') && (
               activeTab === 'blogManager' ? (
                 <button 
                   onClick={() => {
@@ -627,7 +687,7 @@ export const AgentDashboard: React.FC = () => {
         </header>
 
         {/* Dynamic Content Area */}
-        <div className="flex-grow overflow-y-auto p-10 custom-scrollbar">
+        <div className="flex-grow overflow-y-auto p-4 md:p-10 custom-scrollbar">
           <AnimatePresence mode="wait">
             {showForm ? (
               <motion.div
@@ -900,7 +960,15 @@ export const AgentDashboard: React.FC = () => {
                 exit={{ opacity: 0 }}
                 className="w-full"
               >
-                {activeTab === 'analytics' ? (
+                {isCrmTab(activeTab) ? (
+                  <CrmSection
+                    view={activeTab}
+                    properties={activeProperties}
+                    query={searchQuery}
+                    onNavigate={(t) => setActiveTab(t as Tab)}
+                    onNewProperty={() => { setActiveTab('sales'); startNewProperty('Sale'); }}
+                  />
+                ) : activeTab === 'analytics' ? (
                   <DashboardAnalytics />
                 ) : activeTab !== 'blogManager' ? (
                   <div className="space-y-8 animate-fade-in animate-duration-300">
@@ -962,6 +1030,8 @@ export const AgentDashboard: React.FC = () => {
                           <tbody className="divide-y divide-gray-50">
                             {activeProperties
                               .filter(p => {
+                                const qq = searchQuery.trim().toLowerCase();
+                                if (qq && !`${p.title} ${p.location} ${propertyCode(p.id, activeProperties)}`.toLowerCase().includes(qq)) return false;
                                 if (activeTab === 'sales') return p.operation === 'Sale';
                                 if (activeTab === 'availableRentals') return p.operation === 'Rent' && p.status === 'available';
                                 if (activeTab === 'rentedProperties') return p.operation === 'Rent' && p.status === 'rented';
@@ -977,12 +1047,15 @@ export const AgentDashboard: React.FC = () => {
                                       <p className="text-xs text-gray-500 mt-1 flex items-center dark:text-gray-400">
                                         <MapPin className="w-3 h-3 mr-1" /> {p.location}
                                       </p>
+                                      <p className="text-[11px] text-gray-500 mt-1 dark:text-gray-400">
+                                        <b className="text-gray-700 dark:text-gray-200">{propertyCode(p.id, activeProperties)}</b> · {propStats.views(p.id)} vistas · {propStats.leads(p.id)} consultas
+                                      </p>
                                     </div>
                                   </div>
                                 </td>
-                                <td className="py-6 px-4 text-sm font-medium text-gray-600 dark:text-gray-300">{p.type}</td>
+                                <td className="py-6 px-4 text-sm font-medium text-gray-600 dark:text-gray-300">{TYPE_LABEL[p.type] || p.type}</td>
                                 <td className="py-6 px-4">
-                                  <p className="text-sm font-black text-gray-900 dark:text-white">$ {p.price.toLocaleString('es-AR')}</p>
+                                  <p className="text-sm font-black text-gray-900 whitespace-nowrap dark:text-white">{money(p.price, p.currency || 'ARS')}</p>
                                 </td>
                                 <td className="py-6 px-4">
                                   <select 
@@ -1000,6 +1073,7 @@ export const AgentDashboard: React.FC = () => {
                                 </td>
                                 <td className="py-6 px-10 text-right">
                                   <div className="flex items-center justify-end space-x-2">
+                                    <FeaturedStar propId={p.id} />
                                     <button 
                                       onClick={() => handleEdit(p)}
                                       className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
