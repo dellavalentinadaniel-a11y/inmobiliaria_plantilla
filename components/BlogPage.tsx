@@ -21,7 +21,7 @@ export const BlogPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 animate-fade-in transition-colors duration-200">
+    <div className="min-h-screen text-gray-900 dark:text-gray-100 animate-fade-in transition-colors duration-200">
       {/* Premium Hero Banner Section */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
         {/* Background Image / Overlay pattern */}

@@ -196,7 +196,7 @@ export const WorkWithUs: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 animate-fade-in font-sans dark:bg-gray-950">
+    <div className="min-h-screen animate-fade-in font-sans">
       {/* Premium Hero Banner */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-24 md:py-32">
         <div className="absolute inset-0 opacity-15 mix-blend-overlay">

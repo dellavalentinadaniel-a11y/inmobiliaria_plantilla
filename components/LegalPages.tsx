@@ -18,7 +18,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50/50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 animate-fade-in py-12 md:py-16 font-sans transition-colors duration-200">
+    <div className="min-h-screen text-gray-900 dark:text-gray-100 animate-fade-in py-12 md:py-16 font-sans transition-colors duration-200">
       <div className="container mx-auto px-4 max-w-7xl">
         
         {/* Page Header */}

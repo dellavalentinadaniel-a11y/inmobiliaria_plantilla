@@ -28,7 +28,7 @@ export const MortgageCalculator: React.FC = () => {
   }, [propertyPrice, downPayment, interestRate, loanTerm]);
 
   return (
-    <section className="py-14 md:py-24 bg-white dark:bg-gray-950 overflow-hidden" id="calculator">
+    <section className="py-14 md:py-24 bg-white/30 dark:bg-gray-900/20 overflow-hidden" id="calculator">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center">

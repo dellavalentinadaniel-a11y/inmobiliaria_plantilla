@@ -83,7 +83,7 @@ export const Services: React.FC<ServicesProps> = ({ isFullPage = false }) => {
   };
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-950 font-sans transition-colors duration-200">
+    <div className="font-sans transition-colors duration-200">
       {isFullPage && (
         <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-20 md:py-28">
           {/* Background Image / Overlay pattern */}

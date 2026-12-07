@@ -56,7 +56,7 @@ const testimonials = [
 
 export const Testimonials: React.FC = () => {
   return (
-    <section className="py-14 md:py-24 bg-gray-50 dark:bg-gray-950/40 overflow-hidden" id="testimonials">
+    <section className="py-14 md:py-24 overflow-hidden" id="testimonials">
       <div className="container mx-auto px-4">
         <div className="text-center mb-10 md:mb-12">
           <span className="text-blue-800 dark:text-accent-400 font-black uppercase tracking-[0.2em] text-xs mb-3 block">Confianza Real</span>

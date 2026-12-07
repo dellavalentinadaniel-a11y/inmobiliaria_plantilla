@@ -104,7 +104,7 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onPropertyClick, initialFilter
   const hasActiveFilters = location || type || maxPrice || minPrice || beds || baths || minSqft || geo;
 
   return (
-    <div className="min-h-screen bg-gray-50 animate-fade-in flex flex-col dark:bg-gray-950">
+    <div className="min-h-screen animate-fade-in flex flex-col">
       {/* Premium Hero Banner Section */}
       <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white py-12 md:py-24">
         {/* Background Image / Overlay pattern */}

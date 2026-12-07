@@ -88,6 +88,74 @@
         touch-action: manipulation;
       }
 
+      /* ===== Fondo decorativo global (components/InteractiveBackground.tsx) ===== */
+      body { background-color: #f6f9fb; }
+      html.dark body { background-color: #030712; }
+      .site-bg {
+        position: fixed; inset: 0; z-index: -10; pointer-events: none; overflow: hidden;
+        --mx: 50vw; --my: 30vh; --px: 0; --py: 0;
+        background:
+          radial-gradient(120% 80% at 0% 0%, #e6fbff 0%, transparent 55%),
+          radial-gradient(100% 70% at 100% 100%, #e9f6fb 0%, transparent 60%),
+          linear-gradient(180deg, #f8fbfc 0%, #f3f8fa 100%);
+        transition: background 0.3s ease;
+      }
+      html.dark .site-bg {
+        background:
+          radial-gradient(120% 80% at 0% 0%, #06202a 0%, transparent 55%),
+          radial-gradient(100% 70% at 100% 100%, #071a24 0%, transparent 60%),
+          linear-gradient(180deg, #030712 0%, #050c16 100%);
+      }
+      .site-bg__blob {
+        position: absolute; border-radius: 9999px; filter: blur(80px); will-change: transform;
+        opacity: 0.55;
+      }
+      .site-bg__blob--1 {
+        width: 46vw; height: 46vw; left: -10vw; top: -8vw; background: #a5f3fc;
+        transform: translate3d(calc(var(--px) * -40px), calc(var(--py) * -40px), 0);
+        animation: siteBgFloat1 26s ease-in-out infinite alternate;
+      }
+      .site-bg__blob--2 {
+        width: 38vw; height: 38vw; right: -8vw; top: 30vh; background: #bae6fd; opacity: 0.5;
+        transform: translate3d(calc(var(--px) * 30px), calc(var(--py) * 30px), 0);
+        animation: siteBgFloat2 32s ease-in-out infinite alternate;
+      }
+      .site-bg__blob--3 {
+        width: 34vw; height: 34vw; left: 25vw; bottom: -14vw; background: #99f6e4; opacity: 0.35;
+        transform: translate3d(calc(var(--px) * -20px), calc(var(--py) * 20px), 0);
+        animation: siteBgFloat3 38s ease-in-out infinite alternate;
+      }
+      html.dark .site-bg__blob { opacity: 0.22; }
+      html.dark .site-bg__blob--1 { background: #0e7490; }
+      html.dark .site-bg__blob--2 { background: #0891b2; opacity: 0.16; }
+      html.dark .site-bg__blob--3 { background: #00d8f2; opacity: 0.08; }
+      .site-bg__grid {
+        position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(14, 116, 144, 0.16) 1px, transparent 1px);
+        background-size: 26px 26px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+        mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+      }
+      html.dark .site-bg__grid { background-image: radial-gradient(rgba(103, 232, 249, 0.10) 1px, transparent 1px); }
+      .site-bg__spot {
+        position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease;
+        background: radial-gradient(520px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.13), transparent 70%);
+      }
+      html.dark .site-bg__spot { background: radial-gradient(520px circle at var(--mx) var(--my), rgba(0, 216, 242, 0.08), transparent 70%); }
+      .site-bg.is-active .site-bg__spot { opacity: 1; }
+      @keyframes siteBgFloat1 { from { translate: 0 0; } to { translate: 8vw 10vh; } }
+      @keyframes siteBgFloat2 { from { translate: 0 0; } to { translate: -10vw -8vh; } }
+      @keyframes siteBgFloat3 { from { translate: 0 0; } to { translate: 6vw -12vh; } }
+      @media (prefers-reduced-motion: reduce) {
+        .site-bg__blob { animation: none; }
+      }
+      @media (max-width: 768px) {
+        .site-bg__blob { filter: blur(60px); }
+        .site-bg__blob--1 { width: 80vw; height: 80vw; }
+        .site-bg__blob--2 { width: 70vw; height: 70vw; }
+        .site-bg__blob--3 { width: 60vw; height: 60vw; }
+      }
+
       .pb-safe {
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }

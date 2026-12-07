@@ -18,6 +18,7 @@ import { MapPin, ArrowRight, Instagram, Facebook, Globe, Calendar, User as UserI
 import { initFirebase, auth } from './services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { BRAND } from './config/brand';
+import InteractiveBackground from './components/InteractiveBackground';
 
 const PropertyDetail = lazy(() => import('./components/PropertyDetail').then(m => ({ default: m.PropertyDetail })));
 const Login = lazy(() => import('./components/Login').then(m => ({ default: m.Login })));
@@ -282,7 +283,8 @@ const App: React.FC = () => {
   const canGoBack = currentView !== 'home' || historyStack.length > 0;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col font-sans text-gray-900 dark:text-gray-100 transition-colors duration-200">
+    <div className="relative isolate min-h-screen flex flex-col font-sans text-gray-900 dark:text-gray-100 transition-colors duration-200">
+      <InteractiveBackground />
       <Header 
         currentView={currentView}
         canGoBack={canGoBack}
@@ -438,7 +440,7 @@ const App: React.FC = () => {
             <Testimonials />
 
             {/* Novedades Section */}
-            <section className="py-12 md:py-20 bg-gray-50 dark:bg-gray-950/60 border-t border-gray-100 dark:border-gray-900 transition-colors duration-200">
+            <section className="py-12 md:py-20 border-t border-gray-100 dark:border-gray-900 transition-colors duration-200">
               <div className="container mx-auto px-4">
                 <div className="flex justify-between items-end mb-8 md:mb-12">
                   <div>
