@@ -54,7 +54,7 @@ export const BRAND: BrandConfig = {
   wordmark: 'SEO GROWTHERS',
   wordmarkTagline: 'propiedades',
   monogram: 'SG',
-  logoUrl: '',
+  logoUrl: '/brand/logo.png',
   slug: 'seogrowthers',
   siteTitle: 'SEO Growthers Propiedades - Tu Inmobiliaria de Confianza',
   domain: 'seogrowthers.com',

@@ -38,7 +38,7 @@ export const Logo: React.FC<LogoProps> = ({ className = '', size = 48 }) => {
       <circle cx="250" cy="250" r="230" fill="white" stroke="#ececec" strokeWidth="4" />
 
       {/* Top thick line */}
-      <line x1="30" y1="120" x2="470" y2="120" stroke="#588f37" strokeWidth="10" strokeLinecap="round" />
+      <line x1="30" y1="120" x2="470" y2="120" stroke="#0e7490" strokeWidth="10" strokeLinecap="round" />
 
       {/* Monogram */}
       <text
@@ -47,7 +47,7 @@ export const Logo: React.FC<LogoProps> = ({ className = '', size = 48 }) => {
         fontFamily='"Montserrat", "Inter", "Helvetica", sans-serif'
         fontWeight="900"
         fontSize="150"
-        fill="#588f37"
+        fill="#0e7490"
         textAnchor="middle"
         letterSpacing="-4"
         dominantBaseline="middle"
@@ -56,7 +56,7 @@ export const Logo: React.FC<LogoProps> = ({ className = '', size = 48 }) => {
       </text>
 
       {/* Bottom thick line */}
-      <line x1="30" y1="285" x2="470" y2="285" stroke="#588f37" strokeWidth="10" strokeLinecap="round" />
+      <line x1="30" y1="285" x2="470" y2="285" stroke="#0e7490" strokeWidth="10" strokeLinecap="round" />
 
       {/* Tagline below */}
       <text
