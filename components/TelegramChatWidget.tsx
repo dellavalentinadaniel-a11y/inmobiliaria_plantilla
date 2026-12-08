@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Send, X, MessageSquare, User, ExternalLink, CheckCheck, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { BRAND, storageKey } from '../config/brand';
+import { crm } from '../services/crmStore';
 
 interface ChatMessage {
   id: string;
@@ -20,6 +21,28 @@ interface TelegramChatWidgetProps {
 
 const SESSION_STORAGE_KEY = storageKey('tg-chat-session');
 const VISITOR_META_KEY = storageKey('tg-visitor-meta');
+// Sin servidor de chat (por ejemplo, la demo publicada como sitio estático en Vercel)
+// el widget pasa a modo demo: guarda la conversación en este navegador, deja la
+// consulta en el panel (Formularios web) y responde con un mensaje automático.
+const DEMO_MESSAGES_KEY = storageKey('chat-demo-messages');
+
+const loadDemoMessages = (): ChatMessage[] => {
+  try {
+    const raw = localStorage.getItem(DEMO_MESSAGES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const saveDemoMessages = (msgs: ChatMessage[]) => {
+  try {
+    localStorage.setItem(DEMO_MESSAGES_KEY, JSON.stringify(msgs.slice(-100)));
+  } catch {
+    // Sin almacenamiento disponible
+  }
+};
 
 const getOrCreateSessionId = (): string => {
   if (typeof window === 'undefined') return '';
@@ -53,12 +76,14 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
   const [botUsername, setBotUsername] = useState<string | null>(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [demoMode, setDemoMode] = useState(false);
 
   const sessionIdRef = useRef<string>('');
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectTimerRef = useRef<number | null>(null);
   const reconnectAttemptRef = useRef(0);
   const isOpenRef = useRef(isOpen);
+  const demoModeRef = useRef(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   isOpenRef.current = isOpen;
@@ -106,8 +131,29 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
     }
   }, []);
 
+  const enterDemoMode = useCallback(() => {
+    if (demoModeRef.current) return;
+    demoModeRef.current = true;
+    setDemoMode(true);
+    setErrorMsg(null);
+    if (reconnectTimerRef.current) {
+      window.clearTimeout(reconnectTimerRef.current);
+      reconnectTimerRef.current = null;
+    }
+    if (wsRef.current) {
+      wsRef.current.close();
+      wsRef.current = null;
+    }
+    const saved = loadDemoMessages();
+    if (saved.length > 0) setMessages((prev) => (prev.length === 0 ? saved : prev));
+  }, []);
+
+  useEffect(() => {
+    if (demoMode) saveDemoMessages(messages);
+  }, [demoMode, messages]);
+
   const connectWebSocket = useCallback(() => {
-    if (!mounted || !sessionIdRef.current) return;
+    if (!mounted || !sessionIdRef.current || demoModeRef.current) return;
     if (wsRef.current && (wsRef.current.readyState === WebSocket.OPEN || wsRef.current.readyState === WebSocket.CONNECTING)) {
       return;
     }
@@ -151,6 +197,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
       ws.onclose = () => {
         setWsConnected(false);
         wsRef.current = null;
+        if (demoModeRef.current) return;
         const delay = Math.min(1000 * Math.pow(2, reconnectAttemptRef.current), 15000);
         reconnectAttemptRef.current += 1;
         reconnectTimerRef.current = window.setTimeout(connectWebSocket, delay);
@@ -172,7 +219,16 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
     const sid = sessionIdRef.current;
     if (sid) {
       fetch(`/api/chat/history?sessionId=${encodeURIComponent(sid)}`)
-        .then((res) => (res.ok ? res.json() : null))
+        .then(async (res) => {
+          // Sitio estático (sin server.ts): la ruta no existe (404) o devuelve la página HTML.
+          // Un error de red o un 5xx pasajero no cambia de modo: el WebSocket sigue reintentando.
+          const isJson = (res.headers.get('content-type') || '').includes('application/json');
+          if (res.status === 404 || (res.ok && !isJson)) {
+            enterDemoMode();
+            return null;
+          }
+          return res.ok ? res.json() : null;
+        })
         .then((data) => {
           if (!data) return;
           if (typeof data.telegramConfigured === 'boolean') {
@@ -222,6 +278,12 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
       propertyTitle: propertyTitle || '',
     };
 
+    if (demoModeRef.current) {
+      sendDemoMessage(cleanText);
+      setIsSending(false);
+      return;
+    }
+
     try {
       const response = await fetch('/api/chat/send', {
         method: 'POST',
@@ -229,7 +291,17 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
         body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
+      const isJson = (response.headers.get('content-type') || '').includes('application/json');
+      if (response.status === 404 || (response.ok && !isJson)) {
+        enterDemoMode();
+        sendDemoMessage(cleanText);
+        return;
+      }
+      const data = await response.json().catch(() => null);
+      if (!data) {
+        setErrorMsg('No se pudo enviar el mensaje. Intentá nuevamente.');
+        return;
+      }
       if (!response.ok) {
         setErrorMsg(data?.error || 'No se pudo enviar el mensaje.');
         return;
@@ -251,6 +323,48 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
       setIsSending(false);
     }
   };
+
+  function sendDemoMessage(text: string) {
+    const now = new Date().toISOString();
+    const name = visitorName.trim() || 'Visitante web';
+    const contact = visitorContact.trim();
+    const isFirst = !messages.some((m) => m.sender === 'visitor');
+    const visitorMsg: ChatMessage = {
+      id: `demo_${Date.now().toString(36)}`,
+      sessionId: sessionIdRef.current,
+      sender: 'visitor',
+      senderName: name,
+      text,
+      timestamp: now,
+    };
+    appendIdempotentMessage(visitorMsg);
+    setDraft('');
+
+    if (isFirst) {
+      // La primera consulta de la conversación queda en el panel, como un formulario web.
+      crm.submitForm({
+        form: 'Búsqueda personalizada',
+        nombre: name,
+        email: contact.includes('@') ? contact : '',
+        tel: contact.includes('@') ? '' : contact,
+        mensaje: propertyTitle ? `[Chat · ${propertyTitle}] ${text}` : `[Chat] ${text}`,
+        pagina: window.location.pathname,
+      });
+    }
+
+    window.setTimeout(() => {
+      appendIdempotentMessage({
+        id: `demo_${Date.now().toString(36)}_a`,
+        sessionId: sessionIdRef.current,
+        sender: 'agent',
+        senderName: BRAND.name,
+        text: isFirst
+          ? `¡Hola${name !== 'Visitante web' ? ` ${name.split(' ')[0]}` : ''}! Gracias por escribirnos. Un asesor de ${BRAND.name} te va a responder a la brevedad.${contact ? '' : ' Si querés, dejanos tu teléfono o email así te contactamos.'}`
+          : 'Recibido. Lo sumamos a tu consulta y te respondemos a la brevedad.',
+        timestamp: new Date().toISOString(),
+      });
+    }, 1200);
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -324,12 +438,12 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-extrabold leading-tight truncate">
-                    Asesoría Directa · Telegram
+                    {demoMode ? 'Asesoría Directa' : 'Asesoría Directa · Telegram'}
                   </h3>
                   <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-white/80">
                     <span
                       className={`w-2 h-2 rounded-full shrink-0 ${
-                        wsConnected && telegramConfigured
+                        demoMode || (wsConnected && telegramConfigured)
                           ? 'bg-emerald-400'
                           : wsConnected
                             ? 'bg-amber-400'
@@ -337,7 +451,9 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
                       }`}
                     />
                     <span className="truncate">
-                      {telegramConfigured === false
+                      {demoMode
+                        ? 'En línea · te respondemos a la brevedad'
+                        : telegramConfigured === false
                         ? 'Puente Telegram pendiente de config.'
                         : wsConnected
                           ? 'Conectado en tiempo real'
@@ -464,7 +580,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
                     >
                       {!isVisitor && (
                         <span className="text-[10px] font-bold text-gray-500 dark:text-gray-400 mb-1 px-1">
-                          {msg.senderName} · Telegram
+                          {msg.senderName}{demoMode ? '' : ' · Telegram'}
                         </span>
                       )}
                       <div
