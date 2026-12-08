@@ -594,7 +594,7 @@ const App: React.FC = () => {
             )}
 
             {currentView === 'legal' && (
-              <LegalPages initialTab={legalSubTab} key={legalSubTab} />
+              <LegalPages initialTab={legalSubTab} onTabChange={setLegalSubTab} />
             )}
             </Suspense>
           </div>
