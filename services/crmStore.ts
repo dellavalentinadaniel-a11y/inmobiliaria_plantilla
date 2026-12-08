@@ -367,6 +367,26 @@ export const crm = {
     if (e.prop) next = { ...next, views: { ...next.views, [e.prop]: (next.views[e.prop] || 0) + 1 } };
     write(withLog(next, 'Formulario recibido', `${e.form} · ${e.nombre}`, 'Sitio web'));
   },
+  /**
+   * Visita pedida desde el asistente virtual: deja el formulario en "Formularios web"
+   * y la consulta directamente en la etapa Visita, con día y hora, para que aparezca
+   * en la agenda del agente de la propiedad.
+   */
+  submitChatVisit: (v: { nombre: string; tel: string; prop: Property; date: string; time: string; resumen?: string }) => {
+    const s = getState();
+    const mensaje = `[Asistente virtual] Pidió visitar la propiedad ${dayLabel(v.date).toLowerCase()} a las ${v.time} h.${v.resumen ? ` Búsqueda: ${v.resumen}.` : ''}`;
+    const envio: Envio = {
+      id: newId('e'), form: 'Contacto de propiedad', nombre: v.nombre, email: '', tel: v.tel, estado: 'Sin leer',
+      fecha: today(), ts: Date.now(), pagina: 'Asistente virtual', prop: v.prop.id, mensaje,
+    };
+    const lead: Lead = {
+      id: newId('l'), name: v.nombre, cliente: '', prop: v.prop.id, orig: 'Sitio web', stage: 'Visita',
+      agent: v.prop.hasAgent === false ? '' : agentIdByName(v.prop.agent.name), next: 'Confirmar la visita por WhatsApp',
+      date: v.date, time: v.time, msg: mensaje, created: today(),
+    };
+    const next: CrmState = { ...s, envios: [envio, ...s.envios], leads: [lead, ...s.leads], views: { ...s.views, [v.prop.id]: (s.views[v.prop.id] || 0) + 1 } };
+    write(withLog(next, 'Visita agendada', `${v.nombre} · ${propertyCode(v.prop.id)} · ${dayLabel(v.date)} ${v.time}`, 'Asistente virtual'));
+  },
   countView: (propId: string) => {
     const s = getState(); state = { ...s, views: { ...s.views, [propId]: (s.views[propId] || 0) + 1 } };
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* sin almacenamiento */ }

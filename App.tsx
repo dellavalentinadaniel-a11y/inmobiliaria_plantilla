@@ -35,7 +35,7 @@ const LegalPages = lazy(() => import('./components/LegalPages').then(m => ({ def
 const WorkWithUs = lazy(() => import('./components/WorkWithUs').then(m => ({ default: m.WorkWithUs })));
 const ImageLightbox = lazy(() => import('./components/ImageLightbox').then(m => ({ default: m.ImageLightbox })));
 const CompareWidget = lazy(() => import('./components/CompareWidget').then(m => ({ default: m.CompareWidget })));
-const TelegramChatWidget = lazy(() => import('./components/TelegramChatWidget').then(m => ({ default: m.TelegramChatWidget })));
+const ChatAssistantWidget = lazy(() => import('./components/ChatAssistantWidget').then(m => ({ default: m.ChatAssistantWidget })));
 
 type ViewName = 'home' | 'property' | 'login' | 'buy' | 'rent' | 'about' | 'blog' | 'agent-dashboard' | 'servicios' | 'contacto' | 'legal' | 'trabaja';
 type LegalTab = 'aviso-legal' | 'privacidad' | 'cookies';
@@ -693,8 +693,10 @@ const App: React.FC = () => {
 
       {currentView !== 'agent-dashboard' && (
         <Suspense fallback={null}>
-          <TelegramChatWidget
-            propertyTitle={currentView === 'property' ? selectedProperty?.title : undefined}
+          <ChatAssistantWidget
+            properties={allProperties}
+            contextProperty={currentView === 'property' ? selectedProperty : null}
+            onOpenProperty={handlePropertyClick}
             whatsappHiddenOnMobile={currentView === 'property'}
           />
         </Suspense>
