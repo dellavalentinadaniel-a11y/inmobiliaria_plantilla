@@ -165,3 +165,99 @@ export const isPublished = (p: Property) => p.published !== false;
 /** Meta título efectivo (el cargado o uno sugerido). */
 export const effectiveMetaTitle = (p: Property) => p.seo?.metaTitle || suggestMetaTitles(p)[0] || `${p.title} | ${BRAND.name}`;
 export const effectiveMetaDescription = (p: Property) => p.seo?.metaDescription || generateMetaDescription(p);
+
+const absoluteUrl = (url: string, origin: string) => (/^(https?:|data:)/.test(url) ? url : `${origin}${url.startsWith('/') ? '' : '/'}${url}`);
+
+const ACCOMMODATION: Record<Property['type'], string> = {
+  House: 'SingleFamilyResidence',
+  Apartment: 'Apartment',
+  Condo: 'Accommodation',
+  Land: 'Place',
+};
+
+/**
+ * Datos estructurados (schema.org) de una ficha: el aviso (RealEstateListing) con su
+ * precio, el inmueble (dirección, ambientes, superficie, mapa), la inmobiliaria que lo
+ * ofrece (RealEstateAgent) y la miga de pan Inicio › Comprar/Alquilar › ficha.
+ */
+export const propertyJsonLd = (p: Property, origin: string) => {
+  const url = `${origin}${propertyPath(p)}`;
+  const { area, city } = splitLocation(p.location);
+  const images = [p.seo?.thumbnail || p.imageUrl, ...(p.images || [])]
+    .filter((i, idx, all): i is string => !!i && !i.startsWith('data:') && all.indexOf(i) === idx)
+    .map((i) => absoluteUrl(i, origin));
+  const agencyId = `${origin}/#inmobiliaria`;
+  const isSale = p.operation === 'Sale';
+  const listPath = isSale ? '/comprar' : '/alquilar';
+  const sold = p.status !== 'available';
+
+  const place: Record<string, unknown> = {
+    '@type': ACCOMMODATION[p.type] || 'Accommodation',
+    name: typeName(p),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: p.address || undefined,
+      addressLocality: city || undefined,
+      addressRegion: 'Neuquén',
+      addressCountry: 'AR',
+    },
+    geo: p.coordinates?.lat
+      ? { '@type': 'GeoCoordinates', latitude: p.coordinates.lat, longitude: p.coordinates.lng }
+      : undefined,
+    containedInPlace: area ? { '@type': 'Place', name: area } : undefined,
+  };
+  if (p.type !== 'Land') {
+    if (p.beds > 0) place.numberOfBedrooms = p.beds;
+    if (p.baths > 0) place.numberOfBathroomsTotal = p.baths;
+  }
+  if (p.sqft > 0) place.floorSize = { '@type': 'QuantitativeValue', value: p.sqft, unitCode: 'MTK' };
+  if (p.features?.length) {
+    place.amenityFeature = p.features.slice(0, 10).map((f) => ({ '@type': 'LocationFeatureSpecification', name: f, value: true }));
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'RealEstateListing',
+        '@id': `${url}#aviso`,
+        url,
+        name: p.title,
+        headline: effectiveMetaTitle(p),
+        description: effectiveMetaDescription(p),
+        inLanguage: 'es-AR',
+        image: images.length ? images.slice(0, 8) : undefined,
+        keywords: p.tags?.length ? p.tags.join(', ') : undefined,
+        about: place,
+        provider: { '@id': agencyId },
+        offers: {
+          '@type': 'Offer',
+          url,
+          price: p.price,
+          priceCurrency: p.currency,
+          businessFunction: isSale ? 'http://purl.org/goodrelations/v1#Sell' : 'http://purl.org/goodrelations/v1#LeaseOut',
+          availability: sold ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+          ...(isSale ? {} : { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: p.currency, unitCode: 'MON' } }),
+          seller: { '@id': agencyId },
+        },
+      },
+      {
+        '@type': 'RealEstateAgent',
+        '@id': agencyId,
+        name: BRAND.name,
+        url: `${origin}/`,
+        telephone: BRAND.phone.href,
+        email: BRAND.emails.info,
+        logo: absoluteUrl(BRAND.logoUrl, origin),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: isSale ? 'Comprar' : 'Alquilar', item: `${origin}${listPath}` },
+          { '@type': 'ListItem', position: 3, name: p.title, item: url },
+        ],
+      },
+    ],
+  };
+};

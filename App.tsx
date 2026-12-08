@@ -13,6 +13,8 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { Logo } from './components/Logo';
 import { getPublicProperties as getProperties, getBlogPosts } from './services/dataService';
 import { findByPath, propertyPath } from './utils/propertySeo';
+import { pageSeo, viewFromPath } from './utils/siteSeo';
+import { usePageSeoHead } from './components/PropertySeoHead';
 import { Property, FilterState, BlogPost } from './types';
 import { filterProperties, fromFilterState } from './utils/search';
 import { MapPin, ArrowRight, Instagram, Facebook, Globe, Calendar, User as UserIcon } from 'lucide-react';
@@ -53,10 +55,18 @@ const PageLoader: React.FC = () => (
   </div>
 );
 
+// Sección que corresponde a la dirección con la que se abrió el sitio (/comprar, /contacto…).
+// El panel pide iniciar sesión primero.
+const initialRoute = () => {
+  const route = typeof window !== 'undefined' ? viewFromPath(window.location.pathname) : undefined;
+  const view: ViewName = route ? (route.view === 'agent-dashboard' ? 'login' : route.view) : 'home';
+  return { view, legal: route?.legal ?? 'aviso-legal' };
+};
+
 const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<ViewName>('home');
+  const [currentView, setCurrentView] = useState<ViewName>(() => initialRoute().view);
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
-  const [legalSubTab, setLegalSubTab] = useState<LegalTab>('aviso-legal');
+  const [legalSubTab, setLegalSubTab] = useState<LegalTab>(() => initialRoute().legal);
   const [historyStack, setHistoryStack] = useState<HistoryEntry[]>([]);
   const currentRouteRef = useRef<HistoryEntry>({
     view: 'home',
@@ -210,14 +220,19 @@ const App: React.FC = () => {
     };
   }, []);
 
-  // La barra de direcciones muestra la dirección SEO de la publicación abierta.
+  // La barra de direcciones muestra la dirección de la sección o de la publicación abierta.
   useEffect(() => {
     if (loading) return;
-    const target = currentView === 'property' && selectedProperty ? propertyPath(selectedProperty) : '/';
+    const target = currentView === 'property'
+      ? (selectedProperty ? propertyPath(selectedProperty) : '/')
+      : pageSeo(currentView, legalSubTab).path;
     if (window.location.pathname !== target || window.location.search) {
       window.history.replaceState(window.history.state, '', target + window.location.hash);
     }
-  }, [currentView, selectedProperty, loading]);
+  }, [currentView, selectedProperty, legalSubTab, loading]);
+
+  // Título, descripción, canónica y robots de cada sección (las fichas tienen los suyos).
+  usePageSeoHead(currentView, legalSubTab, !loading);
 
   const handlePropertyClick = (property: Property) => {
     navigateTo('property', { property });
@@ -579,7 +594,7 @@ const App: React.FC = () => {
             )}
 
             {currentView === 'legal' && (
-              <LegalPages initialTab={legalSubTab} key={legalSubTab} />
+              <LegalPages initialTab={legalSubTab} onTabChange={setLegalSubTab} />
             )}
             </Suspense>
           </div>

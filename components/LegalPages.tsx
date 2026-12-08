@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShieldAlert, Key, Landmark, HelpCircle, FileText, ChevronRight, Clock, Scale } from 'lucide-react';
 import { BRAND } from '../config/brand';
 
@@ -6,10 +6,14 @@ type LegalTab = 'aviso-legal' | 'privacidad' | 'cookies';
 
 interface LegalPagesProps {
   initialTab?: LegalTab;
+  /** Avisa el cambio de pestaña para actualizar la dirección y las etiquetas SEO. */
+  onTabChange?: (tab: LegalTab) => void;
 }
 
-export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-legal' }) => {
+export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-legal', onTabChange }) => {
   const [activeTab, setActiveTab] = useState<LegalTab>(initialTab);
+  // Los enlaces del pie también cambian de documento estando ya en esta página.
+  useEffect(() => setActiveTab(initialTab), [initialTab]);
 
   const tabs = [
     { id: 'aviso-legal' as LegalTab, label: 'Términos y Aviso Legal', icon: Landmark, description: 'Condiciones de uso y regulaciones del sitio' },
@@ -49,6 +53,7 @@ export const LegalPages: React.FC<LegalPagesProps> = ({ initialTab = 'aviso-lega
                     key={tab.id}
                     onClick={() => {
                       setActiveTab(tab.id);
+                      onTabChange?.(tab.id);
                       window.scrollTo({ top: 150, behavior: 'smooth' });
                     }}
                     className={`w-full flex items-start gap-3.5 p-3.5 rounded-xl text-left transition-all group ${
