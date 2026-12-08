@@ -130,8 +130,8 @@ export const usePageSeoHead = (view: PageView | 'property', legal: LegalPage, en
       description: seo.description,
       url: `${siteOrigin()}${seo.path}`,
       robots: seo.index ? INDEX : NOINDEX,
-      image: absolute(BRAND.logoUrl),
-      imageAlt: BRAND.name,
+      image: absolute('/brand/og-image.png'),
+      imageAlt: BRAND.siteTitle,
     });
   }, [view, legal, enabled]);
 };

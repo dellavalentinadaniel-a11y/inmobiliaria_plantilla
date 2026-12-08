@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import './index.css';
 import { initFirebase } from './services/firebase';
 import { CompareProvider } from './components/CompareContext';
 import { DarkModeProvider } from './components/DarkModeContext';
