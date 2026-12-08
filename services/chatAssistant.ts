@@ -716,6 +716,13 @@ const onText = (state: ChatState, raw: string, ctx: Ctx): ReplyResult => {
   if (price) { prefs.maxPrice = price; found++; }
   if (/\b(usd|u\$s|dolar|dolares)\b/.test(t) && !prefs.op) prefs.op = 'Sale';
 
+  // Número suelto ("2", "dos", "3 o más") como respuesta a la pregunta de dormitorios.
+  if (!found && state.step === 'beds') {
+    const words: Record<string, number> = { uno: 1, una: 1, un: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5 };
+    const m = t.match(/^\s*(\d|uno|una|un|dos|tres|cuatro|cinco)\b/);
+    if (m) { prefs.beds = /\d/.test(m[1]) ? Number(m[1]) : words[m[1]]; found++; }
+  }
+
   // "Me da igual" responde la pregunta en curso.
   if (!found && ANY.test(t)) {
     if (state.step === 'zone') { prefs.zone = ''; found++; }
