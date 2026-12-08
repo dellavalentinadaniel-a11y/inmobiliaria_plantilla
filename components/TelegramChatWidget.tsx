@@ -219,13 +219,18 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
     const sid = sessionIdRef.current;
     if (sid) {
       fetch(`/api/chat/history?sessionId=${encodeURIComponent(sid)}`)
-        .then((res) => (res.ok ? res.json() : null))
-        .catch(() => null)
-        .then((data) => {
-          if (!data) {
+        .then(async (res) => {
+          // Sitio estático (sin server.ts): la ruta no existe (404) o devuelve la página HTML.
+          // Un error de red o un 5xx pasajero no cambia de modo: el WebSocket sigue reintentando.
+          const isJson = (res.headers.get('content-type') || '').includes('application/json');
+          if (res.status === 404 || (res.ok && !isJson)) {
             enterDemoMode();
-            return;
+            return null;
           }
+          return res.ok ? res.json() : null;
+        })
+        .then((data) => {
+          if (!data) return;
           if (typeof data.telegramConfigured === 'boolean') {
             setTelegramConfigured(data.telegramConfigured);
           }
@@ -233,6 +238,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
             setMessages((prev) => (prev.length === 0 ? data.messages : prev));
           }
         })
+        .catch(() => {});
     }
 
     return () => {
@@ -285,10 +291,15 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
         body: JSON.stringify(payload),
       });
 
-      const data = await response.json().catch(() => null);
-      if (!data) {
+      const isJson = (response.headers.get('content-type') || '').includes('application/json');
+      if (response.status === 404 || (response.ok && !isJson)) {
         enterDemoMode();
         sendDemoMessage(cleanText);
+        return;
+      }
+      const data = await response.json().catch(() => null);
+      if (!data) {
+        setErrorMsg('No se pudo enviar el mensaje. Intentá nuevamente.');
         return;
       }
       if (!response.ok) {
@@ -306,8 +317,7 @@ export const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({
         wsRef.current.send(JSON.stringify(payload));
         setDraft('');
       } else {
-        enterDemoMode();
-        sendDemoMessage(cleanText);
+        setErrorMsg('Sin conexión con el servidor. Intentá nuevamente.');
       }
     } finally {
       setIsSending(false);
